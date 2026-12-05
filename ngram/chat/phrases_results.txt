@@ -1,0 +1,171 @@
+Phrase test (chat/phrases.py): python3 -I chat/phrases.py dailydialog chat_docs.txt / soda10k soda_docs.txt 10000 (THREADS=2)
+Note: DailyDialog repeats many conversations between training and held-out sets, which inflates lookup and memorised templates there; SODA is the clean comparison.
+
+[    2s] dailydialog: 68,502 training replies (13.7 tokens each), 7,550 held out (2,000 used for the end-to-end test)
+[    6s] dailydialog: 166,002 candidate runs; 86,704 used in the splits; 7,398 of the top 10,000 are multi-word
+      top phrases of 2+ tokens: Well, | Yes. | Yes, | , and | Thank you. | Oh, | ... | Ok. | , please. | , but | Sure. | It. | In the | Here. | No, | Ok, | Thanks. | Yeah, | Now. | Really? | On the | All right. | No. | #. | Too. | Of the | I see. | For the | It? | , too.
+[    9s] dailydialog: lookup (most similar message's reply)  close to the real reply  27.6%   different replies   91%   words per reply 10.8
+
+  dailydialog: share of held-out replies that can be built (copying allowed), and pieces per reply
+    top  1,000 phrases:  18.5% of replies,  4.3 pieces each (1.6 tokens per piece)
+    top 10,000 phrases:  59.9% of replies,  5.9 pieces each (1.8 tokens per piece)
+    top  1,000 templates:  26.4% of replies (as close as a group's members)
+    top 10,000 templates:  45.8% of replies (as close as a group's members)
+
+[   22s] dailydialog: templates, top 1,000 (1.0M params)     close to the real reply   5.4%   different replies   25%   words per reply 2.7
+[   57s] dailydialog: templates, top 10,000 (3.3M params)    close to the real reply  11.4%   different replies   46%   words per reply 4.8
+[   62s] dailydialog: chainer on the top 1,000 phrases: 64,328 training steps from replies built without unknown words, loss 3.95
+[   64s] dailydialog: phrases, top 1,000 (1.6M params)       close to the real reply   1.9%   different replies   69%   words per reply 2.8
+[  195s] dailydialog: chainer on the top 10,000 phrases: 272,660 training steps from replies built without unknown words, loss 5.30
+[  203s] dailydialog: phrases, top 10,000 (8.5M params)      close to the real reply   2.5%   different replies   71%   words per reply 3.5
+
+  dailydialog: end to end on 2,000 held-out messages: is the reply close to what the person said?
+    lookup (most similar message's reply)     27.6%   (different replies  91%, 10.8 words each)
+    templates, top 1,000 (1.0M params)         5.4%   (different replies  25%,  2.7 words each)
+    templates, top 10,000 (3.3M params)       11.4%   (different replies  46%,  4.8 words each)
+    phrases, top 1,000 (1.6M params)           1.9%   (different replies  69%,  2.8 words each)
+    phrases, top 10,000 (8.5M params)          2.5%   (different replies  71%,  3.5 words each)
+
+  examples:
+    message: 'All right.'
+      real:    'If you have any questions. I will help you.'
+      lookup                 'Shall we sign the agreement now?'
+      templates, top 1,000   "Here's your #"
+      templates, top 10,000  'Name age and date of birth please'
+      phrases, top 1,000     'Yes.'
+      phrases, top 10,000    'Thank you.'
+    message: "ah, I don't know a fit works. Last time, all I saw the gym were bunch of lidos, like me."
+      real:    "It works if you keep at it. Come on, let's go!"
+      lookup                 "It works if you keep at it. Come on, let's go!"
+      templates, top 1,000   'Okay'
+      templates, top 10,000  "It lidos if you keep at it come on let's go"
+      phrases, top 1,000     'What lidos bunch gym works fit ah saw were last.'
+      phrases, top 10,000    'Lidos bunch gym works fit ah saw were last.'
+    message: 'In the Golden Mountain Hotel in Beijing.'
+      real:    'You are suspected of smuggling. Do you understand your rights?'
+      lookup                 'Get in, please.'
+      templates, top 1,000   'All right'
+      templates, top 10,000  'How often do the golden run'
+      phrases, top 1,000     'Ok. Golden.'
+      phrases, top 10,000    'What golden mountain beijing hotel.'
+    message: 'I would like to return this book.'
+      real:    'May I do anything else for you?'
+      lookup                 'Is that all you need?'
+      templates, top 1,000   'Anything else'
+      templates, top 10,000  'Anything else'
+      phrases, top 1,000     'What time return?'
+      phrases, top 10,000    'Is there a problem?'
+    message: 'Wow, it has a balcony.'
+      real:    'Yeah. Complete with nice of you.'
+      lookup                 "No, we don't. We wish we had one. That's the only thing we wanted, but don't have. The are"
+      templates, top 1,000   "What's wrong with it"
+      templates, top 10,000  "What's wrong with it"
+      phrases, top 1,000     'Yes, balcony.'
+      phrases, top 10,000    'Well, does it balcony?'
+    message: "My feeling's exactly."
+      real:    'I really enjoy the beach in the summer.'
+      lookup                 'So i have another question for you. What do you think is harder, speaking or understanding'
+      templates, top 1,000   'Do you have an appointment'
+      templates, top 10,000  "A reasonable number of sick days will be feeling's by the company any extended illness wil"
+      phrases, top 1,000     "Feeling's exactly?"
+      phrases, top 10,000    "Oh, that's feeling's exactly?"
+    message: "Yes. in some sense. I should say I like mountain climbing, you know, because I'm not so pr"
+      real:    "I'm the same with you, an amateur mountain climber. 1 went climbing in the Rocky Mountains"
+      lookup                 "Don't worry. Family comes first. Come on, let's go."
+      templates, top 1,000   'Me too'
+      templates, top 10,000  'What kind of climbing do you want'
+      phrases, top 1,000     'Climbing.'
+      phrases, top 10,000    'Just climbing mountain professional sense because.'
+    message: 'This room is overrun with cockroaches.'
+      real:    'There has been an occasional silverfish in the hotel, sir.'
+      lookup                 'Were you wearing your glasses when you noticed them, sir?'
+      templates, top 1,000   'Yes'
+      templates, top 10,000  'Yes'
+      phrases, top 1,000     'No, overrun.'
+      phrases, top 10,000    "What's the overrun?"
+[  203s] dailydialog: done in 202s
+
+[    3s] soda10k: 56,486 training replies (20.3 tokens each), 6,184 held out (2,000 used for the end-to-end test)
+[    8s] soda10k: 213,597 candidate runs; 104,600 used in the splits; 8,155 of the top 10,000 are multi-word
+      top phrases of 2+ tokens: Well, | Yeah, | Thank you, | , and | Oh, | It. | Too. | Thanks, | Yes, | , but | I don't know. | Yeah, i | Of course, | You. | Okay, | That's great! | ... | Right now. | . But | . How are you? | Me. | , okay? | What do you mean? | Here. | Now. | . And | Then. | No problem, | No, | In the
+[   11s] soda10k: lookup (most similar message's reply)  close to the real reply   3.2%   different replies   90%   words per reply 16.2
+
+  soda10k: share of held-out replies that can be built (copying allowed), and pieces per reply
+    top  1,000 phrases:  13.5% of replies,  4.5 pieces each (1.9 tokens per piece)
+    top 10,000 phrases:  55.8% of replies,  7.4 pieces each (2.1 tokens per piece)
+    top  1,000 templates:  29.7% of replies (as close as a group's members)
+    top 10,000 templates:  44.9% of replies (as close as a group's members)
+
+[   24s] soda10k: templates, top 1,000 (1.0M params)     close to the real reply   5.0%   different replies   31%   words per reply 5.9
+[   44s] soda10k: templates, top 10,000 (3.3M params)    close to the real reply   4.7%   different replies   44%   words per reply 7.8
+[   48s] soda10k: chainer on the top 1,000 phrases: 42,457 training steps from replies built without unknown words, loss 4.07
+[   50s] soda10k: phrases, top 1,000 (1.6M params)       close to the real reply   3.2%   different replies   82%   words per reply 3.6
+[  184s] soda10k: chainer on the top 10,000 phrases: 275,162 training steps from replies built without unknown words, loss 5.78
+[  193s] soda10k: phrases, top 10,000 (8.5M params)      close to the real reply   3.8%   different replies   85%   words per reply 4.7
+
+  soda10k: end to end on 2,000 held-out messages: is the reply close to what the person said?
+    lookup (most similar message's reply)      3.2%   (different replies  90%, 16.2 words each)
+    templates, top 1,000 (1.0M params)         5.0%   (different replies  31%,  5.9 words each)
+    templates, top 10,000 (3.3M params)        4.7%   (different replies  44%,  7.8 words each)
+    phrases, top 1,000 (1.6M params)           3.2%   (different replies  82%,  3.6 words each)
+    phrases, top 10,000 (8.5M params)          3.8%   (different replies  85%,  4.7 words each)
+
+  examples:
+    message: 'Well, what do you want to do about it?'
+      real:    "I don't know. I feel like I've tried everything and nothing seems to work. Do you have any"
+      lookup                 "I don't know. Something fun. Maybe go out and party or something."
+      templates, top 1,000   "I don't know"
+      templates, top 10,000  "I don't know"
+      phrases, top 1,000     "I don't know.."
+      phrases, top 10,000    "I don't know. You want to do?"
+    message: 'Not much, just working and hanging out with friends.'
+      real:    'That sounds like fun. Did you do anything exciting over the weekend?'
+      lookup                 "That sounds like fun. I'm glad you're enjoying your life."
+      templates, top 1,000   'So what have you been up to lately'
+      templates, top 10,000  "That's good you should enjoy your time here while you can"
+      phrases, top 1,000     'So, what have you been up to lately?'
+      phrases, top 10,000    'That sounds like fun. I wish i could do that more often.'
+    message: "You're welcome. I saw it and thought of you immediately."
+      real:    'That was very thoughtful of you. I appreciate it more than you know.'
+      lookup                 "Unfortunately, i can't accept it."
+      templates, top 1,000   'Thank you immediately that means a lot to me'
+      templates, top 10,000  "Immediately i can't accept this it's too much"
+      phrases, top 1,000     'Thank you, immediately.'
+      phrases, top 10,000    'Thank you, immediately.'
+    message: 'Yeah, I saw it. They said it was discovered in the Amazon river.'
+      real:    "That's so cool! I wonder how it does that."
+      lookup                 "It's hilarious, isn't it?"
+      templates, top 1,000   'Who'
+      templates, top 10,000  'Who'
+      phrases, top 1,000     'Amazon.'
+      phrases, top 10,000    'Okay.'
+    message: 'Not really. But I was hoping you could help me brainstorm some ideas.'
+      real:    "Absolutely! Let's brainstorm a few ideas together and see what we can come up with."
+      lookup                 "Absolutely! Let's brainstorm some ideas together and see if we can come up with something."
+      templates, top 1,000   'Sure what do you need'
+      templates, top 10,000  'Sure what do you need'
+      phrases, top 1,000     'No, brainstorm.'
+      phrases, top 10,000    'Sure, what do you need?'
+    message: "I'm sorry, I didn't mean to do that. I just want to help you if I can."
+      real:    'Thanks, but sometimes I just need someone to listen, not try to fix things. Just be there '
+      lookup                 "You didn't mean to what? Make a mess? Or ruin the coffee?"
+      templates, top 1,000   'Yeah that would be great'
+      templates, top 10,000  'Yeah that would be great'
+      phrases, top 1,000     'Yeah, what have you been up to lately?'
+      phrases, top 10,000    "No, you're not."
+    message: 'Alright, thanks for understanding. Have a good one.'
+      real:    'You too!'
+      lookup                 "No problem, that's what friends are for."
+      templates, top 1,000   'No problem'
+      templates, top 10,000  'No problem'
+      phrases, top 1,000     'Thanks, understanding.'
+      phrases, top 10,000    'No problem, understanding.'
+    message: "Great! I'll let HR know and they'll get the paperwork started. Congratulations, Armoni."
+      real:    'Thank you, boss!'
+      lookup                 'Alright, will do.'
+      templates, top 1,000   'That sounds perfect to me'
+      templates, top 10,000  'That sounds perfect to me'
+      phrases, top 1,000     'Thanks, armoni.'
+      phrases, top 10,000    'Thanks, armoni.'
+[  193s] soda10k: done in 192s
+
