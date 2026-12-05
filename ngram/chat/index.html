@@ -37,12 +37,13 @@ button:disabled{opacity:.4;cursor:default}
 .cands{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .cands span{font:12px/1.4 ui-monospace,Menlo,monospace;background:#f1f1ec;border-radius:6px;padding:2px 6px;white-space:pre}
 details{margin-top:6px;font-size:12px;color:var(--mute)}summary{cursor:pointer}.alt{font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;padding:1px 0}
+.tok.nudged{text-decoration:underline dotted #2f6fdb;text-underline-offset:3px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <h1>Coda 0 Chat</h1>
-  <p id="sub">An n-gram mix, no neural language model. Like an LLM it predicts the next token, but the probabilities come from counting, and a 1,009-parameter reranker only chooses among its sampled replies. The counts come from 5.4 MB of everyday dialogue, done in your browser. Dialogues: DailyDialog (Li et al., 2017, CC BY-NC-SA 4.0).</p>
+  <p id="sub">An n-gram mix, no neural language model. Like an LLM it predicts the next token, but the probabilities come from counting, a 1,008-parameter reranker only chooses among its sampled replies, and retrieval of similar past conversations only nudges topic words (dotted underline); it never quotes them. The counts come from 5.4 MB of everyday dialogue, done in your browser. Dialogues: DailyDialog (Li et al., 2017, CC BY-NC-SA 4.0).</p>
 </div></header>
 <div id="log" aria-live="polite"><div class="wrap" id="msgs"><p class="sys" id="status">Loading the dialogues…</p></div></div>
 <form id="f"><div class="wrap">
@@ -51,7 +52,8 @@ details{margin-top:6px;font-size:12px;color:var(--mute)}summary{cursor:pointer}.
     <label>Temperature <input id="temp" type="range" min="0" max="1.2" step="0.1" value="0.7"><output id="tv">0.7</output></label>
     <label>Top-p <input id="topp" type="range" min="0.5" max="1" step="0.05" value="0.9"><output id="pv">0.9</output></label>
     <label><input id="pen" type="checkbox" checked> Repetition penalty</label>
-    <label><input id="rr" type="checkbox" checked> Reranker (1K params, picks best of 12)</label>
+    <label><input id="hints" type="checkbox" checked> Retrieval hints</label>
+    <label><input id="rr" type="checkbox" checked> Reranker (1,008 params, picks best of 12)</label>
     <button type="button" class="reset" id="reset">New conversation</button>
   </div>
 </div></form>
@@ -75,14 +77,14 @@ function send(e) {
   busy = true; $('send').disabled = true;
   cur = { el: add('coda', ''), text: '', n: 0, logp: 0 };
   worker.postMessage({ type: 'reply', id: ++reqId, text: transcript.slice(-2000), seed: seed++, max: 60,
-    temp: Number($('temp').value), topP: Number($('topp').value), penalty: $('pen').checked ? 0.7 : 0, k: $('rr').checked ? 12 : 1 });
+    temp: Number($('temp').value), topP: Number($('topp').value), penalty: $('pen').checked ? 0.7 : 0, k: $('rr').checked ? 12 : 1, hints: $('hints').checked });
 }
 
 function onToken(m) {
   const s = document.createElement('span');
-  s.className = 'tok' + (m.p < 0.01 ? ' vlo' : m.p < 0.1 ? ' lo' : '');
+  s.className = 'tok' + (m.p < 0.01 ? ' vlo' : m.p < 0.1 ? ' lo' : '') + (m.nudged ? ' nudged' : '');
   s.textContent = cur.text ? m.text : m.text.replace(/^ /, '');
-  s.title = `token ${JSON.stringify(m.text)}: p = ${(m.p * 100).toFixed(1)}%`;
+  s.title = `token ${JSON.stringify(m.text)}: p = ${(m.p * 100).toFixed(1)}%` + (m.nudged ? ' (boosted by a retrieval hint)' : '');
   cur.el.append(s); cur.text += m.text; cur.n++; cur.logp += Math.log2(m.p);
   $('log').scrollTop = $('log').scrollHeight;
 }
@@ -95,6 +97,13 @@ function onDone(m) {
   const c = document.createElement('div'); c.className = 'cands';
   for (const [t, p] of m.first) { const s = document.createElement('span'); s.textContent = `${JSON.stringify(t)} ${(p * 100).toFixed(0)}%`; c.append(s); }
   meta.append(c); cur.el.append(meta);
+  if (m.hint) {
+    const d = document.createElement('details'), sm = document.createElement('summary');
+    sm.textContent = 'Retrieval hints (never quoted)'; d.append(sm);
+    const w = document.createElement('div'); w.className = 'alt'; w.textContent = 'boosted words: ' + (m.hint.words.join(', ') || 'none'); d.append(w);
+    for (const [t, sim] of m.hint.matches) { const r = document.createElement('div'); r.className = 'alt'; r.textContent = `similar past reply (${sim.toFixed(2)}): ${t}`; d.append(r); }
+    cur.el.append(d);
+  }
   if (m.alts.length > 1) {
     const d = document.createElement('details'), sm = document.createElement('summary');
     sm.textContent = `Reranker picked 1 of ${m.alts.length} candidates`; d.append(sm);

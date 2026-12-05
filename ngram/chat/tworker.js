@@ -139,10 +139,18 @@ function rng(seed) {
 }
 
 // ---------------------------------------------------------------- sampling and the reranker
-function sampleReply(hist0, cache, rand, m) {
-  const hist = hist0.slice(), nl = tid.get('\n'), used = new Map(), ids = [], ps = [];
+function sampleReply(hist0, cache, rand, m, hint = null) {
+  const hist = hist0.slice(), nl = tid.get('\n'), used = new Map(), ids = [], ps = [], nudged = [];
   for (let step = 0; step < (m.max || 60); step++) {
-    const P = predict(hist, cache);
+    const P0 = predict(hist, cache);
+    let P = P0;
+    if (hint) {  // retrieval hint: a weak boost to topic tokens, and a hard block on copying 5 tokens in a row
+      P = new Float64Array(V); let z = 0;
+      for (let w = 0; w < V; w++) { P[w] = P0[w] * (1 + HINT_BETA * hint.boost[w]); z += P[w]; }
+      for (let w = 0; w < V; w++) P[w] /= z;
+      const nexts = hint.block.get(hist.slice(-4).join(','));
+      if (nexts) for (const w of nexts) P[w] = 0;
+    }
     P[0] = 0;
     if (step === 0) P[nl] = 0;
     const L = new Float64Array(V);  // LLM-style decoding: repetition penalty, temperature, nucleus (top-p)
@@ -162,9 +170,9 @@ function sampleReply(hist0, cache, rand, m) {
       for (const w of keep) { r -= q[w]; if (r <= 0) { y = w; break; } }
     }
     if (y === nl) break;
-    ids.push(y); ps.push(P[y]); hist.push(y); used.set(y, (used.get(y) || 0) + 1);
+    ids.push(y); ps.push(P0[y]); nudged.push(hint ? P[y] > P0[y] * 1.25 : false); hist.push(y); used.set(y, (used.get(y) || 0) + 1);
   }
-  return { ids, ps };
+  return { ids, ps, nudged };
 }
 
 // Score a given reply (token ids) under the n-gram, for training the reranker on real and random replies.
@@ -195,7 +203,7 @@ function convoContext(text) {
     prevReplies: new Set(coda.map((l) => l.slice(5).trim().toLowerCase())) };
 }
 
-// 16 answer-free features of (conversation, candidate reply). The reranker only sees these.
+// 17 answer-free features of (conversation, candidate reply). The reranker only sees these.
 function features(c, ctx) {
   const n = Math.max(c.ps.length, 1), lp = c.ps.map((p) => Math.log2(p));
   const mean = lp.reduce((a, b) => a + b, 0) / n, min = lp.length ? Math.min(...lp) : -20;
@@ -211,7 +219,13 @@ function features(c, ctx) {
   return [mean / 10, min / 20, Math.log1p(n) / 4, shared / (cTot + mTot + 1) * 2, (cs.size ? [...cs].filter((w) => ms.has(w)).length / union : 0),
     recent / (cTot + 1), ct.size ? par / ct.size : 0, q, ans, q * ans, /[.!?]["']?$/.test(t) ? 1 : 0, t.includes('?') ? 1 : 0,
     cw.length ? 1 - cs.size / cw.length : 0, lp.filter((x) => x < -10).length / n, Math.log1p(ctx.msgW.length) / 4,
-    ctx.prevReplies.has(t.toLowerCase()) ? 1 : 0];
+    ctx.prevReplies.has(t.toLowerCase()) ? 1 : 0, hintOverlap(cs, ctx.hint)];
+}
+
+function hintOverlap(cs, hint) {  // how much of the reply is on the retrieved topic (0 without hints)
+  if (!hint) return 0;
+  let s = 0; for (const w of cs) s += hint.weights.get(w) || 0;
+  return Math.min(s, 3) / 3;
 }
 
 function rrScore(f) {
@@ -222,6 +236,68 @@ function rrScore(f) {
     s += rr.w2[i] * Math.tanh(h);
   }
   return s;
+}
+
+// ---------------------------------------------------------------- retrieval (hints only, never quoted)
+// Every line in the counted dialogues is indexed with the reply that followed it. For a new message, the most similar
+// lines (TF-IDF cosine) are found; their replies only supply topic words that get a small probability boost.
+const HINT_BETA = 3, HINT_K = 8;
+let pairs = [], postings = new Map();
+function buildIndex(ids) {
+  post({ type: 'progress', text: 'Indexing past conversations' });
+  const nl = tid.get('\n');
+  let dialog = [], line = [];
+  const endDialog = () => {
+    for (let i = 0; i + 1 < dialog.length; i++) {
+      const ws = words(dialog[i].map((t) => vocab[t]).join('').replace(/^(You|Coda):/, ''));
+      if (!ws.length) continue;
+      const tf = new Map(); for (const w of ws) tf.set(w, (tf.get(w) || 0) + 1);
+      let norm = 0; for (const [w, c] of tf) norm += (c * wIdf(w)) ** 2;
+      const reply = dialog[i + 1].slice(2);  // drop the "You"/"Coda" and ":" tokens
+      const id = pairs.length;
+      pairs.push({ norm: Math.sqrt(norm), reply: Uint16Array.from(reply) });
+      for (const [w, c] of tf) { let p = postings.get(w); if (!p) postings.set(w, p = []); p.push(id, c); }
+    }
+    dialog = [];
+  };
+  for (const t of ids) {
+    if (t === 0) { if (line.length) dialog.push(line); line = []; endDialog(); }
+    else if (t === nl) { if (line.length) dialog.push(line); line = []; }
+    else line.push(t);
+  }
+  if (line.length) dialog.push(line);
+  endDialog();
+}
+
+function retrieve(msg) {
+  const ws = words(msg), tf = new Map();
+  for (const w of ws) tf.set(w, (tf.get(w) || 0) + 1);
+  let qn = 0; for (const [w, c] of tf) qn += (c * wIdf(w)) ** 2;
+  qn = Math.sqrt(qn) || 1;
+  const score = new Map();
+  for (const [w, c] of tf) {
+    const p = postings.get(w); if (!p || p.length > 60000) continue;  // skip the very commonest words
+    const q = c * wIdf(w) ** 2;
+    for (let i = 0; i < p.length; i += 2) score.set(p[i], (score.get(p[i]) || 0) + q * p[i + 1]);
+  }
+  const top = [...score].map(([id, s]) => [id, s / (qn * pairs[id].norm)]).sort((a, b) => b[1] - a[1]).slice(0, HINT_K);
+  const boost = new Float64Array(V), block = new Map(), shown = [];
+  for (const [id, sim] of top) {
+    const r = pairs[id].reply;
+    shown.push([[...r].map((t) => vocab[t]).join('').trim(), sim]);
+    for (const t of r) {  // topic tokens: content words (rare enough), weighted by how similar the matched line was
+      const w = vocab[t].trim().toLowerCase();
+      if (vocab[t][0] === ' ' && /^[a-z]{3,}$/.test(w) && wIdf(w) > 4) boost[t] = Math.max(boost[t], sim);
+    }
+    for (let i = 0; i + 4 < r.length; i++) {  // every 5-token run of a retrieved reply is blocked
+      const k = Array.from(r.slice(i, i + 4)).join(','); let b = block.get(k); if (!b) block.set(k, b = []); b.push(r[i + 4]);
+    }
+  }
+  let mx = 0; for (let w = 0; w < V; w++) mx = Math.max(mx, boost[w]);
+  if (mx > 0) for (let w = 0; w < V; w++) boost[w] /= mx;
+  const hintWords = [...new Set(Array.from(boost, (b, w) => [w, b]).filter(([, b]) => b > 0).sort((a, b) => b[1] - a[1]).map(([w]) => vocab[w].trim()))].slice(0, 12);
+  const weights = new Map(); for (let t = 0; t < V; t++) if (boost[t] > 0) weights.set(vocab[t].trim().toLowerCase(), boost[t]);
+  return { boost, block, shown, hintWords, weights };
 }
 
 const top = (P, k) => Array.from(P, (p, w) => [w, p]).sort((a, b) => b[1] - a[1]).slice(0, k).map(([w, p]) => [vocab[w], p]);
@@ -236,6 +312,7 @@ self.onmessage = (e) => {
       vocab.forEach((t, i) => tid.set(t, i));
       const idsArr = new Uint16Array(m.ids), stats = build(idsArr);
       buildIdf(idsArr);
+      buildIndex(idsArr);
       post({ type: 'ready', stats, tokens: m.ids.byteLength / 2, V, ms: Math.round(performance.now() - t0) });
     } else if (m.type === 'lambda') { LAMBDA = m.v;
     } else if (m.type === 'eval') {  // bits per byte on unseen dialogues, with and without the cache
@@ -256,18 +333,19 @@ self.onmessage = (e) => {
       const t0 = performance.now(), hist = [0], cache = new Cache();
       for (const y of encode(m.text)) { cache.add(hist, y); hist.push(y); }
       const first = top(predict(hist, cache), 8), K = m.k || 1, cands = [], seen = new Set();
+      const ctx0 = convoContext(m.text), hint = m.hints ? retrieve(ctx0.msg) : null;
       for (let c = 0; c < K; c++) {
-        const r = sampleReply(hist, cache, rng(m.seed * 1000 + c), m);
+        const r = sampleReply(hist, cache, rng(m.seed * 1000 + c), m, hint);
         const key = r.ids.join(',');
         if (seen.has(key)) continue;
         seen.add(key); cands.push(r);
       }
-      const ctx = convoContext(m.text);
+      const ctx = ctx0; ctx.hint = hint;
       for (const c of cands) { c.text = c.ids.map((t) => vocab[t]).join('').trim(); c.score = rr && K > 1 ? rrScore(features(c, ctx)) : 0; }
       const order = cands.map((c, i) => i).sort((a, b) => cands[b].score - cands[a].score), best = cands[order[0]];
-      for (let i = 0; i < best.ids.length; i++) post({ type: 'token', id: m.id, text: vocab[best.ids[i]], p: best.ps[i] });
+      for (let i = 0; i < best.ids.length; i++) post({ type: 'token', id: m.id, text: vocab[best.ids[i]], p: best.ps[i], nudged: best.nudged[i] });
       post({ type: 'done', id: m.id, ms: Math.round(performance.now() - t0), first, context: hist.length,
-        alts: order.map((i) => [cands[i].text, cands[i].score]) });
+        alts: order.map((i) => [cands[i].text, cands[i].score]), hint: hint && { words: hint.hintWords, matches: hint.shown.slice(0, 3) } });
     }
   } catch (err) {
     post({ type: 'error', text: String(err && err.stack || err) });
