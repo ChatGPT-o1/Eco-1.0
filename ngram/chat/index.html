@@ -67,7 +67,12 @@ function features(msg) {  // must match chat/templates.py featurize_groups()
   return x;
 }
 function choose(msg) {
-  const x = features(msg), K = M.b.length, z = M.b.slice();
+  let x = features(msg);
+  if (M.hidden) {  // inputs -> tanh hidden units, which can combine words (how + much)
+    const { W1, b1 } = M.hidden;
+    x = b1.map((bias, j) => { let s = bias; for (let i = 0; i < x.length; i++) if (x[i]) s += x[i] * W1[i][j]; return Math.tanh(s); });
+  }
+  const K = M.b.length, z = M.b.slice();
   for (let i = 0; i < x.length; i++) if (x[i]) for (let k = 0; k < K; k++) z[k] += x[i] * M.W[i][k];
   const mx = Math.max(...z), e = z.map((v) => Math.exp(v - mx)), s = e.reduce((a, b) => a + b, 0);
   return e.map((v) => v / s);
@@ -106,7 +111,7 @@ $('reset').addEventListener('click', () => { $('msgs').replaceChildren(); add('s
 
 fetch('templates.json').then((r) => r.json()).then((j) => {
   M = j; M.rank = new Map(j.common.map((w, i) => [w, i]));
-  $('sub').textContent = `Templates only. A ${j.params}-parameter model reads your message through ${j.n_groups} word groups (built by counting which replies follow which words, covering ${Object.keys(j.groups).length.toLocaleString('en-US')} words) and ${j.cues.length} cue words and picks one of ${j.intents.length} reply templates; nothing else writes text. On held-out conversations it picks the intent the real person used ${(j.eval.balanced * 100).toFixed(0)}% of the time averaged over intents (chance ${(j.eval.chance_balanced * 100).toFixed(0)}%), and has it in its top 3 ${(j.eval.top3 * 100).toFixed(0)}% of the time. Trained on DailyDialog (Li et al., 2017, CC BY-NC-SA 4.0).`;
+  $('sub').textContent = `Templates only. A ${j.params}-parameter model reads your message through ${j.n_groups} word groups (built by counting which replies follow which words, covering ${Object.keys(j.groups).length.toLocaleString('en-US')} words) and ${j.cues.length} cue words${j.hidden ? `, combines them in ${j.hidden.b1.length} hidden units,` : ''} and picks one of ${j.intents.length} reply templates; nothing else writes text. On held-out conversations it picks the intent the real person used ${(j.eval.balanced * 100).toFixed(0)}% of the time averaged over intents (chance ${(j.eval.chance_balanced * 100).toFixed(0)}%), and has it in its top 3 ${(j.eval.top3 * 100).toFixed(0)}% of the time. Trained on DailyDialog (Li et al., 2017, CC BY-NC-SA 4.0).`;
   $('status').textContent = 'Ready. Say hello. Under each reply: the model\'s top 3 intents.';
   $('in').disabled = $('send').disabled = false; $('in').focus();
 }).catch((err) => { $('status').textContent = 'Could not load the model (' + err.message + ').'; });

@@ -160,6 +160,32 @@ def train(X, y, K, epochs=60, lr=0.05, l2=1e-4, seed=0):
     return W, b
 
 
+def train_mlp(X, y, K, H, epochs=80, lr=0.01, l2=1e-4, seed=0):
+    """inputs -> H tanh units -> K intents. The hidden units can combine inputs (how + much = a price question),
+    which a single layer cannot. Class-balanced like train()."""
+    rng = np.random.default_rng(seed)
+    F = X.shape[1]
+    P = {"W1": rng.normal(0, 1 / np.sqrt(F), (F, H)), "b1": np.zeros(H), "W2": rng.normal(0, 1 / np.sqrt(H), (H, K)), "b2": np.zeros(K)}
+    m = {k: 0 * v for k, v in P.items()}; v = {k: 0 * x for k, x in P.items()}; t = 0
+    cw = len(y) / (K * np.maximum(np.bincount(y, minlength=K), 1))
+    for _ in range(epochs):
+        for idx in np.array_split(rng.permutation(len(X)), max(1, len(X) // 256)):
+            h = np.tanh(X[idx] @ P["W1"] + P["b1"]); z = h @ P["W2"] + P["b2"]
+            p = np.exp(z - z.max(1, keepdims=True)); p /= p.sum(1, keepdims=True)
+            p[np.arange(len(idx)), y[idx]] -= 1; p *= cw[y[idx]][:, None]; p /= len(idx)
+            dh = (p @ P["W2"].T) * (1 - h * h)
+            g = {"W2": h.T @ p + l2 * P["W2"], "b2": p.sum(0), "W1": X[idx].T @ dh + l2 * P["W1"], "b1": dh.sum(0)}
+            t += 1
+            for k in P:
+                m[k] = 0.9 * m[k] + 0.1 * g[k]; v[k] = 0.999 * v[k] + 0.001 * g[k] ** 2
+                P[k] -= lr * (m[k] / (1 - 0.9 ** t)) / (np.sqrt(v[k] / (1 - 0.999 ** t)) + 1e-8)
+    return P
+
+
+def mlp_scores(P, X):
+    return np.tanh(X @ P["W1"] + P["b1"]) @ P["W2"] + P["b2"]
+
+
 def main():
     docs = open(sys.argv[1], encoding="utf-8").read().split("\x00")
     pairs = []
@@ -212,7 +238,27 @@ def main():
             cues, W, b, params, top1, top3, bal = gcues, Wg, bg, Wg.size + bg.size, g1, g3, gb
             ship_groups, ship_n = groups, n_groups
     print("  cue words of the 1K model:", " ".join(cues))
-    out = {"intents": [{"name": n, "template": t} for n, _, t in INTENTS], "cues": cues, "groups": ship_groups, "n_groups": ship_n,
+    print("\nwith a hidden layer (can combine inputs):")
+    ship_mlp = None
+    for n_groups, n_cues, H in ((17, 16, 15), (33, 16, 12), (17, 16, 48)):
+        groups, gcues = profile_groups(tr_data, n_groups), pick_cues(tr_data, n_cues)
+        X = np.stack([featurize_groups(m, groups, n_groups, gcues) for m, _ in data])
+        P = train_mlp(X[order[:cut]], y_all[order[:cut]], K, H)
+        pred = mlp_scores(P, X[te])
+        n_par = sum(x.size for x in P.values())
+        g1 = (pred.argmax(1) == y_all[te]).mean()
+        g3 = (np.argsort(-pred, 1)[:, :3] == y_all[te][:, None]).any(1).mean()
+        gb = np.mean([(pred.argmax(1)[y_all[te] == k] == k).mean() for k in range(K) if (y_all[te] == k).any()])
+        print(f"  {n_par:6,} params ({n_groups} groups + {n_cues} cues -> {H} hidden): top-1 {g1:.1%}, top-3 {g3:.1%}, per-intent average {gb:.1%}")
+        if n_par <= 1000 and (ship_mlp is None or gb > ship_mlp[-1]):
+            ship_mlp = (groups, gcues, n_groups, P, n_par, g1, g3, gb)
+    if ship_mlp[-1] > bal:  # ship the hidden-layer model if it beats the single layer at the same budget
+        ship_groups, cues, ship_n, P, params, top1, top3, bal = ship_mlp
+        hidden = {"W1": np.round(P["W1"], 5).tolist(), "b1": np.round(P["b1"], 5).tolist()}
+        W, b = P["W2"], P["b2"]
+    else:
+        hidden = None
+    out = {"intents": [{"name": n, "template": t} for n, _, t in INTENTS], "cues": cues, "groups": ship_groups, "n_groups": ship_n, "hidden": hidden,
            "W": np.round(W, 5).tolist(), "b": np.round(b, 5).tolist(), "params": params,
            "eval": {"top1": round(top1, 4), "top3": round(top3, 4), "balanced": round(float(bal), 4),
                     "majority": round(float((y_all[te] == majority).mean()), 4), "chance_balanced": round(1 / K, 4)},
