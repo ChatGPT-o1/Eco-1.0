@@ -1,4 +1,4 @@
-// Train Coda 0 Chat's 1K-parameter reranker (17 features -> 53 tanh -> 1 score) and write chat/rerank.json.
+// Train Coda 0 Chat's 1K-parameter reranker (18 features -> 51 tanh -> 1 score) and write chat/rerank.json.
 //
 // Data: dialogues the n-gram never counted (tokens.json "test"). For every Coda turn the group is the real reply,
 // 6 replies sampled from the n-gram with retrieval hints, and 3 real replies taken from other dialogues (fluent but off-topic).
@@ -11,12 +11,12 @@ const HERE = __dirname;
 global.self = { postMessage: () => {} };
 global.performance = require('perf_hooks').performance;
 eval(fs.readFileSync(path.join(HERE, 'tworker.js'), 'utf8')
-  + ';global.W = { build, buildIdf, encode, Cache, sampleReply, scoreReply, convoContext, features, rng, buildIndex, retrieve, init: (t) => { vocab = t.vocab; V = vocab.length; split = new RegExp(t.split, "g"); t.merges.forEach(([a, b], i) => rank.set(a + "\\u0000" + b, i)); vocab.forEach((s, i) => tid.set(s, i)); } }');
+  + ';global.W = { build, buildIdf, encode, Cache, sampleReply, scoreReply, convoContext, features, rng, buildIndex, retrieve, grammarBits, buildClasses, init: (t) => { vocab = t.vocab; V = vocab.length; split = new RegExp(t.split, "g"); t.merges.forEach(([a, b], i) => rank.set(a + "\\u0000" + b, i)); vocab.forEach((s, i) => tid.set(s, i)); } }');
 
 const tok = JSON.parse(fs.readFileSync(path.join(HERE, 'tokens.json')));
 const raw = fs.readFileSync(path.join(HERE, 'tokens.bin'));
 const ids = new Uint16Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length));
-W.init(tok); W.build(ids); W.buildIdf(ids); W.buildIndex(ids);
+W.init(tok); W.build(ids); W.buildIdf(ids); W.buildIndex(ids); W.buildClasses(ids, tok.classes);
 const log = (s) => console.log(`[${(performance.now() / 1000).toFixed(0)}s] ${s}`);
 log('n-gram built');
 
@@ -32,7 +32,7 @@ dialogues.forEach((lines, di) => {
     const hist = [0], cache = new W.Cache();
     for (const y of W.encode(text)) { cache.add(hist, y); hist.push(y); }
     const ctx = W.convoContext(text), hint = W.retrieve(ctx.msg); ctx.hint = hint;
-    const make = (r) => { r.text = r.ids.map((i) => tok.vocab[i]).join('').trim(); return W.features(r, ctx); };
+    const make = (r) => { r.text = r.ids.map((i) => tok.vocab[i]).join('').trim(); r.gram = W.grammarBits(hist, r.ids); return W.features(r, ctx); };
     const g = [make(W.scoreReply(hist, cache, W.encode(lines[t].slice(5))))];  // index 0: the real reply
     for (let s = 0; s < 6; s++) g.push(make(W.sampleReply(hist, cache, W.rng(di * 100 + t * 10 + s), opts, hint)));
     for (let s = 0; s < 3; s++) g.push(make(W.scoreReply(hist, cache, W.encode(allReplies[Math.floor(pick() * allReplies.length)]))));
@@ -43,7 +43,7 @@ dialogues.forEach((lines, di) => {
 const cut = Math.floor(dialogues.length * 0.8), train = groups.filter((x) => x.di < cut), test = groups.filter((x) => x.di >= cut);
 
 // The reranker: 16 -> 56 tanh -> 1, trained with Adam.
-const F = 17, H = 53, rand = W.rng(1);
+const F = 18, H = 51, rand = W.rng(1);
 const p = { w1: Array.from({ length: H }, () => Array.from({ length: F }, () => (rand() - 0.5) * 0.5)), b1: new Array(H).fill(0),
   w2: Array.from({ length: H }, () => (rand() - 0.5) * 0.5), b2: 0 };
 const nParams = H * F + H + H + 1;

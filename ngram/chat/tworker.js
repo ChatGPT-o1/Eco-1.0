@@ -6,8 +6,6 @@
 
 const N = 4;
 let V = 0, vocab = [], rank = new Map(), tid = new Map(), split = null;
-let ctx = [];      // ctx[k]: Map context key -> {t, g, ws: Int32Array, cs: Float64Array}
-let D = [];
 const CACHE_ORDER = 3, CACHE_D = 0.8;
 
 const post = (m) => self.postMessage(m);
@@ -20,10 +18,10 @@ function discounts(counts) {
   return [1 - 2 * y * n2 / n1, 2 - 3 * y * n3 / n2, 3 - 4 * y * n4 / n3].map((x, i) => Math.min(Math.max(x, 0.05), i + 0.95));
 }
 
-function build(ids) {
-  const raw = [null];
+function buildModel(ids, V, N, unit) {  // V and N shadow the globals: the same code counts tokens or classes
+  const ctx = [], raw = [null];
   for (let k = 1; k <= N; k++) {  // raw counts of every k-gram that does not cross a dialogue start
-    post({ type: 'progress', text: `Counting ${k}-token sequences` });
+    post({ type: 'progress', text: `Counting ${k}-${unit} sequences` });
     const m = new Map();
     outer: for (let i = k - 1; i < ids.length; i++) {
       let key = 0;
@@ -41,7 +39,6 @@ function build(ids) {
       for (const key of raw[k + 1].keys()) { const s = key % mod; table.set(s, (table.get(s) || 0) + 1); }
     }
     const d = discounts(table);
-    D[k] = d;
     const groups = new Map();
     for (const [key, c] of table) {
       const h = Math.floor(key / V), w = key - h * V;
@@ -58,11 +55,19 @@ function build(ids) {
     ctx[k] = m;
     stats.push({ k, ngrams: table.size, contexts: m.size, d });
   }
-  return stats;
+  return { ctx, V, N, stats };
+}
+
+let TOK = null, CLS = null, cls = null, inClass = null, MU = 0;  // class mix off: it did not lower bits/byte (see README)
+function build(ids) {
+  TOK = buildModel(ids, V, N, 'token');
+  return TOK.stats;
 }
 
 // P(next token | last N-1 tokens) from the counted model, as a full distribution over the vocabulary.
-function knDist(hist) {
+function knDist(hist) { return knDistM(TOK, hist); }
+function knDistM(M, hist) {
+  const { ctx, V, N } = M;
   let P = new Float64Array(V).fill(1 / V);
   for (let k = 1; k <= N; k++) {
     if (hist.length < k - 1) break;
@@ -76,6 +81,42 @@ function knDist(hist) {
     P = Q;
   }
   return P;
+}
+
+// ---------------------------------------------------------------- the word-class model (grammar)
+// 128 classes of tokens used alike (chat/cluster_tokens.py). A 7-gram over classes sees 6 positions back, twice the
+// token model, and learns sentence shape; P(token) = P(class | class history) * P(token | its class).
+const CN = 7, CV = 128;
+function buildClasses(ids, classes) {
+  cls = Int32Array.from(classes);
+  const seq = new Uint8Array(ids.length);
+  for (let i = 0; i < ids.length; i++) seq[i] = cls[ids[i]];
+  CLS = buildModel(seq, CV, CN, 'class');
+  const f = new Float64Array(V), fc = new Float64Array(CV);
+  for (const t of ids) { f[t]++; fc[cls[t]]++; }
+  inClass = new Float64Array(V);
+  for (let w = 0; w < V; w++) inClass[w] = (f[w] + 0.1) / (fc[cls[w]] + 0.1 * V);  // lightly smoothed
+}
+function classDist(hist) {
+  const ch = hist.slice(-(CN - 1)).map((t) => cls[t]), Pc = knDistM(CLS, ch), P = new Float64Array(V);
+  let z = 0; for (let w = 1; w < V; w++) { P[w] = Pc[cls[w]] * inClass[w]; z += P[w]; }
+  for (let w = 1; w < V; w++) P[w] /= z;
+  return P;
+}
+function baseDist(hist) {
+  const P = knDist(hist);
+  if (!CLS || MU === 0) return P;
+  const C = classDist(hist);
+  for (let w = 0; w < V; w++) P[w] = (1 - MU) * P[w] + MU * C[w];
+  return P;
+}
+// Grammar score of a whole reply: mean bits per token of its class sequence under the class model alone.
+function grammarBits(hist0, ids) {
+  if (!CLS || !ids.length) return 0;
+  const ch = hist0.slice(-(CN - 1)).map((t) => cls[t]);
+  let bits = 0;
+  for (const y of ids) { bits -= Math.log2(knDistM(CLS, ch)[cls[y]]); ch.push(cls[y]); ch.shift(); }
+  return bits / ids.length;
 }
 
 // The conversation cache: absolute-discounting model over this conversation's own tokens, backing off to the counted model.
@@ -109,7 +150,7 @@ class Cache {
 
 let LAMBDA = 0.06;  // share of the conversation cache in the blend
 function blend(base, C) { const P = new Float64Array(V); for (let w = 0; w < V; w++) P[w] = (1 - LAMBDA) * base[w] + LAMBDA * C[w]; return P; }
-function predict(hist, cache) { const base = knDist(hist); return blend(base, cache.dist(hist, base)); }
+function predict(hist, cache) { const base = baseDist(hist); return blend(base, cache.dist(hist, base)); }
 
 // --- tokenizer (same BPE as chat/train_tokens.py)
 const FIX = { '’': "'", '‘': "'", '“': '"', '”': '"', '–': '-', '—': '-', '…': '...' };
@@ -139,41 +180,125 @@ function rng(seed) {
 }
 
 // ---------------------------------------------------------------- sampling and the reranker
-function sampleReply(hist0, cache, rand, m, hint = null) {
+// Next-token distribution for generation: the model's P0, and P after the retrieval hint (topic boost, copy block).
+function stepDist(hist, cache, hint) {
+  const P0 = predict(hist, cache);
+  if (!hint) return { P0, P: P0.slice() };
+  const P = new Float64Array(V); let z = 0;
+  for (let w = 0; w < V; w++) { P[w] = P0[w] * (1 + HINT_BETA * hint.boost[w]); z += P[w]; }
+  for (let w = 0; w < V; w++) P[w] /= z;
+  const nexts = hint.block.get(hist.slice(-4).join(','));
+  if (nexts) for (const w of nexts) P[w] = 0;
+  return { P0, P };
+}
+
+function sampleReply(hist0, cache, rand, m, hint = null, prefix = []) {
   const hist = hist0.slice(), nl = tid.get('\n'), used = new Map(), ids = [], ps = [], nudged = [];
   for (let step = 0; step < (m.max || 60); step++) {
-    const P0 = predict(hist, cache);
-    let P = P0;
-    if (hint) {  // retrieval hint: a weak boost to topic tokens, and a hard block on copying 5 tokens in a row
-      P = new Float64Array(V); let z = 0;
-      for (let w = 0; w < V; w++) { P[w] = P0[w] * (1 + HINT_BETA * hint.boost[w]); z += P[w]; }
-      for (let w = 0; w < V; w++) P[w] /= z;
-      const nexts = hint.block.get(hist.slice(-4).join(','));
-      if (nexts) for (const w of nexts) P[w] = 0;
-    }
+    const { P0, P } = stepDist(hist, cache, hint);
     P[0] = 0;
     if (step === 0) P[nl] = 0;
-    const L = new Float64Array(V);  // LLM-style decoding: repetition penalty, temperature, nucleus (top-p)
-    for (let w = 0; w < V; w++) L[w] = P[w] > 0 ? Math.log(P[w]) - (used.get(w) || 0) * m.penalty : -Infinity;
     let y;
-    if (m.temp <= 0) { y = 0; for (let w = 1; w < V; w++) if (L[w] > L[y]) y = w; }
+    if (step < prefix.length) y = prefix[step];  // opener borrowed from retrieval (1-2 tokens)
     else {
-      let mx = -Infinity; for (let w = 0; w < V; w++) if (L[w] > mx) mx = L[w];
-      const order = [], q = new Float64Array(V); let sum = 0;
-      for (let w = 0; w < V; w++) { q[w] = Math.exp((L[w] - mx) / m.temp); sum += q[w]; }
-      for (let w = 0; w < V; w++) if (q[w] / sum > 1e-5) order.push(w);
-      order.sort((a, b) => q[b] - q[a]);
-      let acc = 0; const keep = [];
-      for (const w of order) { keep.push(w); acc += q[w] / sum; if (acc >= m.topP) break; }
-      let tot = 0; for (const w of keep) tot += q[w];
-      let r = rand() * tot; y = keep[keep.length - 1];
-      for (const w of keep) { r -= q[w]; if (r <= 0) { y = w; break; } }
+      const L = new Float64Array(V);  // LLM-style decoding: repetition penalty, temperature, nucleus (top-p)
+      for (let w = 0; w < V; w++) L[w] = P[w] > 0 ? Math.log(P[w]) - (used.get(w) || 0) * m.penalty : -Infinity;
+      if (m.temp <= 0) { y = 0; for (let w = 1; w < V; w++) if (L[w] > L[y]) y = w; }
+      else {
+        let mx = -Infinity; for (let w = 0; w < V; w++) if (L[w] > mx) mx = L[w];
+        const order = [], q = new Float64Array(V); let sum = 0;
+        for (let w = 0; w < V; w++) { q[w] = Math.exp((L[w] - mx) / m.temp); sum += q[w]; }
+        for (let w = 0; w < V; w++) if (q[w] / sum > 1e-5) order.push(w);
+        order.sort((a, b) => q[b] - q[a]);
+        let acc = 0; const keep = [];
+        for (const w of order) { keep.push(w); acc += q[w] / sum; if (acc >= m.topP) break; }
+        let tot = 0; for (const w of keep) tot += q[w];
+        let r = rand() * tot; y = keep[keep.length - 1];
+        for (const w of keep) { r -= q[w]; if (r <= 0) { y = w; break; } }
+      }
     }
     if (y === nl) break;
     ids.push(y); ps.push(P0[y]); nudged.push(hint ? P[y] > P0[y] * 1.25 : false); hist.push(y); used.set(y, (used.get(y) || 0) + 1);
   }
   return { ids, ps, nudged };
 }
+
+// Beam search: the most likely whole replies (length-normalised log probability), not one sampled path.
+function beamReplies(hist0, cache, hint, width = 8, maxLen = 25) {
+  const nl = tid.get('\n');
+  let beams = [{ ids: [], ps: [], nudged: [], lp: 0 }];
+  const done = [];
+  for (let step = 0; step < maxLen && beams.length; step++) {
+    const next = [];
+    for (const b of beams) {
+      const hist = hist0.concat(b.ids), { P0, P } = stepDist(hist, cache, hint);
+      P[0] = 0; if (step === 0) P[nl] = 0;
+      for (const w of b.ids) P[w] *= 0.5;  // mild repetition penalty
+      const top = Array.from(P, (p, w) => [w, p]).sort((x, y) => y[1] - x[1]).slice(0, width);
+      for (const [w, p] of top) {
+        if (p <= 0) continue;
+        const lp = b.lp + Math.log(p);
+        if (w === nl) { if (b.ids.length) done.push({ ...b, lp, norm: lp / b.ids.length ** 0.7 }); }
+        else next.push({ ids: b.ids.concat(w), ps: b.ps.concat(P0[w]), nudged: b.nudged.concat(hint ? P[w] > P0[w] * 1.25 : false), lp });
+      }
+    }
+    beams = next.sort((x, y) => y.lp / y.ids.length ** 0.7 - x.lp / x.ids.length ** 0.7).slice(0, width);
+  }
+  return done.sort((x, y) => y.norm - x.norm).slice(0, 4);
+}
+
+// Consensus (minimum Bayes risk): how much a reply agrees with the other strong candidates, by shared token pairs.
+function consensus(cands, weights) {
+  const bigrams = cands.map((c) => { const s = new Set(); for (let i = 0; i < c.ids.length; i++) s.add((i ? c.ids[i - 1] : -1) + ',' + c.ids[i]); return s; });
+  return cands.map((_, i) => {
+    let s = 0;
+    for (let j = 0; j < cands.length; j++) {
+      if (i === j) continue;
+      let inter = 0; for (const b of bigrams[i]) if (bigrams[j].has(b)) inter++;
+      s += weights[j] * 2 * inter / (bigrams[i].size + bigrams[j].size || 1);
+    }
+    return s;
+  });
+}
+
+// One reply, end to end. opts: n samples, beam, mbr, openers, hints, rerank.
+function generateReply(text, m) {
+  const hist = [0], cache = new Cache();
+  for (const y of encode(text)) { cache.add(hist, y); hist.push(y); }
+  const ctx = convoContext(text), hint = m.hints ? retrieve(ctx.msg) : null;
+  ctx.hint = hint;
+  const cands = [], seen = new Set(), push = (r, src) => {
+    const key = r.ids.join(',');
+    if (!r.ids.length || seen.has(key)) return;
+    seen.add(key); r.src = src; cands.push(r);
+  };
+  const openers = hint && m.openers ? hint.openers : [];
+  for (let c = 0; c < (m.k || 1); c++) {
+    const rand = rng(m.seed * 1000 + c);
+    let prefix = [];
+    if (openers.length && c % 3 === 1) {  // a third of the samples start with an opener from a similar past reply
+      let r = rand() * openers.reduce((a, o) => a + o[1], 0);
+      for (const o of openers) { r -= o[1]; if (r <= 0) { prefix = o[0]; break; } }
+    }
+    push(sampleReply(hist, cache, rand, m, hint, prefix), prefix.length ? 'opener' : 'sample');
+  }
+  if (m.beam) for (const b of beamReplies(hist, cache, hint)) push(b, 'beam');
+  for (const c of cands) {
+    c.text = c.ids.map((t) => vocab[t]).join('').trim();
+    c.gram = grammarBits(hist, c.ids);
+    c.score = rr && m.rerank ? rrScore(features(c, ctx)) : 0;
+  }
+  let order = cands.map((c, i) => i).sort((a, b) => cands[b].score - cands[a].score);
+  if (m.mbr && cands.length > 2) {  // re-pick among the reranker's top 20 by score + agreement with the others
+    const top = order.slice(0, 20), mx = cands[top[0]].score;
+    const w = top.map((i) => Math.exp(cands[i].score - mx)), z = w.reduce((a, b) => a + b, 0);
+    const cons = consensus(top.map((i) => cands[i]), w.map((x) => x / z));
+    top.forEach((i, j) => { cands[i].final = cands[i].score + MBR_GAMMA * cons[j]; });
+    order = top.sort((a, b) => cands[b].final - cands[a].final).concat(order.slice(20));
+  }
+  return { best: cands[order[0]], order: order.map((i) => cands[i]), hint, context: hist.length };
+}
+let MBR_GAMMA = 3;
 
 // Score a given reply (token ids) under the n-gram, for training the reranker on real and random replies.
 function scoreReply(hist0, cache, ids) {
@@ -203,7 +328,7 @@ function convoContext(text) {
     prevReplies: new Set(coda.map((l) => l.slice(5).trim().toLowerCase())) };
 }
 
-// 17 answer-free features of (conversation, candidate reply). The reranker only sees these.
+// 18 answer-free features of (conversation, candidate reply). The reranker only sees these.
 function features(c, ctx) {
   const n = Math.max(c.ps.length, 1), lp = c.ps.map((p) => Math.log2(p));
   const mean = lp.reduce((a, b) => a + b, 0) / n, min = lp.length ? Math.min(...lp) : -20;
@@ -219,7 +344,7 @@ function features(c, ctx) {
   return [mean / 10, min / 20, Math.log1p(n) / 4, shared / (cTot + mTot + 1) * 2, (cs.size ? [...cs].filter((w) => ms.has(w)).length / union : 0),
     recent / (cTot + 1), ct.size ? par / ct.size : 0, q, ans, q * ans, /[.!?]["']?$/.test(t) ? 1 : 0, t.includes('?') ? 1 : 0,
     cw.length ? 1 - cs.size / cw.length : 0, lp.filter((x) => x < -10).length / n, Math.log1p(ctx.msgW.length) / 4,
-    ctx.prevReplies.has(t.toLowerCase()) ? 1 : 0, hintOverlap(cs, ctx.hint)];
+    ctx.prevReplies.has(t.toLowerCase()) ? 1 : 0, hintOverlap(cs, ctx.hint), (c.gram || 0) / 10];
 }
 
 function hintOverlap(cs, hint) {  // how much of the reply is on the retrieved topic (0 without hints)
@@ -296,8 +421,10 @@ function retrieve(msg) {
   let mx = 0; for (let w = 0; w < V; w++) mx = Math.max(mx, boost[w]);
   if (mx > 0) for (let w = 0; w < V; w++) boost[w] /= mx;
   const hintWords = [...new Set(Array.from(boost, (b, w) => [w, b]).filter(([, b]) => b > 0).sort((a, b) => b[1] - a[1]).map(([w]) => vocab[w].trim()))].slice(0, 12);
+  const openers = [];  // the first 1-2 tokens of each similar reply: how a fitting answer starts, never more
+  for (const [id, sim] of top) { const r = pairs[id].reply; if (r.length > 2) openers.push([Array.from(r.slice(0, vocab[r[1]].trim().match(/^[A-Za-z]/) && r.length > 3 ? 2 : 1)), sim]); }
   const weights = new Map(); for (let t = 0; t < V; t++) if (boost[t] > 0) weights.set(vocab[t].trim().toLowerCase(), boost[t]);
-  return { boost, block, shown, hintWords, weights };
+  return { boost, block, shown, hintWords, weights, openers };
 }
 
 const top = (P, k) => Array.from(P, (p, w) => [w, p]).sort((a, b) => b[1] - a[1]).slice(0, k).map(([w, p]) => [vocab[w], p]);
@@ -313,14 +440,16 @@ self.onmessage = (e) => {
       const idsArr = new Uint16Array(m.ids), stats = build(idsArr);
       buildIdf(idsArr);
       buildIndex(idsArr);
+      if (m.tok.classes) buildClasses(idsArr, m.tok.classes);
       post({ type: 'ready', stats, tokens: m.ids.byteLength / 2, V, ms: Math.round(performance.now() - t0) });
     } else if (m.type === 'lambda') { LAMBDA = m.v;
+    } else if (m.type === 'mu') { MU = m.v;
     } else if (m.type === 'eval') {  // bits per byte on unseen dialogues, with and without the cache
       let kn = 0, mix = 0;
       for (const doc of m.docs) {
         const cache = new Cache();
         for (let i = 1; i < doc.length; i++) {
-          const hist = doc.slice(0, i), base = knDist(hist), P = blend(base, cache.dist(hist, base));
+          const hist = doc.slice(0, i), base = baseDist(hist), P = blend(base, cache.dist(hist, base));
           kn -= Math.log2(base[doc[i]]); mix -= Math.log2(P[doc[i]]); cache.add(hist, doc[i]);
         }
       }
@@ -328,24 +457,14 @@ self.onmessage = (e) => {
     } else if (m.type === 'rerank') {
       rr = m.weights;
     } else if (m.type === 'reply') {
-      // m.text is the whole conversation so far, ending with "Coda:". Sample K candidate replies from the n-gram,
-      // let the 1K-parameter reranker pick one, then stream the winner's tokens.
-      const t0 = performance.now(), hist = [0], cache = new Cache();
-      for (const y of encode(m.text)) { cache.add(hist, y); hist.push(y); }
-      const first = top(predict(hist, cache), 8), K = m.k || 1, cands = [], seen = new Set();
-      const ctx0 = convoContext(m.text), hint = m.hints ? retrieve(ctx0.msg) : null;
-      for (let c = 0; c < K; c++) {
-        const r = sampleReply(hist, cache, rng(m.seed * 1000 + c), m, hint);
-        const key = r.ids.join(',');
-        if (seen.has(key)) continue;
-        seen.add(key); cands.push(r);
-      }
-      const ctx = ctx0; ctx.hint = hint;
-      for (const c of cands) { c.text = c.ids.map((t) => vocab[t]).join('').trim(); c.score = rr && K > 1 ? rrScore(features(c, ctx)) : 0; }
-      const order = cands.map((c, i) => i).sort((a, b) => cands[b].score - cands[a].score), best = cands[order[0]];
+      // m.text is the conversation so far, ending with "Coda:". The n-gram writes every candidate; the reranker,
+      // consensus and retrieval only choose and steer. The winner is streamed token by token.
+      const t0 = performance.now(), g = generateReply(m.text, m), best = g.best;
+      const first = top(predict([0, ...encode(m.text)], new Cache()), 8);
       for (let i = 0; i < best.ids.length; i++) post({ type: 'token', id: m.id, text: vocab[best.ids[i]], p: best.ps[i], nudged: best.nudged[i] });
-      post({ type: 'done', id: m.id, ms: Math.round(performance.now() - t0), first, context: hist.length,
-        alts: order.map((i) => [cands[i].text, cands[i].score]), hint: hint && { words: hint.hintWords, matches: hint.shown.slice(0, 3) } });
+      post({ type: 'done', id: m.id, ms: Math.round(performance.now() - t0), first, context: g.context,
+        alts: g.order.slice(0, 15).map((c) => [c.text, c.final ?? c.score, c.src]), n: g.order.length,
+        hint: g.hint && { words: g.hint.hintWords, matches: g.hint.shown.slice(0, 3) } });
     }
   } catch (err) {
     post({ type: 'error', text: String(err && err.stack || err) });

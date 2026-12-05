@@ -43,7 +43,7 @@ details{margin-top:6px;font-size:12px;color:var(--mute)}summary{cursor:pointer}.
 <body>
 <header><div class="wrap">
   <h1>Coda 0 Chat</h1>
-  <p id="sub">An n-gram mix, no neural language model. Like an LLM it predicts the next token, but the probabilities come from counting, a 1,008-parameter reranker only chooses among its sampled replies, and retrieval of similar past conversations only nudges topic words (dotted underline); it never quotes them. The counts come from 5.4 MB of everyday dialogue, done in your browser. Dialogues: DailyDialog (Li et al., 2017, CC BY-NC-SA 4.0).</p>
+  <p id="sub">An n-gram mix, no neural language model. Like an LLM it predicts the next token, but the probabilities come from counting, a 1,021-parameter reranker, beam search and a consensus vote only choose among the replies it writes, word classes judge grammar, and retrieval of similar past conversations only nudges topic words (dotted underline); it never quotes them, and may lend at most a 1-2 token opener. The counts come from 5.4 MB of everyday dialogue, done in your browser. Dialogues: DailyDialog (Li et al., 2017, CC BY-NC-SA 4.0).</p>
 </div></header>
 <div id="log" aria-live="polite"><div class="wrap" id="msgs"><p class="sys" id="status">Loading the dialogues…</p></div></div>
 <form id="f"><div class="wrap">
@@ -53,7 +53,9 @@ details{margin-top:6px;font-size:12px;color:var(--mute)}summary{cursor:pointer}.
     <label>Top-p <input id="topp" type="range" min="0.5" max="1" step="0.05" value="0.9"><output id="pv">0.9</output></label>
     <label><input id="pen" type="checkbox" checked> Repetition penalty</label>
     <label><input id="hints" type="checkbox" checked> Retrieval hints</label>
-    <label><input id="rr" type="checkbox" checked> Reranker (1,008 params, picks best of 12)</label>
+    <label><input id="rr" type="checkbox" checked> Reranker (1,021 params)</label>
+    <label><input id="many" type="checkbox" checked> 120 samples + beam + consensus</label>
+    <label><input id="open" type="checkbox" checked> Openers</label>
     <button type="button" class="reset" id="reset">New conversation</button>
   </div>
 </div></form>
@@ -77,7 +79,8 @@ function send(e) {
   busy = true; $('send').disabled = true;
   cur = { el: add('coda', ''), text: '', n: 0, logp: 0 };
   worker.postMessage({ type: 'reply', id: ++reqId, text: transcript.slice(-2000), seed: seed++, max: 60,
-    temp: Number($('temp').value), topP: Number($('topp').value), penalty: $('pen').checked ? 0.7 : 0, k: $('rr').checked ? 12 : 1, hints: $('hints').checked });
+    temp: Number($('temp').value), topP: Number($('topp').value), penalty: $('pen').checked ? 0.7 : 0, k: $('many').checked ? 120 : $('rr').checked ? 12 : 1, rerank: $('rr').checked, hints: $('hints').checked,
+    beam: $('many').checked, mbr: $('many').checked && $('rr').checked, openers: $('open').checked && $('hints').checked });
 }
 
 function onToken(m) {
@@ -106,8 +109,8 @@ function onDone(m) {
   }
   if (m.alts.length > 1) {
     const d = document.createElement('details'), sm = document.createElement('summary');
-    sm.textContent = `Reranker picked 1 of ${m.alts.length} candidates`; d.append(sm);
-    for (const [t, sc] of m.alts) { const r = document.createElement('div'); r.className = 'alt'; r.textContent = `${sc.toFixed(2)}  ${t}`; d.append(r); }
+    sm.textContent = `Picked 1 of ${m.n} candidates (top 15 shown)`; d.append(sm);
+    for (const [t, sc, src] of m.alts) { const r = document.createElement('div'); r.className = 'alt'; r.textContent = `${sc.toFixed(2)} ${src.padEnd(6)} ${t}`; d.append(r); }
     cur.el.append(d);
   }
   busy = false; $('send').disabled = false; $('in').focus();
