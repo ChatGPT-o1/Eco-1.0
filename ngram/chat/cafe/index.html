@@ -126,10 +126,21 @@ function orderText(items, bare) {  // bare: no "a" before a single item, for "th
   if (bare) p[0] = p[0].replace(/^an? /, '');
   return p.length < 2 ? p[0] : p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1];
 }
-function fill(t, items) {
+function nameFrom(msg) {  // "it's sam" -> Sam
+  const s = msg.trim().replace(/[.!?,]+$/, '').replace(/^(it'?s|its|my name is|name is|name'?s|i'?m|im|this is|under|for|put it under)\s+/i, '');
+  return s.split(/\s+/).slice(0, 3).map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') || 'friend';
+}
+function fill(t, items, msg) {
   const total = items.reduce((s, it) => s + priceOf(it), 0);
-  let s = t.replace(/\b(the|a|an|your|one|any)\s+\{order\}/gi, (m, det) => (items.length ? det + ' ' + orderText(items, true) : 'that'))
-    .replace(/\{order\}/g, orderText(items)).replace(/\{price\}/g, total ? '$' + total.toFixed(2) : 'on the menu above');
+  const single = items.length === 1 && items[0].qty === 1;
+  let s = t.replace(/\b(the|a|an|your|one|any)\s+\{order\}/gi, (m, det) => {
+    if (!items.length) return 'that';
+    if (/^(a|an|one)$/i.test(det) && !single) return orderText(items);  // "one {order}" with two coffees: no "one"
+    const bare = orderText(items, true);
+    return (/^an?$/i.test(det) ? (/^[aeiou]/i.test(bare) ? 'an' : 'a') : det) + ' ' + bare;
+  })
+    .replace(/\{order\}/g, orderText(items)).replace(/\{price\}/g, total ? '$' + total.toFixed(2) : 'on the menu above')
+    .replace(/\{name\}/g, nameFrom(msg));
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 const isQuestion = (m) => /^\s*(does|do|is|are|what|whats|what's|how|which|why|any|got)\b/i.test(m);
@@ -146,16 +157,24 @@ $('f').addEventListener('submit', (e) => {
   $('in').value = ''; add('you', msg);
   const items = parseOrder(msg), asking = isQuestion(msg);
   if (!asking) order.push(...items);  // asking about an item is not ordering it
+  if (!items.length && order.length) {  // "large with oat milk" on its own: it is about the last drink
+    const d = [...order].reverse().find((it) => !it.one), t = msg.toLowerCase();
+    if (d) {
+      const sz = t.match(/\b(small|medium|large)\b/), mk = t.match(/\b(oat|almond|skim|whole)\b/), sy = t.match(/\b(vanilla|caramel)\b/);
+      if (sz) d.size = sz[1]; if (mk) d.milk = mk[1]; if (sy) d.syrup = sy[1]; if (/extra shot/.test(t)) d.shot = true;
+    }
+  }
   const P = choose(msg, prev), T = Number($('temp').value);
   const ranked = P.map((p, k) => k).sort((a, b) => P[b] - P[a]);
   const focus = asking && items.length ? items : order;
-  const usable = (i) => focus.length || !/\{(order|price)\}/.test(M.templates[i]);  // no total before anything is ordered
+  const usable = (i) => (focus.length || !/\{(order|price)\}/.test(M.templates[i]))  // no total before anything is ordered
+    && (!/\{name\}/.test(M.templates[i]) || msg.split(/\s+/).length <= 4);  // a name comes as a short message
   let k = ranked.find(usable);
   if (T > 0) {
     const q = P.map((p) => Math.pow(p, 1 / T)), s = q.reduce((a, b) => a + b, 0);
     let r = rand() * s; for (let i = 0; i < q.length; i++) { r -= q[i]; if (r <= 0) { k = usable(i) ? i : k; break; } }
   }
-  const el = add('coda', fill(M.templates[k], focus));
+  const el = add('coda', fill(M.templates[k], focus, msg));
   const meta = document.createElement('small');
   const short = (t) => (t.length > 34 ? t.slice(0, 32) + '…' : t);
   meta.textContent = ranked.slice(0, 3).map((i) => `${short(M.templates[i])} ${(P[i] * 100).toFixed(0)}%`).join(' · ');
@@ -176,8 +195,9 @@ fetch('cafe.json').then((r) => r.json()).then((j) => {
     + `and picks one of ${j.templates.length} reply templates, which were also found by counting, with no labels. `
     + `On held-out conversations it picks the reply type the barista really used ${pct(j.eval.all)} of the time, `
     + `${pct(j.eval.new)} for messages worded unlike any training message (chance ${pct(j.eval.chance)}; `
-    + `copying the most similar training message: ${pct(j.eval.lookup_new)}). Items and prices are filled in from the menu. `
-    + `Trained on ${j.data.conversations.toLocaleString('en-US')} conversations written by Haiku agents.`;
+    + `copying the most similar training message: ${pct(j.eval.lookup_new)}). The data itself agrees with itself ${pct(j.eval.ceiling)} of the time, `
+    + `so that is about the best any chooser could do. Items, prices and your name are filled in by the page. `
+    + `Trained on ${j.data.conversations.toLocaleString('en-US')} conversations written by Haiku agents who all followed the same barista routine.`;
   $('status').textContent = 'Ready. You are the customer. Under each reply: the model\'s top 3 templates (one that needs an order is skipped until you have ordered something).';
   $('in').disabled = $('send').disabled = false; $('in').focus();
 }).catch((err) => { $('status').textContent = 'Could not load the model (' + err.message + ').'; });

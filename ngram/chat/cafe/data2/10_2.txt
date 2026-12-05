@@ -1,0 +1,917 @@
+C: hey, whats the cheapest food
+B: The chocolate chip cookie at $2.00 is the cheapest food. What would you like?
+C: ok, a cookie then
+B: Got it, a chocolate chip cookie. Anything else?
+C: no
+B: That comes to $2.00. Can I get a name for the order?
+C: Bex
+B: Thanks, Bex. Your order will be at the end of the counter.
+
+C: can i get a vanilla iced latte, large, with almond milk
+B: Got it, a large iced latte with vanilla and almond milk. Anything else?
+C: that's it
+B: That comes to $6.50. Can I get a name for the order?
+C: Ira
+B: Thanks, Ira. Your order will be at the end of the counter.
+
+C: oatmeal
+B: Got it, an oatmeal. Anything else?
+C: switch that to a bagel
+B: Okay, changed to a bagel with cream cheese. Anything else?
+C: no
+B: That comes to $3.50. Can I get a name for the order?
+C: Otis
+B: Thanks, Otis. Your order will be at the end of the counter.
+
+C: medium decaf cappuccino, oat milk, extra shot
+B: Got it, a medium decaf cappuccino with oat milk and an extra shot. Anything else?
+C: yes that's it
+B: That comes to $6.00. Can I get a name for the order?
+C: Gita
+B: Thanks, Gita. Your order will be at the end of the counter.
+
+C: hot chocolate, medium, with vanilla
+B: Got it, a medium hot chocolate with vanilla. Anything else?
+C: nope
+B: That comes to $4.50. Can I get a name for the order?
+C: Pax
+B: Thanks, Pax. Your order will be at the end of the counter.
+
+C: small mocha
+B: Got it, a small mocha. Anything else?
+C: add an extra shot
+B: Okay, I added an extra shot. Anything else?
+C: no wait, no shot, caramel instead
+B: Okay, changed to a small mocha with caramel. Anything else?
+C: yep
+B: That comes to $5.25. Can I get a name for the order?
+C: Ozzy
+B: Thanks, Ozzy. Your order will be at the end of the counter.
+
+C: medium chai
+B: Got it, a medium chai latte. Anything else?
+C: that's all
+B: That comes to $4.75. Can I get a name for the order?
+C: wait, cancel it all
+B: Okay, no order then. Anything else?
+C: no thanks
+B: Goodbye, have a good day.
+
+C: can you do a decaf americano
+B: Yes, any coffee drink can be decaf. Which size would you like: small, medium or large?
+C: large
+B: Got it, a large decaf americano. Anything else?
+C: no
+B: That comes to $4.25. Can I get a name for the order?
+C: Sully
+B: Thanks, Sully. Your order will be at the end of the counter.
+
+C: whats your cheapest pastry
+B: The plain croissant and the banana bread are both $3.25. What would you like?
+C: banana bread then
+B: Got it, a banana bread. Anything else?
+C: yes, a cold brew medium
+B: Got it, a medium cold brew too. Anything else?
+C: nope
+B: That comes to $7.75. Can I get a name for the order?
+C: Rhea
+B: Thanks, Rhea. Your order will be at the end of the counter.
+
+C: something hot and sweet
+B: The hot chocolate is $3.50 and the mocha is $4.75 for small, and whipped cream is free on the mocha. Which would you like?
+C: mocha, medium
+B: Got it, a medium mocha. Anything else?
+C: add whipped cream? its free right
+B: Yes, whipped cream is free on the mocha. Anything else?
+C: no thats all
+B: That comes to $5.25. Can I get a name for the order?
+C: Ulla
+B: Thanks, Ulla. Your order will be at the end of the counter.
+
+C: hot choc lg
+B: Got it, a large hot chocolate. Anything else?
+C: k
+B: That comes to $4.50. Can I get a name for the order?
+C: Iris
+B: Thanks, Iris. Your order will be at the end of the counter.
+
+C: small iced coffee
+B: Got it, a small iced coffee. Anything else?
+C: make that a large cold brew
+B: Okay, changed to a large cold brew. Anything else?
+C: no
+B: That comes to $5.00. Can I get a name for the order?
+C: Marco
+B: Thanks, Marco. Your order will be at the end of the counter.
+
+C: hi! long day, need coffee
+B: Hi, sorry about the long day. What can I get you?
+C: drip coffee i guess, and maybe a croissant?? which croissant is better lol
+B: The chocolate croissant is $3.75 and the plain is $3.25. Which would you like?
+C: chocolate, and drip large
+B: Got it, a large drip coffee and a chocolate croissant. Anything else?
+C: nope that's it
+B: That comes to $7.25. Can I get a name for the order?
+C: Pete
+B: Thanks, Pete. Your order will be at the end of the counter.
+
+C: wat do u have
+B: We have drinks, croissants, a bagel, sandwiches, a veggie wrap, cookies, oatmeal and banana bread. What would you like?
+C: veggie wrap
+B: Got it, a veggie wrap. Anything else?
+C: and 2 cookies
+B: Got it, a veggie wrap and two chocolate chip cookies. Anything else?
+C: nah
+B: That comes to $11.00. Can I get a name for the order?
+C: Lex
+B: Thanks, Lex. Your order will be at the end of the counter.
+
+C: a latte and a mocha
+B: Which size would you like: small, medium or large?
+C: medium both
+B: Got it, a medium latte and a medium mocha. Anything else?
+C: scratch the mocha
+B: Okay, I took the mocha off. Anything else?
+C: no
+B: That comes to $4.75. Can I get a name for the order?
+C: Bela
+B: Thanks, Bela. Your order will be at the end of the counter.
+
+C: do you have parking
+B: There is street parking only. What would you like?
+C: ok, iced coffee small
+B: Got it, a small iced coffee. Anything else?
+C: nope
+B: That comes to $3.50. Can I get a name for the order?
+C: Fen
+B: Thanks, Fen. Your order will be at the end of the counter.
+
+C: bagel
+B: Got it, a bagel with cream cheese. Anything else?
+C: add a cookie
+B: Okay, I added a chocolate chip cookie. Anything else?
+C: hmm take out the bagel, just the cookie
+B: Okay, I took the bagel off. Anything else?
+C: no
+B: That comes to $2.00. Can I get a name for the order?
+C: Yuki
+B: Thanks, Yuki. Your order will be at the end of the counter.
+
+C: turkey sandwich warmed and oj
+B: Got it, a warmed turkey sandwich and an orange juice. Anything else?
+C: no
+B: That comes to $10.50. Can I get a name for the order?
+C: Sebastian
+B: Thanks, Sebastian. Your order will be at the end of the counter.
+
+C: is the wrap vegan
+B: Yes, the veggie wrap is vegan. What would you like?
+C: ok the wrap then, and a medium drip
+B: Got it, a veggie wrap and a medium drip coffee. Anything else?
+C: nah
+B: That comes to $10.00. Can I get a name for the order?
+C: Lucy
+B: Thanks, Lucy. Your order will be at the end of the counter.
+
+C: iced cappuccino
+B: Which size would you like: small, medium or large?
+C: large
+B: Got it, a large iced cappuccino. Anything else?
+C: no
+B: That comes to $5.00. Can I get a name for the order?
+C: Kofi
+B: Thanks, Kofi. Your order will be at the end of the counter.
+
+C: 2 lattes small
+B: Got it, two small lattes. Anything else?
+C: make one of them oat
+B: Okay, one small latte with oat milk and one small latte. Anything else?
+C: yes thats it
+B: That comes to $9.25. Can I get a name for the order?
+C: Mari
+B: Thanks, Mari. Your order will be at the end of the counter.
+
+C: plain croissant and a latte
+B: Which size would you like: small, medium or large?
+C: small
+B: Got it, a plain croissant and a small latte. Anything else?
+C: that's all
+B: That comes to $7.50. Can I get a name for the order?
+C: Yosef
+B: Thanks, Yosef. Your order will be at the end of the counter.
+
+C: latte, and a black tea
+B: Which size would you like: small, medium or large?
+C: medium
+B: Got it, a medium latte and a black tea. Anything else?
+C: wait, black tea small
+B: Okay, changed to a small black tea. Anything else?
+C: no
+B: That comes to $7.25. Can I get a name for the order?
+C: Ren
+B: Thanks, Ren. Your order will be at the end of the counter.
+
+C: decaf iced mocha medium
+B: Got it, a medium decaf iced mocha. Anything else?
+C: add vanilla
+B: Okay, I added vanilla. Anything else?
+C: nope
+B: That comes to $5.75. Can I get a name for the order?
+C: Zain
+B: Thanks, Zain. Your order will be at the end of the counter.
+
+C: is oat milk extra
+B: Yes, oat milk is $0.75 extra. What would you like?
+C: small mocha with oat
+B: Got it, a small mocha with oat milk. Anything else?
+C: nope
+B: That comes to $5.50. Can I get a name for the order?
+C: Quill
+B: Thanks, Quill. Your order will be at the end of the counter.
+
+C: um what do u recommend
+B: The mocha comes with free whipped cream, and the cold brew is $4.00 for small. What would you like?
+C: ok the cold brew
+B: Which size would you like: small, medium or large?
+C: large
+B: Got it, a large cold brew. Anything else?
+C: no
+B: That comes to $5.00. Can I get a name for the order?
+C: Umi
+B: Thanks, Umi. Your order will be at the end of the counter.
+
+C: small mocha, cookie
+B: Got it, a small mocha and a chocolate chip cookie. Anything else?
+C: that's it
+B: That comes to $6.75. Can I get a name for the order?
+C: wait actually drop the cookie
+B: Okay, I took the cookie off. Anything else?
+C: no
+B: That comes to $4.75. Can I get a name for the order?
+C: Ayo
+B: Thanks, Ayo. Your order will be at the end of the counter.
+
+C: what time do you open
+B: We open at 7am every day. What would you like?
+C: cold brew, large
+B: Got it, a large cold brew. Anything else?
+C: nope
+B: That comes to $5.00. Can I get a name for the order?
+C: Emi
+B: Thanks, Emi. Your order will be at the end of the counter.
+
+C: whipped cream on my latte please
+B: Sorry, whipped cream is only on the mocha and hot chocolate. Would you like a mocha?
+C: ok a mocha then, medium
+B: Got it, a medium mocha with whipped cream. Anything else?
+C: nope
+B: That comes to $5.25. Can I get a name for the order?
+C: Sia
+B: Thanks, Sia. Your order will be at the end of the counter.
+
+C: Hi, I'm Nadia, can I get a latte
+B: Hi Nadia. Which size would you like: small, medium or large?
+C: small
+B: Got it, a small latte. Anything else?
+C: nope
+B: That comes to $4.25. Can I get a name for the order?
+C: Nadia
+B: Thanks, Nadia. Your order will be at the end of the counter.
+
+C: cappuccino medium
+B: Got it, a medium cappuccino. Anything else?
+C: switch it to a green tea, small
+B: Okay, changed to a small green tea. Anything else?
+C: no
+B: That comes to $2.75. Can I get a name for the order?
+C: Ivory
+B: Thanks, Ivory. Your order will be at the end of the counter.
+
+C: hi so i want a large oat latte and also a croissant wait make it chocolate and also a cookie and actually no cookie
+B: Got it, a large latte with oat milk and a chocolate croissant. Anything else?
+C: yeah thats all
+B: That comes to $9.75. Can I get a name for the order?
+C: Ferdi
+B: Thanks, Ferdi. Your order will be at the end of the counter.
+
+C: surprise me
+B: I can't surprise you, but the hot chocolate and the bagel are both $3.50. What would you like?
+C: bagel
+B: Got it, a bagel with cream cheese. Anything else?
+C: and a drip coffee small
+B: Got it, a bagel and a small drip coffee. Anything else?
+C: nope
+B: That comes to $6.00. Can I get a name for the order?
+C: Sena
+B: Thanks, Sena. Your order will be at the end of the counter.
+
+C: menu?
+B: We have drinks, pastries, a bagel, sandwiches, a veggie wrap, a cookie, oatmeal and banana bread. What would you like?
+C: oatmeal
+B: Got it, an oatmeal. Anything else?
+C: no
+B: That comes to $4.00. Can I get a name for the order?
+C: Lev
+B: Thanks, Lev. Your order will be at the end of the counter.
+
+C: hot americano
+B: Which size would you like: small, medium or large?
+C: medium
+B: Got it, a medium americano. Anything else?
+C: and an egg sandwich
+B: Got it, a medium americano and an egg sandwich. Anything else?
+C: no
+B: That comes to $9.25. Can I get a name for the order?
+C: Ula
+B: Thanks, Ula. Your order will be at the end of the counter.
+
+C: my latte came out cold
+B: Sorry about that. Would you like me to remake it for free right away?
+C: yes please
+B: Okay, I'm remaking it now for free. Anything else?
+C: no thanks
+B: Goodbye, have a good day.
+
+C: do u have the muffin
+B: Sorry, the blueberry muffin is sold out today. The banana bread is the closest thing we have. Would you like that?
+C: sure
+B: Got it, a banana bread. Anything else?
+C: and a hot choc medium
+B: Got it, a banana bread and a medium hot chocolate. Anything else?
+C: that's it
+B: That comes to $7.25. Can I get a name for the order?
+C: Quincy
+B: Thanks, Quincy. Your order will be at the end of the counter.
+
+C: a green tea and a black tea
+B: Which size would you like: small, medium or large?
+C: both large
+B: Got it, a large green tea and a large black tea. Anything else?
+C: yes thanks
+B: That comes to $7.25. Can I get a name for the order?
+C: Sunny
+B: Thanks, Sunny. Your order will be at the end of the counter.
+
+C: oj and a lemonade
+B: Got it, an orange juice and a lemonade. Anything else?
+C: yep
+B: That comes to $6.00. Can I get a name for the order?
+C: Ronan
+B: Thanks, Ronan. Your order will be at the end of the counter.
+
+C: espresso and a cookie
+B: Got it, an espresso and a chocolate chip cookie. Anything else?
+C: take the cookie off
+B: Okay, I took the cookie off. Anything else?
+C: that's all
+B: That comes to $2.75. Can I get a name for the order?
+C: Mabel
+B: Thanks, Mabel. Your order will be at the end of the counter.
+
+C: oatmeal
+B: Got it, an oatmeal. Anything else?
+C: scratch that, i'm having a croissant
+B: Okay, changed to a plain croissant. Anything else?
+C: no
+B: That comes to $3.25. Can I get a name for the order?
+C: Yori
+B: Thanks, Yori. Your order will be at the end of the counter.
+
+C: are you open now
+B: We're open 7am to 6pm every day. What would you like?
+C: cold brew
+B: Which size would you like: small, medium or large?
+C: small
+B: Got it, a small cold brew. Anything else?
+C: actually nvm, cancel
+B: Okay, no order then. Anything else?
+C: nope
+B: Goodbye, have a good day.
+
+C: whats the price of oat milk
+B: Oat or almond milk is $0.75 extra. What would you like?
+C: small latte with oat
+B: Got it, a small latte with oat milk. Anything else?
+C: no
+B: That comes to $5.00. Can I get a name for the order?
+C: Sofie
+B: Thanks, Sofie. Your order will be at the end of the counter.
+
+C: why is the latte $4.25, thats so much
+B: Sorry it feels high. The latte is $4.25 for small. What would you like?
+C: fine, a small drip coffee then
+B: Got it, a small drip coffee. Anything else?
+C: no
+B: That comes to $2.50. Can I get a name for the order?
+C: Ajay
+B: Thanks, Ajay. Your order will be at the end of the counter.
+
+C: 2 cookies
+B: Got it, two chocolate chip cookies. Anything else?
+C: and a hot chocolate, large, whipped cream
+B: Got it, two cookies and a large hot chocolate with whipped cream. Anything else?
+C: nope
+B: That comes to $8.50. Can I get a name for the order?
+C: Wilma
+B: Thanks, Wilma. Your order will be at the end of the counter.
+
+C: to go, americano medium
+B: Got it, a medium americano to go. Anything else?
+C: cancel that
+B: Okay, no order then. Anything else?
+C: no
+B: Goodbye, have a good day.
+
+C: iced tea?
+B: Sorry, we don't have iced tea. Our black tea is $2.50 for small. Would you like that?
+C: what about lemonade instead
+B: Got it, a lemonade. Anything else?
+C: nah
+B: That comes to $3.00. Can I get a name for the order?
+C: Ogden
+B: Thanks, Ogden. Your order will be at the end of the counter.
+
+C: which is more, mocha or hot choc
+B: The mocha is $4.75 and the hot chocolate is $3.50 for small. Which would you like?
+C: mocha small
+B: Got it, a small mocha. Anything else?
+C: no
+B: That comes to $4.75. Can I get a name for the order?
+C: Tara
+B: Thanks, Tara. Your order will be at the end of the counter.
+
+C: bagel, not warmed
+B: Got it, a bagel with cream cheese. Anything else?
+C: and a cold brew small
+B: Got it, a bagel and a small cold brew. Anything else?
+C: that's it
+B: That comes to $7.50. Can I get a name for the order?
+C: Yonas
+B: Thanks, Yonas. Your order will be at the end of the counter.
+
+C: cookie. drink later
+B: Got it, a chocolate chip cookie. Anything else?
+C: yes, a drink. a small chai
+B: Got it, a small chai latte too. Anything else?
+C: no
+B: That comes to $6.25. Can I get a name for the order?
+C: Zora
+B: Thanks, Zora. Your order will be at the end of the counter.
+
+C: decaf
+B: Any coffee drink can be decaf. What would you like?
+C: drip
+B: Which size would you like: small, medium or large?
+C: L
+B: Got it, a large decaf drip coffee. Anything else?
+C: ok
+B: That comes to $3.50. Can I get a name for the order?
+C: Juno
+B: Thanks, Juno. Your order will be at the end of the counter.
+
+C: a latte and a croissant
+B: Which size would you like: small, medium or large?
+C: medium latte and a chocolate croissant
+B: Got it, a medium latte and a chocolate croissant. Anything else?
+C: no
+B: That comes to $8.50. Can I get a name for the order?
+C: Elio
+B: Thanks, Elio. Your order will be at the end of the counter.
+
+C: merry christmas!
+B: Thanks, and happy holidays to you too. What can I get you?
+C: medium hot choc with whipped cream and a banana bread
+B: Got it, a medium hot chocolate with whipped cream and a banana bread. Anything else?
+C: that's all
+B: That comes to $7.25. Can I get a name for the order?
+C: Greta
+B: Thanks, Greta. Your order will be at the end of the counter.
+
+C: oatmeal
+B: Got it, an oatmeal. Anything else?
+C: wait, egg sandwich instead
+B: Okay, changed to an egg sandwich. Anything else?
+C: warm it
+B: Okay, a warmed egg sandwich. Anything else?
+C: and a mocha medium
+B: Got it, a warmed egg sandwich and a medium mocha. Anything else?
+C: no
+B: That comes to $10.75. Can I get a name for the order?
+C: Aron
+B: Thanks, Aron. Your order will be at the end of the counter.
+
+C: anything with nuts? i mean without nuts
+B: The cookie and banana bread contain nuts. What would you like?
+C: croissant then, chocolate
+B: Got it, a chocolate croissant. Anything else?
+C: no
+B: That comes to $3.75. Can I get a name for the order?
+C: Dinh
+B: Thanks, Dinh. Your order will be at the end of the counter.
+
+C: small drip
+B: Got it, a small drip coffee. Anything else?
+C: and a refill later
+B: Drip coffee refills are $1.00. Anything else?
+C: no
+B: That comes to $2.50. Can I get a name for the order?
+C: Pell
+B: Thanks, Pell. Your order will be at the end of the counter.
+
+C: hey
+B: Hi, what can I get you?
+C: chocolate croissant and a medium chai
+B: Got it, a chocolate croissant and a medium chai latte. Anything else?
+C: that's it
+B: That comes to $8.50. Can I get a name for the order?
+C: Nan
+B: Thanks, Nan. Your order will be at the end of the counter.
+
+C: two bagels
+B: Got it, two bagels with cream cheese. Anything else?
+C: one bagel warmed
+B: Okay, one bagel warmed and one bagel with cream cheese. Anything else?
+C: nope
+B: That comes to $7.00. Can I get a name for the order?
+C: Juli
+B: Thanks, Juli. Your order will be at the end of the counter.
+
+C: hi, a latte
+B: Which size would you like: small, medium or large?
+C: forget it, i'll go somewhere else
+B: Okay, no order then. Goodbye, have a good day.
+
+C: bagel and cold brew
+B: Which size would you like: small, medium or large?
+C: small cold brew
+B: Got it, a bagel with cream cheese and a small cold brew. Anything else?
+C: cancel the bagel
+B: Okay, I took the bagel off. Anything else?
+C: no
+B: That comes to $4.00. Can I get a name for the order?
+C: Pru
+B: Thanks, Pru. Your order will be at the end of the counter.
+
+C: is there a bathroom
+B: Yes, the restroom is in the back on the left. What would you like?
+C: chai, medium
+B: Got it, a medium chai latte. Anything else?
+C: that's it
+B: That comes to $4.75. Can I get a name for the order?
+C: Yves
+B: Thanks, Yves. Your order will be at the end of the counter.
+
+C: is there a loyalty card
+B: Yes, every 10th drink is free. What would you like?
+C: medium iced coffee
+B: Got it, a medium iced coffee. Anything else?
+C: no
+B: That comes to $4.00. Can I get a name for the order?
+C: Kazi
+B: Thanks, Kazi. Your order will be at the end of the counter.
+
+C: 2 chocolate croissants
+B: Got it, two chocolate croissants. Anything else?
+C: make one plain
+B: Okay, one chocolate croissant and one plain croissant. Anything else?
+C: no
+B: That comes to $7.00. Can I get a name for the order?
+C: Tuva
+B: Thanks, Tuva. Your order will be at the end of the counter.
+
+C: iced latte medium
+B: Got it, a medium iced latte. Anything else?
+C: make it hot
+B: Okay, changed to a medium latte. Anything else?
+C: no
+B: That comes to $4.75. Can I get a name for the order?
+C: Odin
+B: Thanks, Odin. Your order will be at the end of the counter.
+
+C: ok so my sister says the mocha is the best and my brother says the cold brew so im stuck
+B: The mocha is $4.75 for small and the cold brew is $4.00 for small. Which would you like?
+C: mocha, small
+B: Got it, a small mocha. Anything else?
+C: no
+B: That comes to $4.75. Can I get a name for the order?
+C: Sabine
+B: Thanks, Sabine. Your order will be at the end of the counter.
+
+C: medium iced coffee
+B: Got it, a medium iced coffee. Anything else?
+C: thats all
+B: That comes to $4.00. Can I get a name for the order?
+C: wait one banana bread too
+B: Got it, a medium iced coffee and a banana bread. Anything else?
+C: no
+B: That comes to $7.25. Can I get a name for the order?
+C: Gunnar
+B: Thanks, Gunnar. Your order will be at the end of the counter.
+
+C: vanilla oat latte, medium
+B: Got it, a medium latte with vanilla and oat milk. Anything else?
+C: nope
+B: That comes to $6.00. Can I get a name for the order?
+C: Lia
+B: Thanks, Lia. Your order will be at the end of the counter.
+
+C: 3 drip coffees
+B: Which size would you like: small, medium or large?
+C: small
+B: Got it, three small drip coffees. Anything else?
+C: make it two
+B: Okay, two small drip coffees. Anything else?
+C: no
+B: That comes to $5.00. Can I get a name for the order?
+C: Dev2
+B: Thanks, Dev2. Your order will be at the end of the counter.
+
+C: do you have salad
+B: We don't have salad. The veggie wrap at $7.00 is the closest thing we have. Would you like that?
+C: ok
+B: Got it, a veggie wrap. Anything else?
+C: no
+B: That comes to $7.00. Can I get a name for the order?
+C: Tiva
+B: Thanks, Tiva. Your order will be at the end of the counter.
+
+C: green tea large
+B: Got it, a large green tea. Anything else?
+C: nah, black tea instead, same size
+B: Okay, changed to a large black tea. Anything else?
+C: no
+B: That comes to $3.50. Can I get a name for the order?
+C: Hiba
+B: Thanks, Hiba. Your order will be at the end of the counter.
+
+C: chai and an oj
+B: Which size would you like: small, medium or large?
+C: small
+B: Got it, a small chai latte and an orange juice. Anything else?
+C: no, cancel the oj
+B: Okay, I took the orange juice off. Anything else?
+C: no
+B: That comes to $4.25. Can I get a name for the order?
+C: Sasha
+B: Thanks, Sasha. Your order will be at the end of the counter.
+
+C: small latte to go
+B: Got it, a small latte to go. Anything else?
+C: no
+B: That comes to $4.25. Can I get a name for the order?
+C: Ilse
+B: Thanks, Ilse. Your order will be at the end of the counter.
+
+C: large cappuccino almond
+B: Got it, a large cappuccino with almond milk. Anything else?
+C: switch to whole please
+B: Okay, a large cappuccino with whole milk. Anything else?
+C: yep
+B: That comes to $5.00. Can I get a name for the order?
+C: Dora
+B: Thanks, Dora. Your order will be at the end of the counter.
+
+C: decaf americano small
+B: Got it, a small decaf americano. Anything else?
+C: and a cookie
+B: Got it, a small decaf americano and a cookie. Anything else?
+C: nope
+B: That comes to $5.25. Can I get a name for the order?
+C: Ulric
+B: Thanks, Ulric. Your order will be at the end of the counter.
+
+C: medium drip
+B: Got it, a medium drip coffee. Anything else?
+C: scrap that, large
+B: Okay, changed to a large drip coffee. Anything else?
+C: nope
+B: That comes to $3.50. Can I get a name for the order?
+C: Marlo
+B: Thanks, Marlo. Your order will be at the end of the counter.
+
+C: are the cookies gluten free
+B: No, the oatmeal is the only gluten-free food we have. What would you like?
+C: oatmeal
+B: Got it, an oatmeal. Anything else?
+C: and a small hot chocolate
+B: Got it, an oatmeal and a small hot chocolate. Anything else?
+C: no
+B: That comes to $7.50. Can I get a name for the order?
+C: Pilar
+B: Thanks, Pilar. Your order will be at the end of the counter.
+
+C: hiii, can i get the banana bread and a latte pls
+B: Which size would you like: small, medium or large?
+C: large
+B: Got it, a banana bread and a large latte. Anything else?
+C: that's everything, thank you
+B: That comes to $8.50. Can I get a name for the order?
+C: Ferris
+B: Thanks, Ferris. Your order will be at the end of the counter.
+
+C: orange juice and a cold brew, medium
+B: Got it, an orange juice and a medium cold brew. Anything else?
+C: no
+B: That comes to $7.50. Can I get a name for the order?
+C: Cleo
+B: Thanks, Cleo. Your order will be at the end of the counter.
+
+C: chai
+B: Which size would you like: small, medium or large?
+C: medium chai
+B: Got it, a medium chai latte. Anything else?
+C: cancel, sorry
+B: Okay, no order then. Anything else?
+C: no
+B: Goodbye, have a good day.
+
+C: 3 lattes, medium, 2 with vanilla
+B: Got it, three medium lattes, two with vanilla. Anything else?
+C: that's all
+B: That comes to $15.25. Can I get a name for the order?
+C: Hung
+B: Thanks, Hung. Your order will be at the end of the counter.
+
+C: good afternoon, could i possibly have a medium cold brew, if it's no trouble
+B: Got it, a medium cold brew. Anything else?
+C: no thank you very much
+B: That comes to $4.50. Can I get a name for the order?
+C: Mr. Oduya
+B: Thanks, Mr. Oduya. Your order will be at the end of the counter.
+
+C: two cappuccinos small
+B: Got it, two small cappuccinos. Anything else?
+C: actually one cappuccino and a hot chocolate, medium
+B: Okay, changed to a small cappuccino and a medium hot chocolate. Anything else?
+C: that's it
+B: That comes to $8.00. Can I get a name for the order?
+C: Dot
+B: Thanks, Dot. Your order will be at the end of the counter.
+
+C: do you have water
+B: We don't have water. The lemonade at $3.00 is the closest thing we have. Would you like that?
+C: ok lemonade
+B: Got it, a lemonade. Anything else?
+C: no
+B: That comes to $3.00. Can I get a name for the order?
+C: Sid
+B: Thanks, Sid. Your order will be at the end of the counter.
+
+C: blueberry muffin
+B: Sorry, the muffin is sold out today. The plain croissant is the closest thing we have. Would you like that?
+C: ugh yes
+B: Got it, a plain croissant. Anything else?
+C: and a large chai latte
+B: Got it, a plain croissant and a large chai latte. Anything else?
+C: nope
+B: That comes to $8.50. Can I get a name for the order?
+C: Hedda
+B: Thanks, Hedda. Your order will be at the end of the counter.
+
+C: um so i think a latte. or hot choc. or a mocha. or nothing
+B: The latte is $4.25, the hot chocolate is $3.50 and the mocha is $4.75 for small. Which would you like?
+C: nothing lol. just a cookie
+B: Got it, a chocolate chip cookie. Anything else?
+C: no
+B: That comes to $2.00. Can I get a name for the order?
+C: Bram
+B: Thanks, Bram. Your order will be at the end of the counter.
+
+C: your shop is so cozy
+B: Thanks, we're glad you like it. What would you like?
+C: a hot choc with vanilla
+B: Which size would you like: small, medium or large?
+C: small
+B: Got it, a small hot chocolate with vanilla. Anything else?
+C: no thanks
+B: That comes to $4.00. Can I get a name for the order?
+C: Lola
+B: Thanks, Lola. Your order will be at the end of the counter.
+
+C: large mocha
+B: Got it, a large mocha. Anything else?
+C: hmm, the chai latte is cheaper right?
+B: Yes, the chai latte is cheaper than the mocha in every size. Would you like the chai?
+C: yes, large chai
+B: Okay, changed to a large chai latte. Anything else?
+C: no
+B: That comes to $5.25. Can I get a name for the order?
+C: Omar
+B: Thanks, Omar. Your order will be at the end of the counter.
+
+C: medium latte
+B: Got it, a medium latte. Anything else?
+C: that's it
+B: That comes to $4.75. Can I get a name for the order?
+C: can I pay by card?
+B: Yes, you can pay by card. Can I get a name for the order?
+C: Ali
+B: Thanks, Ali. Your order will be at the end of the counter.
+
+C: does the latte come with an extra shot
+B: No, an extra shot is +$0.75. What would you like?
+C: large latte with extra shot
+B: Got it, a large latte with an extra shot. Anything else?
+C: yep
+B: That comes to $6.00. Can I get a name for the order?
+C: Fia
+B: Thanks, Fia. Your order will be at the end of the counter.
+
+C: small iced mocha
+B: Got it, a small iced mocha. Anything else?
+C: can you add an extra shot and oat milk
+B: Okay, a small iced mocha with an extra shot and oat milk. Anything else?
+C: nope
+B: That comes to $6.25. Can I get a name for the order?
+C: Elsa
+B: Thanks, Elsa. Your order will be at the end of the counter.
+
+C: tea
+B: We have green tea and black tea. Which would you like?
+C: green
+B: Which size would you like: small, medium or large?
+C: medium
+B: Got it, a medium green tea. Anything else?
+C: a cookie too
+B: Got it, a medium green tea and a cookie. Anything else?
+C: no
+B: That comes to $5.25. Can I get a name for the order?
+C: Pim
+B: Thanks, Pim. Your order will be at the end of the counter.
+
+C: cancel my order
+B: You don't have an order yet. What would you like?
+C: oh ok, one medium latte
+B: Got it, a medium latte. Anything else?
+C: no
+B: That comes to $4.75. Can I get a name for the order?
+C: Gil
+B: Thanks, Gil. Your order will be at the end of the counter.
+
+C: is the banana bread gluten free
+B: No, the oatmeal is the only gluten-free food we have. What would you like?
+C: oatmeal
+B: Got it, an oatmeal. Anything else?
+C: and a medium latte
+B: Got it, an oatmeal and a medium latte. Anything else?
+C: no
+B: That comes to $8.75. Can I get a name for the order?
+C: Oriel
+B: Thanks, Oriel. Your order will be at the end of the counter.
+
+C: 2 chai lattes
+B: Which size would you like: small, medium or large?
+C: one small one large
+B: Got it, a small chai latte and a large chai latte. Anything else?
+C: that's it
+B: That comes to $9.50. Can I get a name for the order?
+C: Tobi
+B: Thanks, Tobi. Your order will be at the end of the counter.
+
+C: hey can i get a bagel, warmed, and a small americano
+B: Got it, a warmed bagel with cream cheese and a small americano. Anything else?
+C: no
+B: That comes to $6.75. Can I get a name for the order?
+C: Lorcan
+B: Thanks, Lorcan. Your order will be at the end of the counter.
+
+C: morning, a chocolate croissant and small drip
+B: Got it, a chocolate croissant and a small drip coffee. Anything else?
+C: ah no, medium drip
+B: Okay, changed to a medium drip coffee. Anything else?
+C: no
+B: That comes to $6.75. Can I get a name for the order?
+C: Brie
+B: Thanks, Brie. Your order will be at the end of the counter.
+
+C: large chai latte
+B: Got it, a large chai latte. Anything else?
+C: cancel it, make it a hot choc small
+B: Okay, changed to a small hot chocolate. Anything else?
+C: no
+B: That comes to $3.50. Can I get a name for the order?
+C: Jett
+B: Thanks, Jett. Your order will be at the end of the counter.
+
+C: could i get a plain croissant
+B: Got it, a plain croissant. Anything else?
+C: and a cold brew
+B: Which size would you like: small, medium or large?
+C: small
+B: Got it, a plain croissant and a small cold brew. Anything else?
+C: no
+B: That comes to $7.25. Can I get a name for the order?
+C: Ina
+B: Thanks, Ina. Your order will be at the end of the counter.
+
+C: hi
+B: Hi, what can I get you?
+C: bye, changed my mind
+B: Okay, no order then. Goodbye, have a good day.
+
+C: hi
+B: Hi, what can I get you?
+C: nothing, just wanted to ask if you close at 6
+B: Yes, we close at 6pm every day. What would you like?
+C: thanks, bye
+B: You're welcome, goodbye.

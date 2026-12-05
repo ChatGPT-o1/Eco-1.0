@@ -35,15 +35,40 @@ ANY_WORD = "|".join(sorted(ITEMS | MODS | TAIL | JOIN, key=len, reverse=True))
 RUN = re.compile(rf"\b(?:{ORDER_WORD})\b(?:(?:,?\s+|,\s*)(?:{ANY_WORD})\b)*", re.I)
 PRICE = re.compile(r"\$\d+(?:\.\d{1,2})?")
 TEMPLATE_MIN = int(os.environ.get("TEMPLATE_MIN", 25))  # a template needs this many training replies
-SIM = float(os.environ.get("SIM", 0.4))  # replies join a group when this similar (cosine of their word counts)
+SIM = float(os.environ.get("SIM", 0.5))  # replies join a group when this similar (cosine of rarity-weighted word counts)
 BALANCE = os.environ.get("BALANCE", "0") == "1"  # weight rare templates up in training (more varied, less often right)
-IDF = os.environ.get("IDF", "0") == "1"  # weight words by rarity (splits one kind of reply by its wording: worse)
+IDF = os.environ.get("IDF", "1") == "1"  # without rarity weights, common words (the, is) merge different answers
 
 
-def delex(reply, fills=None):
-    """The barista reply with the ordered items as {order} and prices as {price}; the wifi password is kept.
-    fills, if given, collects what each slot replaced, in order."""
-    s = reply.replace("coffee123", "\x01")
+NOT_NAMES = set("""i thanks thank sure got it hi hello hey sorry yes no okay ok your the that this we you our a an and is for
+to of on in good great morning afternoon evening have nice day welcome enjoy here coming right up one two corner cafe cornercafe
+wifi card cash phone what can anything else size name order total sounds perfect awesome cool""".split())
+
+
+def name_slots(reply, prev):
+    """A capitalized word the barista repeats from the customer's last message (not the first word, not a menu or common
+    word) is the customer's name: {name}. Neighbouring ones join (Mrs. Dunn)."""
+    said = {t.lower().rstrip(".") for t in re.findall(r"[A-Za-z][A-Za-z'.-]*", prev)}
+    spans = []
+    for m in re.finditer(r"[A-Z][A-Za-z'-]*\.?", reply):
+        w = m.group(0).rstrip(".").lower()
+        if m.start() == 0 or len(w) < 2 or w not in said or w in NOT_NAMES or w in ITEMS | MODS | TAIL:
+            continue
+        end = m.end() if w in ("mr", "mrs", "ms", "dr") else m.start() + len(m.group(0).rstrip("."))
+        if spans and reply[spans[-1][1]:m.start()].strip() in ("", "."):
+            spans[-1][1] = end
+        else:
+            spans.append([m.start(), end])
+    for a, b in reversed(spans):
+        reply = reply[:a] + "{name}" + reply[b:]
+    return reply
+
+
+def delex(reply, fills=None, prev=""):
+    """The barista reply with the ordered items as {order}, prices as {price} and the customer's name as {name} (prev is
+    the customer's message before it); the wifi password is kept. fills, if given, collects what each slot replaced."""
+    original = reply
+    s = name_slots(reply, prev).replace("coffee123", "\x01")
 
     def run(m):
         words = re.findall(r"[A-Za-z]+", m.group(0))
@@ -62,8 +87,10 @@ def delex(reply, fills=None):
     s = re.sub(r"\{order\}(?:,?\s+(?:and\s+)?(?:an?\s+)?\{order\})+", "{order}", s)
     s = s.replace("\x01", "coffee123")
     if fills is not None:  # what each slot stands for, read back by aligning the reply with its delexicalized form
-        pat = "^" + re.escape(s).replace(re.escape("{order}"), "(.+?)").replace(re.escape("{price}"), "(.+?)") + "$"
-        m = re.match(pat, reply)
+        pat = "^" + re.escape(s)
+        for slot in ("{order}", "{price}", "{name}"):
+            pat = pat.replace(re.escape(slot), "(.+?)")
+        m = re.match(pat + "$", original)
         fills.extend(m.groups() if m else [])
     return s
 
@@ -72,17 +99,19 @@ def fix_constant_slots(rep, originals):
     """A slot that stands for the same words in most replies of a template (+$0.75 for oat milk, "coffee" in "any coffee
     drink can be decaf") is a fixed fact, not the customer's order: put the words back."""
     fills = []
-    for r in originals:
+    for p, r in originals:
         f = []
-        if delex(r, f) == rep and f:
+        if delex(r, f, p) == rep and f:
             fills.append(f)
     if not fills:
         return rep
-    n = rep.count("{order}") + rep.count("{price}")
-    out, parts = rep, re.split(r"(\{order\}|\{price\})", rep)
+    n = rep.count("{order}") + rep.count("{price}") + rep.count("{name}")
+    out, parts = rep, re.split(r"(\{order\}|\{price\}|\{name\})", rep)
     slot = 0
     for i, part in enumerate(parts):
-        if part in ("{order}", "{price}"):
+        if part == "{name}":
+            slot += 1
+        elif part in ("{order}", "{price}"):
             c = collections.Counter(f[slot] for f in fills if len(f) == n)
             if c and c.most_common(1)[0][1] >= (0.7 if part == "{price}" else 0.9) * len(fills):
                 parts[i] = c.most_common(1)[0][0]
@@ -112,8 +141,9 @@ def read(pattern):
 
 
 def find_templates(replies):
-    """Leader clustering of delexicalized replies, most frequent first. Returns group_of(key) and the key counts."""
-    keys = collections.Counter(key(delex(r)) for r in replies)
+    """Leader clustering of delexicalized replies ((customer message, reply) pairs), most frequent first.
+    Returns group_of(key) and the key counts."""
+    keys = collections.Counter(key(delex(r, prev=p)) for p, r in replies)
     vocab = sorted({w for k in keys for w in k.split()})
     wid = {w: i for i, w in enumerate(vocab)}
     df = collections.Counter(w for k in keys for w in set(k.split()))
@@ -184,7 +214,7 @@ def main():
           f"{len(tr_convs):,} train, {len(te_convs):,} held out")
 
     # 1. templates, from the training replies only
-    tr_replies = [c[k] for c in tr_convs for k in range(1, len(c), 2)]
+    tr_replies = [(c[k - 1], c[k]) for c in tr_convs for k in range(1, len(c), 2)]
     group_of, keys = find_templates(tr_replies)
     size = collections.Counter()
     for k, n in keys.items():
@@ -193,21 +223,22 @@ def main():
     gid = {g: i for i, g in enumerate(kept)}
     K = len(kept)
     texts = collections.defaultdict(collections.Counter)
-    for r in tr_replies:
-        g = group_of(key(delex(r)))
+    for p, r in tr_replies:
+        d = delex(r, prev=p)
+        g = group_of(key(d))
         if g in gid:
-            texts[gid[g]][delex(r)] += 1
+            texts[gid[g]][d] += 1
     tmpl = [fix_constant_slots(texts[i].most_common(1)[0][0], tr_replies) for i in range(K)]
 
-    def template_of(reply):
-        return gid.get(group_of(key(delex(reply))))  # None: the reply fits no template
+    def template_of(msg, reply):
+        return gid.get(group_of(key(delex(reply, prev=msg))))  # None: the reply fits no template
 
     def pairs(cs):
         out = []
         for c in cs:
             prev = "START"
             for k in range(0, len(c) - 1, 2):
-                y = template_of(c[k + 1])
+                y = template_of(c[k], c[k + 1])
                 out.append((prev, c[k], y))
                 prev = y if y is not None else "OTHER"
         return out
@@ -220,8 +251,12 @@ def main():
     for i in range(K):
         print(f"  {i:3d} {size[kept[i]]:5d}  {tmpl[i]}")
 
-    seen = {" ".join(sorted(words(m))) for _, m, _ in train}
-    new = np.array([" ".join(sorted(words(m))) not in seen for _, m, _ in test])
+    # "new wording": the message's known words (words that occur in training) form a set no training message has.
+    # Unknown words alone (a customer's name) do not make a message new: a bare name is a pattern training has.
+    vocab = {w for _, m, _ in train for w in words(m)}
+    known = lambda m: " ".join(sorted(w for w in words(m) if w in vocab))
+    seen = {known(m) for _, m, _ in train}
+    new = np.array([known(m) not in seen for _, m, _ in test])
     yt = np.array([y for _, _, y in test])
     ytr = np.array([y for _, _, y in train])
     print(f"\nheld-out messages worded differently from every training message: {new.mean():.0%} ({new.sum():,})")

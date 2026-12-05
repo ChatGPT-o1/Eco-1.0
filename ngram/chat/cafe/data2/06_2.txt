@@ -1,0 +1,805 @@
+C: this chai is lukewarm at best, can u remake it
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes please, that would be great
+B: Sure, I'll take care of it now at no charge.
+
+C: hey! got a mocha but no whip on it, i thought mocha came with free whip
+B: Sorry about that. I can remake or replace it for free right away.
+C: a remake with whip would be lovely, thanks
+B: Sure, I'll take care of it now at no charge.
+C: cheers mate
+B: You're welcome! Have a good one.
+
+C: a large drip
+B: Got it, that's a large drip coffee. Anything else?
+C: nope, that's it
+B: That comes to $3.50. Can I get a name for the order?
+C: Elise
+B: Thanks, Elise! Your order will be at the end of the counter.
+C: it spilled on the counter before i grabbed it, can u redo it
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes redo please
+B: Sure, I'll take care of it now at no charge.
+
+C: no croissant in my bag, just coffee
+B: Sorry about that. I can remake or replace it for free right away.
+C: replace it
+B: Sure, I'll take care of it now at no charge.
+
+C: latte pls
+B: Which size would you like: small, medium or large?
+C: med
+B: Got it, that's a medium latte. Anything else?
+C: nope
+B: That comes to $4.75. Can I get a name for the order?
+C: Dom
+B: Thanks, Dom! Your order will be at the end of the counter.
+C: it's way too sweet, like someone dumped vanilla in it
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake it without the vanilla
+B: Sure, I'll take care of it now at no charge.
+
+C: the oatmeal is cold and has no milk in it at all
+B: Sorry about that. I can remake or replace it for free right away.
+C: please remake it, thanks heaps
+B: Sure, I'll take care of it now at no charge.
+
+C: small mocha
+B: Got it, that's a small mocha. Anything else?
+C: also a blueberry muffin
+B: Sorry, the blueberry muffin is sold out today. The closest thing we have is the banana bread.
+C: fine, banana bread then
+B: Got it, that's a small mocha and a banana bread. Anything else?
+C: no
+B: That comes to $8.00. Can I get a name for the order?
+C: Pim
+B: Thanks, Pim! Your order will be at the end of the counter.
+C: the banana bread is missing from my bag
+B: Sorry about that. I can remake or replace it for free right away.
+C: replace it pls
+B: Sure, I'll take care of it now at no charge.
+
+C: cold brew came out hot and steaming, not cold
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake it cold please
+B: Sure, I'll take care of it now at no charge.
+
+C: i want a green tea
+B: Which size would you like: small, medium or large?
+C: large
+B: Got it, that's a large green tea. Anything else?
+C: no
+B: That comes to $3.75. Can I get a name for the order?
+C: Hal
+B: Thanks, Hal! Your order will be at the end of the counter.
+C: the lid popped off and the tea is down my coat
+B: Sorry about that. I can remake or replace it for free right away.
+
+C: the turkey sandwich came out with no turkey in it
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes replace it, thank you
+B: Sure, I'll take care of it now at no charge.
+
+C: hi! quick one: my americano is really cold and kind of sour
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake please, ty
+B: Sure, I'll take care of it now at no charge.
+C: have a nice day
+B: You're welcome! Have a good one.
+
+C: morning! 2 cappuccinos, both small
+B: Got it, that's two small cappuccinos. Anything else?
+C: and one plain croissant
+B: Got it, that's two small cappuccinos and a plain croissant. Anything else?
+C: nope thats all
+B: That comes to $11.25. Can I get a name for the order?
+C: Mina
+B: Thanks, Mina! Your order will be at the end of the counter.
+C: one cappuccino is cold and the other tastes like plain milk
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake both pls
+B: Sure, I'll take care of it now at no charge.
+
+C: my black tea is lukewarm, come on
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake it
+B: Sure, I'll take care of it now at no charge.
+
+C: i ordered a cookie but you gave me a croissant
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes swap it
+B: Sure, I'll take care of it now at no charge.
+C: thanks
+B: You're welcome! Have a good one.
+
+C: large chai latte
+B: Got it, that's a large chai latte. Anything else?
+C: no
+B: That comes to $5.25. Can I get a name for the order?
+C: Noor
+B: Thanks, Noor! Your order will be at the end of the counter.
+C: its the wrong size, i got a small
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake it large pls
+B: Sure, I'll take care of it now at no charge.
+
+C: spilled my hot chocolate on the way out lol, can u make another
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes make another one
+B: Sure, I'll take care of it now at no charge.
+
+C: just a drip coffee, medium
+B: Got it, that's a medium drip coffee. Anything else?
+C: nah
+B: That comes to $3.00. Can I get a name for the order?
+C: Lee
+B: Thanks, Lee! Your order will be at the end of the counter.
+C: it's ice cold, i'd like it hot
+B: Sorry about that. I can remake or replace it for free right away.
+
+C: this americano tastes like a latte, why is there milk
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes remake it black
+B: Sure, I'll take care of it now at no charge.
+
+C: green tea small
+B: Got it, that's a small green tea. Anything else?
+C: yep, egg sandwich
+B: Got it, that's a small green tea and an egg sandwich. Anything else?
+C: no
+B: That comes to $8.25. Can I get a name for the order?
+C: Kiko
+B: Thanks, Kiko! Your order will be at the end of the counter.
+C: the egg sandwich is missing, all i got is tea
+B: Sorry about that. I can remake or replace it for free right away.
+
+C: my cold brew has a ton of syrup in it, way sweeter than it should be
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes please redo it
+B: Sure, I'll take care of it now at no charge.
+
+C: hiya, cookie + a black tea
+B: Which size would you like: small, medium or large?
+C: small
+B: Got it, that's a chocolate chip cookie and a small black tea. Anything else?
+C: nope, thats all
+B: That comes to $4.50. Can I get a name for the order?
+C: Vic
+B: Thanks, Vic! Your order will be at the end of the counter.
+C: the cookie's gone, the tea is in the cup. no cookie
+B: Sorry about that. I can remake or replace it for free right away.
+C: replace the cookie pls
+B: Sure, I'll take care of it now at no charge.
+
+C: hot chocolate is spilled on the floor, the cup is empty
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake please
+B: Sure, I'll take care of it now at no charge.
+
+C: my egg sandwich is cold in the middle, can it be warmed
+B: Sorry about that. I can remake or replace it for free right away.
+C: a warmed one would be perfect
+B: Sure, I'll take care of it now at no charge.
+C: thank you kindly
+B: You're welcome! Have a good one.
+
+C: large mocha no whip
+B: Got it, that's a large mocha with no whipped cream. Anything else?
+C: that's all
+B: That comes to $5.75. Can I get a name for the order?
+C: Rafa
+B: Thanks, Rafa! Your order will be at the end of the counter.
+C: they put whipped cream on it, I said no
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes remake it without
+B: Sure, I'll take care of it now at no charge.
+
+C: my bagel came without the cream cheese, i wanted it
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes remake it
+B: Sure, I'll take care of it now at no charge.
+
+C: latte with oat
+B: Which size would you like: small, medium or large?
+C: small
+B: Got it, that's a small latte with oat milk. Anything else?
+C: thats it
+B: That comes to $5.00. Can I get a name for the order?
+C: Jaz
+B: Thanks, Jaz! Your order will be at the end of the counter.
+C: whole milk, not oat
+B: Sorry about that. I can remake or replace it for free right away.
+C: redo it
+B: Sure, I'll take care of it now at no charge.
+
+C: my cappuccino is cold, can you redo it
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes
+B: Sure, I'll take care of it now at no charge.
+
+C: medium cold brew and a chocolate croissant
+B: Got it, that's a medium cold brew and a chocolate croissant. Anything else?
+C: no
+B: That comes to $8.25. Can I get a name for the order?
+C: Ola
+B: Thanks, Ola! Your order will be at the end of the counter.
+C: the croissant isn't in the bag but the drink is
+B: Sorry about that. I can remake or replace it for free right away.
+C: just replace the croissant, thanks
+B: Sure, I'll take care of it now at no charge.
+
+C: this drip is so cold I think someone forgot to pour it hot
+B: Sorry about that. I can remake or replace it for free right away.
+C: redo please
+B: Sure, I'll take care of it now at no charge.
+
+C: hello! can I get a cappuccino and a mocha
+B: Which size would you like: small, medium or large?
+C: both medium
+B: Got it, that's a medium cappuccino and a medium mocha. Anything else?
+C: nope
+B: That comes to $9.75. Can I get a name for the order?
+C: Sia
+B: Thanks, Sia! Your order will be at the end of the counter.
+C: they swapped them, i got the mocha but i wanted the cappuccino
+B: Sorry about that. I can remake or replace it for free right away.
+C: swap them back please, the one i got is the mocha
+B: Sure, I'll take care of it now at no charge.
+
+C: my lemonade is missing, I just got a napkin
+B: Sorry about that. I can remake or replace it for free right away.
+C: can you replace it
+B: Sure, I'll take care of it now at no charge.
+
+C: my iced coffee is warm, not iced at all
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes remake it iced
+B: Sure, I'll take care of it now at no charge.
+C: perfect, thanks
+B: You're welcome! Have a good one.
+
+C: small americano please
+B: Got it, that's a small americano. Anything else?
+C: that's all
+B: That comes to $3.25. Can I get a name for the order?
+C: Finn
+B: Thanks, Finn! Your order will be at the end of the counter.
+C: i asked for no milk and this has milk
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake without the milk, thanks
+B: Sure, I'll take care of it now at no charge.
+
+C: my orange juice tastes like it went bad, sour and off
+B: Sorry about that. I can remake or replace it for free right away.
+C: a new one please
+B: Sure, I'll take care of it now at no charge.
+
+C: small iced coffee
+B: Got it, that's a small iced coffee. Anything else?
+C: nope
+B: That comes to $3.50. Can I get a name for the order?
+C: Yusuf
+B: Thanks, Yusuf! Your order will be at the end of the counter.
+C: its tipped over on the tray, all coffee on the floor
+B: Sorry about that. I can remake or replace it for free right away.
+
+C: hi can i get a mocha with almond milk
+B: Which size would you like: small, medium or large?
+C: small
+B: Got it, that's a small mocha with almond milk. Anything else?
+C: no thanks thats it
+B: That comes to $5.50. Can I get a name for the order?
+C: Tess
+B: Thanks, Tess! Your order will be at the end of the counter.
+C: no almond milk in it, its whole milk
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake it with almond
+B: Sure, I'll take care of it now at no charge.
+
+C: hot chocolate tastes like warm milk, there's no chocolate in it
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake it
+B: Sure, I'll take care of it now at no charge.
+
+C: espresso pls, and a chocolate chip cookie
+B: Got it, that's an espresso and a chocolate chip cookie. Anything else?
+C: that's all
+B: That comes to $4.75. Can I get a name for the order?
+C: Bea
+B: Thanks, Bea! Your order will be at the end of the counter.
+C: the espresso is cold and the cookie is missing
+B: Sorry about that. I can remake or replace it for free right away.
+
+C: the mocha came out with no chocolate in it, it's just milk
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes redo it
+B: Sure, I'll take care of it now at no charge.
+
+C: is it possible to get my chai remade? it's gone cold
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes please
+B: Sure, I'll take care of it now at no charge.
+C: great, thanks!
+B: You're welcome! Have a good one.
+
+C: two chai lattes, one small one large
+B: Got it, that's a small chai latte and a large chai latte. Anything else?
+C: that's it
+B: That comes to $9.50. Can I get a name for the order?
+C: Grace
+B: Thanks, Grace! Your order will be at the end of the counter.
+C: the large one came out small
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake the large one, cheers
+B: Sure, I'll take care of it now at no charge.
+
+C: cookie came out crumbly and cold. redo it?
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes
+B: Sure, I'll take care of it now at no charge.
+
+C: cold brew medium
+B: Got it, that's a medium cold brew. Anything else?
+C: nope
+B: That comes to $4.50. Can I get a name for the order?
+C: Yvette
+B: Thanks, Yvette! Your order will be at the end of the counter.
+C: this is a tea, not a cold brew. wrong cup
+B: Sorry about that. I can remake or replace it for free right away.
+
+C: my chocolate croissant has no chocolate in it, just pastry
+B: Sorry about that. I can remake or replace it for free right away.
+C: replace it
+B: Sure, I'll take care of it now at no charge.
+
+C: chai latte medium
+B: Got it, that's a medium chai latte. Anything else?
+C: yes oat milk for it
+B: Got it, that's a medium chai latte with oat milk. Anything else?
+C: no that's it
+B: That comes to $5.50. Can I get a name for the order?
+C: Hiro
+B: Thanks, Hiro! Your order will be at the end of the counter.
+C: this has regular milk, not the oat
+B: Sorry about that. I can remake or replace it for free right away.
+
+C: my drip is cold, i sat for five minutes
+B: Sorry about that. I can remake or replace it for free right away.
+C: redo it pls
+B: Sure, I'll take care of it now at no charge.
+
+C: small hot chocolate and a banana bread
+B: Got it, that's a small hot chocolate and a banana bread. Anything else?
+C: that's all
+B: That comes to $6.75. Can I get a name for the order?
+C: Mark
+B: Thanks, Mark! Your order will be at the end of the counter.
+C: the hot chocolate has no whipped cream on it, free for hot choc
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake with whip please
+B: Sure, I'll take care of it now at no charge.
+
+C: lemonade is room temp, it's not cold at all
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake please
+B: Sure, I'll take care of it now at no charge.
+
+C: hey my cookie is burnt on the bottom
+B: Sorry about that. I can remake or replace it for free right away.
+C: replace it pls
+B: Sure, I'll take care of it now at no charge.
+C: thanks so much, you're nice
+B: You're welcome! Have a good one.
+
+C: large drip and a chocolate croissant
+B: Got it, that's a large drip coffee and a chocolate croissant. Anything else?
+C: nope
+B: That comes to $7.25. Can I get a name for the order?
+C: Yuki
+B: Thanks, Yuki! Your order will be at the end of the counter.
+C: the croissant is plain, i wanted chocolate
+B: Sorry about that. I can remake or replace it for free right away.
+C: replace it w chocolate pls
+B: Sure, I'll take care of it now at no charge.
+
+C: my green tea got knocked over and it's all over my bag, can u redo it
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes please
+B: Sure, I'll take care of it now at no charge.
+
+C: hiya, one black tea, one green tea, both large
+B: Got it, that's a large black tea and a large green tea. Anything else?
+C: nah
+B: That comes to $7.25. Can I get a name for the order?
+C: Ash
+B: Thanks, Ash! Your order will be at the end of the counter.
+C: they swapped my tea, black tea tastes like green now
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake both, thanks
+B: Sure, I'll take care of it now at no charge.
+
+C: my egg sandwich got squished and the egg fell out
+B: Sorry about that. I can remake or replace it for free right away.
+C: replace it
+B: Sure, I'll take care of it now at no charge.
+
+C: I'd like a cappuccino
+B: Which size would you like: small, medium or large?
+C: medium
+B: Got it, that's a medium cappuccino. Anything else?
+C: nope
+B: That comes to $4.50. Can I get a name for the order?
+C: Rosie
+B: Thanks, Rosie! Your order will be at the end of the counter.
+C: this is a latte, not a cappuccino
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake it
+B: Sure, I'll take care of it now at no charge.
+
+C: my americano is basically warm water, can you remake it
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes
+B: Sure, I'll take care of it now at no charge.
+
+C: the chai was super sweet, like a dessert drink
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake it please, not so sweet
+B: Sure, I'll take care of it now at no charge.
+C: cheers
+B: You're welcome! Have a good one.
+
+C: small latte, medium mocha
+B: Got it, that's a small latte and a medium mocha. Anything else?
+C: no
+B: That comes to $9.50. Can I get a name for the order?
+C: Mateo
+B: Thanks, Mateo! Your order will be at the end of the counter.
+C: my mocha is missing the whipped cream and my latte is cold
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake them both
+B: Sure, I'll take care of it now at no charge.
+
+C: my oatmeal is stiff and cold, like it sat out all morning
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake pls
+B: Sure, I'll take care of it now at no charge.
+
+C: small americano with an extra shot
+B: Got it, that's a small americano with an extra shot. Anything else?
+C: thats it
+B: That comes to $4.00. Can I get a name for the order?
+C: Ruben
+B: Thanks, Ruben! Your order will be at the end of the counter.
+C: its way weaker than an americano should be, no extra shot in it
+B: Sorry about that. I can remake or replace it for free right away.
+C: pls redo it with the shot
+B: Sure, I'll take care of it now at no charge.
+
+C: could u remake my mocha its gone cold
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes remake pls
+B: Sure, I'll take care of it now at no charge.
+C: thanks
+B: You're welcome! Have a good one.
+
+C: hot chocolate came out with the lid off and it went all over the sleeve
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake it please
+B: Sure, I'll take care of it now at no charge.
+
+C: 2 oat lattes, both small
+B: Got it, that's two small lattes with oat milk. Anything else?
+C: no
+B: That comes to $10.00. Can I get a name for the order?
+C: Kenji
+B: Thanks, Kenji! Your order will be at the end of the counter.
+C: they came with whole milk
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake both with oat
+B: Sure, I'll take care of it now at no charge.
+
+C: the oatmeal is missing, just the cup of coffee
+B: Sorry about that. I can remake or replace it for free right away.
+C: replace it
+B: Sure, I'll take care of it now at no charge.
+
+C: small drip
+B: Got it, that's a small drip coffee. Anything else?
+C: nope
+B: That comes to $2.50. Can I get a name for the order?
+C: Dara
+B: Thanks, Dara! Your order will be at the end of the counter.
+C: this drip is cold, remake it hot
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes ok
+B: Sure, I'll take care of it now at no charge.
+
+C: the egg sandwich is cold and the bread is soggy
+B: Sorry about that. I can remake or replace it for free right away.
+C: replace it
+B: Sure, I'll take care of it now at no charge.
+
+C: small black tea pls
+B: Got it, that's a small black tea. Anything else?
+C: no
+B: That comes to $2.50. Can I get a name for the order?
+C: Zed
+B: Thanks, Zed! Your order will be at the end of the counter.
+C: it spilled on the way to my table
+B: Sorry about that. I can remake or replace it for free right away.
+
+C: large latte and a plain croissant
+B: Got it, that's a large latte and a plain croissant. Anything else?
+C: no thanks
+B: That comes to $8.50. Can I get a name for the order?
+C: Nell
+B: Thanks, Nell! Your order will be at the end of the counter.
+C: the croissant is chocolate, but i asked for plain
+B: Sorry about that. I can remake or replace it for free right away.
+C: ok yes please replace it
+B: Sure, I'll take care of it now at no charge.
+
+C: my cold brew is hot! remake pls
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes
+B: Sure, I'll take care of it now at no charge.
+
+C: medium mocha
+B: Got it, that's a medium mocha. Anything else?
+C: no thanks
+B: That comes to $5.25. Can I get a name for the order?
+C: Ian
+B: Thanks, Ian! Your order will be at the end of the counter.
+C: its way too sweet and i didnt ask for any caramel
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake without the caramel
+B: Sure, I'll take care of it now at no charge.
+
+C: my chocolate chip cookie is stale and hard to bite
+B: Sorry about that. I can remake or replace it for free right away.
+C: replace it pls
+B: Sure, I'll take care of it now at no charge.
+
+C: large cappuccino
+B: Got it, that's a large cappuccino. Anything else?
+C: yes a bagel with cream cheese
+B: Got it, that's a large cappuccino and a bagel with cream cheese. Anything else?
+C: no
+B: That comes to $8.50. Can I get a name for the order?
+C: Olu
+B: Thanks, Olu! Your order will be at the end of the counter.
+C: the bagel has no cream cheese on it
+B: Sorry about that. I can remake or replace it for free right away.
+
+C: that drink looks more like a chai than my cappuccino, pls redo
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes redo it
+B: Sure, I'll take care of it now at no charge.
+
+C: quick question, can i get my hot chocolate remade? the whip is too much
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes please
+B: Sure, I'll take care of it now at no charge.
+C: thanks
+B: You're welcome! Have a good one.
+
+C: black tea large
+B: Got it, that's a large black tea. Anything else?
+C: nope
+B: That comes to $3.50. Can I get a name for the order?
+C: Hae
+B: Thanks, Hae! Your order will be at the end of the counter.
+C: i got it and the lid's off, tea is on the floor now
+B: Sorry about that. I can remake or replace it for free right away.
+
+C: a plain croissant and a banana bread
+B: Got it, that's a plain croissant and a banana bread. Anything else?
+C: nope that's it
+B: That comes to $6.50. Can I get a name for the order?
+C: Jemma
+B: Thanks, Jemma! Your order will be at the end of the counter.
+C: the banana bread is crumbled up in the bag
+B: Sorry about that. I can remake or replace it for free right away.
+C: replace it, thanks
+B: Sure, I'll take care of it now at no charge.
+
+C: my mocha leaked out the side of the cup
+B: Sorry about that. I can remake or replace it for free right away.
+C: redo it please
+B: Sure, I'll take care of it now at no charge.
+
+C: decaf drip, medium
+B: Got it, that's a medium decaf drip coffee. Anything else?
+C: yes a small cold brew
+B: Got it, that's a medium decaf drip coffee and a small cold brew. Anything else?
+C: no
+B: That comes to $7.00. Can I get a name for the order?
+C: Ada
+B: Thanks, Ada! Your order will be at the end of the counter.
+C: the decaf is regular coffee, i can taste it
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake the decaf one pls
+B: Sure, I'll take care of it now at no charge.
+
+C: my oatmeal is runny, and it was supposed to be thick
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes
+B: Sure, I'll take care of it now at no charge.
+
+C: good afternoon! my egg sandwich was supposed to be warm but its cold
+B: Sorry about that. I can remake or replace it for free right away.
+C: please redo it hot
+B: Sure, I'll take care of it now at no charge.
+C: thanks a bunch
+B: You're welcome! Have a good one.
+
+C: medium cappuccino with an extra shot
+B: Got it, that's a medium cappuccino with an extra shot. Anything else?
+C: no
+B: That comes to $5.25. Can I get a name for the order?
+C: Leo
+B: Thanks, Leo! Your order will be at the end of the counter.
+C: there's no extra shot in it, it's only a regular cappuccino
+B: Sorry about that. I can remake or replace it for free right away.
+C: make it again with the shot
+B: Sure, I'll take care of it now at no charge.
+
+C: chocolate croissant is squished, the chocolate is all over the bag
+B: Sorry about that. I can remake or replace it for free right away.
+C: replace it
+B: Sure, I'll take care of it now at no charge.
+
+C: hey, grab me a cold brew, large
+B: Got it, that's a large cold brew. Anything else?
+C: no
+B: That comes to $5.00. Can I get a name for the order?
+C: Pia
+B: Thanks, Pia! Your order will be at the end of the counter.
+C: this is a warm drink, I asked for cold
+B: Sorry about that. I can remake or replace it for free right away.
+
+C: hi! small hot chocolate, and a chocolate chip cookie
+B: Got it, that's a small hot chocolate and a chocolate chip cookie. Anything else?
+C: no that's it
+B: That comes to $5.50. Can I get a name for the order?
+C: Malik
+B: Thanks, Malik! Your order will be at the end of the counter.
+C: the cookie is not in the bag
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes replace the cookie
+B: Sure, I'll take care of it now at no charge.
+
+C: my drip is warm on top but cold on the bottom
+B: Sorry about that. I can remake or replace it for free right away.
+C: redo please
+B: Sure, I'll take care of it now at no charge.
+
+C: is the blueberry muffin still around today?
+B: Sorry, the blueberry muffin is sold out today. The banana bread is the closest thing we have.
+C: ok I'll take the banana bread then
+B: Got it, that's a banana bread. Anything else?
+
+C: small latte
+B: Got it, that's a small latte. Anything else?
+C: nope
+B: That comes to $4.25. Can I get a name for the order?
+C: Kay
+B: Thanks, Kay! Your order will be at the end of the counter.
+C: the latte came out in a cup that was cracked, it's leaking
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake please
+B: Sure, I'll take care of it now at no charge.
+
+C: the orange juice came out warm, it should be cold
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes
+B: Sure, I'll take care of it now at no charge.
+
+C: medium iced coffee and one cookie
+B: Got it, that's a medium iced coffee and a chocolate chip cookie. Anything else?
+C: nope
+B: That comes to $6.00. Can I get a name for the order?
+C: Sunny
+B: Thanks, Sunny! Your order will be at the end of the counter.
+C: the iced coffee is hot and the cookie is cold
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake the coffee iced, the cookie is fine
+B: Sure, I'll take care of it now at no charge.
+
+C: my americano is tasting like cardboard, can u remake
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes
+B: Sure, I'll take care of it now at no charge.
+
+C: hi, i'd like a green tea, medium?
+B: Got it, that's a medium green tea. Anything else?
+C: no thanks
+B: That comes to $3.25. Can I get a name for the order?
+C: Zoe
+B: Thanks, Zoe! Your order will be at the end of the counter.
+C: it's way too cold, like cold water temp
+B: Sorry about that. I can remake or replace it for free right away.
+
+C: large mocha and a plain croissant
+B: Got it, that's a large mocha and a plain croissant. Anything else?
+C: nope
+B: That comes to $9.00. Can I get a name for the order?
+C: Ravi
+B: Thanks, Ravi! Your order will be at the end of the counter.
+C: the croissant is gone, mocha only
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes replace it, thanks
+B: Sure, I'll take care of it now at no charge.
+
+C: my cold brew is spilled all over my desk
+B: Sorry about that. I can remake or replace it for free right away.
+C: can u remake
+B: Sure, I'll take care of it now at no charge.
+
+C: chocolate croissant and a medium hot chocolate
+B: Got it, that's a chocolate croissant and a medium hot chocolate. Anything else?
+C: no thats all
+B: That comes to $7.75. Can I get a name for the order?
+C: Bo
+B: Thanks, Bo! Your order will be at the end of the counter.
+C: the hot chocolate is lukewarm and the croissant is cold
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake both please
+B: Sure, I'll take care of it now at no charge.
+
+C: my cappuccino is all over the table, the cup tipped
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes
+B: Sure, I'll take care of it now at no charge.
+
+C: a turkey sandwich
+B: Got it, that's a turkey sandwich. Anything else?
+C: nope
+B: That comes to $7.50. Can I get a name for the order?
+C: Lin
+B: Thanks, Lin! Your order will be at the end of the counter.
+C: the bread is stale and the turkey is cold
+B: Sorry about that. I can remake or replace it for free right away.
+
+C: hey i got my americano but it was made wrong i think
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes please remake it
+B: Sure, I'll take care of it now at no charge.
+C: ty!
+B: You're welcome! Have a good one.
+
+C: small chai latte and a cookie
+B: Got it, that's a small chai latte and a chocolate chip cookie. Anything else?
+C: nope
+B: That comes to $6.25. Can I get a name for the order?
+C: Hugh
+B: Thanks, Hugh! Your order will be at the end of the counter.
+C: the chai has no spice and the cookie is missing
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake all of it
+B: Sure, I'll take care of it now at no charge.
+
+C: my egg sandwich is cold and smashed flat
+B: Sorry about that. I can remake or replace it for free right away.
+C: replace it
+B: Sure, I'll take care of it now at no charge.
+
+C: hey, medium americano
+B: Got it, that's a medium americano. Anything else?
+C: add a veggie wrap too
+B: Got it, that's a medium americano and a veggie wrap. Anything else?
+C: that's all
+B: That comes to $10.75. Can I get a name for the order?
+C: Nico
+B: Thanks, Nico! Your order will be at the end of the counter.
+C: the veggie wrap is cold and the americano is cold too
+B: Sorry about that. I can remake or replace it for free right away.
+C: remake both pls
+B: Sure, I'll take care of it now at no charge.
+
+C: good morning, the cold brew I got is hot. can you do cold this time
+B: Sorry about that. I can remake or replace it for free right away.
+C: yes please
+B: Sure, I'll take care of it now at no charge.
+C: nice, thanks
+B: You're welcome! Have a good one.

@@ -1,0 +1,815 @@
+C: hi there
+B: Doing well, thanks, and glad you stopped in. What can I get you today?
+C: a mocha
+B: What size would you like: small, medium or large?
+C: large please
+B: Got it: one large mocha. Anything else?
+C: that's it
+B: That comes to $5.75. What name should I put on the order?
+C: Gwen
+B: Thanks, Gwen. Your order will be at the end of the counter.
+
+C: Hello! Could I please have a chai latte in a medium size, with oat milk?
+B: Got it: one medium chai latte with oat milk. Anything else?
+C: No, that is all. Thank you so much.
+B: That comes to $5.50. What name should I put on the order?
+C: Edward.
+B: Thanks, Edward. Your order will be at the end of the counter.
+
+C: flat white
+B: Sorry, we don't have flat whites. Our latte is the closest.
+C: ok small one
+B: Got it: one small latte. Anything else?
+C: nope
+B: That comes to $4.25. What name should I put on the order?
+C: Tomas
+B: Thanks, Tomas. Your order will be at the end of the counter.
+
+C: gud morning. can i git a cappucino large
+B: Got it: one large cappuccino. Anything else?
+C: nah thx
+B: That comes to $5.00. What name should I put on the order?
+C: Shay
+B: Thanks, Shay. Your order will be at the end of the counter.
+
+C: whats the password for the wifi
+B: The network is CornerCafe, and the password is coffee123.
+C: thx. can i get a cold brew small
+B: Got it: one small cold brew. Anything else?
+C: that's all
+B: That comes to $4.00. What name should I put on the order?
+C: Pia
+B: Thanks, Pia. Your order will be at the end of the counter.
+
+C: what time do u close
+B: We're open 7am to 6pm every day. What can I get you today?
+C: ok then 1 chocolate croissant
+B: Got it: one chocolate croissant. Anything else?
+C: nope
+B: That comes to $3.75. What name should I put on the order?
+C: Rosa
+B: Thanks, Rosa. Your order will be at the end of the counter.
+
+C: latte pls
+B: What size would you like: small, medium or large?
+C: med
+B: Got it: one medium latte. Anything else?
+C: no
+B: That comes to $4.75. What name should I put on the order?
+C: Ann
+B: Thanks, Ann. Your order will be at the end of the counter.
+
+C: yo can i get a big cold brew wit oat milk, fr
+B: Got it: one large cold brew with oat milk. Anything else?
+C: nah im good
+B: That comes to $5.75. What name should I put on the order?
+C: Kenji
+B: Thanks, Kenji. Your order will be at the end of the counter.
+
+C: does the choc chip cookie have nuts in it
+B: Yes, the cookie contains nuts. What can I get you today?
+C: ok then just a small black tea
+B: Got it: one small black tea. Anything else?
+C: nope
+B: That comes to $2.50. What name should I put on the order?
+C: Mabel
+B: Thanks, Mabel. Your order will be at the end of the counter.
+
+C: 2 chai lattes medium and a plain croissant
+B: Got it: two medium chai lattes and one plain croissant. Anything else?
+C: actually scratch one chai
+B: Okay, that's changed to one medium chai latte and one plain croissant. Anything else?
+C: nope
+B: That comes to $8.00. What name should I put on the order?
+C: Emil
+B: Thanks, Emil. Your order will be at the end of the counter.
+
+C: medium iced coffee and a blueberry muffin
+B: Sorry, the blueberry muffin is sold out today, but the banana bread is the closest at $3.25.
+C: ok banana bread then
+B: Got it: one medium iced coffee and one banana bread. Anything else?
+C: no
+B: That comes to $7.25. What name should I put on the order?
+C: Ivo
+B: Thanks, Ivo. Your order will be at the end of the counter.
+
+C: your espresso is so good
+B: Thanks, glad you like it. What can I get you today?
+C: ok 1 espresso then
+B: Got it: one espresso. Anything else?
+C: no thanks
+B: That comes to $2.75. What name should I put on the order?
+C: Pauline
+B: Thanks, Pauline. Your order will be at the end of the counter.
+C: bye!
+B: Goodbye, have a great day.
+
+C: turkey sandwich and a lemonade pls
+B: Got it: one turkey sandwich and one lemonade. Anything else?
+C: nope thats it
+B: That comes to $10.50. What name should I put on the order?
+C: Sasha
+B: Thanks, Sasha. Your order will be at the end of the counter.
+
+C: do you have decaf
+B: Yes, any coffee drink can be decaf. What can I get you today?
+C: ok a medium decaf latte
+B: Got it: one medium decaf latte. Anything else?
+C: no
+B: That comes to $4.75. What name should I put on the order?
+C: Sean
+B: Thanks, Sean. Your order will be at the end of the counter.
+
+C: how u pay
+B: We take card, cash or phone, but no checks.
+C: cool. small oatmeal
+B: Got it: one oatmeal. Anything else?
+C: nope
+B: That comes to $4.00. What name should I put on the order?
+C: Dot
+B: Thanks, Dot. Your order will be at the end of the counter.
+
+C: 3 small drips and 1 large cappuccino
+B: Got it: three small drip coffees and one large cappuccino. Anything else?
+C: that all
+B: That comes to $12.50. What name should I put on the order?
+C: Mira
+B: Thanks, Mira. Your order will be at the end of the counter.
+
+C: freezing out there, i need something hot
+B: Doing well, thanks, and glad you stopped in. What can I get you today?
+C: a hot chocolate
+B: What size would you like: small, medium or large?
+C: large
+B: Got it: one large hot chocolate. Anything else?
+C: no
+B: That comes to $4.50. What name should I put on the order?
+C: Ollie
+B: Thanks, Ollie. Your order will be at the end of the counter.
+
+C: medium americano w almond
+B: Got it: one medium americano with almond milk. Anything else?
+C: that's all
+B: That comes to $4.50. What name should I put on the order?
+C: Rhea
+B: Thanks, Rhea. Your order will be at the end of the counter.
+
+C: Oh hi, this place looks so cozy. Can I get a medium cappuccino?
+B: Got it: one medium cappuccino. Anything else?
+C: Maybe a banana bread too? Is it nut-free?
+B: The banana bread contains nuts. Anything else?
+C: No, just the cappuccino. Thanks!
+B: You're welcome. That comes to $4.50. What name should I put on the order?
+C: Lorna
+B: Thanks, Lorna. Your order will be at the end of the counter.
+
+C: cookie and a small drip, can I pay cash?
+B: Got it: one chocolate chip cookie and one small drip coffee. Anything else?
+C: nope
+B: That comes to $4.50. What name should I put on the order?
+C: Hollis
+B: Thanks, Hollis. Your order will be at the end of the counter.
+C: cash ok?
+B: Yes, we take cash, card or phone, but no checks.
+
+C: so i wanted to get like a large latte with skim milk and also maybe a chocolate croissant if thats possible and then i think thats it
+B: Got it: one large latte with skim milk and one chocolate croissant. Anything else?
+C: nope that's it
+B: That comes to $9.00. What name should I put on the order?
+C: Jasmin
+B: Thanks, Jasmin. Your order will be at the end of the counter.
+
+C: small drip coffee
+B: Got it: one small drip coffee. Anything else?
+C: no
+B: That comes to $2.50. What name should I put on the order?
+C: Nick
+B: Thanks, Nick. Your order will be at the end of the counter.
+C: it's too hot, can u remake it?
+B: Sorry about that. I can remake it for you right away, free of charge.
+C: thx
+B: You're welcome, enjoy your drink.
+
+C: can i get 2 bagels with cream cheese
+B: Got it: two bagels with cream cheese. Anything else?
+C: and can they be warm
+B: Yes, bagels can be warmed up. Anything else?
+C: yes, both warm
+B: Got it: two warmed bagels with cream cheese. Anything else?
+C: nah
+B: That comes to $7.00. What name should I put on the order?
+C: Ruiz
+B: Thanks, Ruiz. Your order will be at the end of the counter.
+
+C: medium cold brew to go
+B: Got it: one medium cold brew to go. Anything else?
+C: no
+B: That comes to $4.50. What name should I put on the order?
+C: Lenny
+B: Thanks, Lenny. Your order will be at the end of the counter.
+
+C: orange juice pls
+B: Got it: one orange juice. Anything else?
+C: a plain croissant too
+B: Got it: one orange juice and one plain croissant. Anything else?
+C: no
+B: That comes to $6.25. What name should I put on the order?
+C: Yuki
+B: Thanks, Yuki. Your order will be at the end of the counter.
+
+C: americano small and a choc croissant
+B: Got it: one small americano and one chocolate croissant. Anything else?
+C: nope
+B: That comes to $7.00. What name should I put on the order?
+C: Otis
+B: Thanks, Otis. Your order will be at the end of the counter.
+
+C: mocha medium, no whip, and a small green tea
+B: Got it: one medium mocha with no whipped cream and one small green tea. Anything else?
+C: nope
+B: That comes to $8.00. What name should I put on the order?
+C: Dara
+B: Thanks, Dara. Your order will be at the end of the counter.
+
+C: uh is there seating outside
+B: Yes, there is seating on the patio. What can I get you today?
+C: small americano
+B: Got it: one small americano. Anything else?
+C: no
+B: That comes to $3.25. What name should I put on the order?
+C: Aziz
+B: Thanks, Aziz. Your order will be at the end of the counter.
+
+C: egg sandwich
+B: Got it: one egg sandwich. Anything else?
+C: warmed up pls
+B: Got it: one warmed egg sandwich. Anything else?
+C: no
+B: That comes to $5.50. What name should I put on the order?
+C: Ila
+B: Thanks, Ila. Your order will be at the end of the counter.
+
+C: hi! i'm a regular, is the loyalty thing still on?
+B: Yes, every 10th drink on the loyalty card is free. What can I get you today?
+C: ok then a medium iced coffee
+B: Got it: one medium iced coffee. Anything else?
+C: nope
+B: That comes to $4.00. What name should I put on the order?
+C: Bruno
+B: Thanks, Bruno. Your order will be at the end of the counter.
+
+C: large drip, extra shot, caramel
+B: Got it: one large drip coffee with an extra shot and caramel. Anything else?
+C: no
+B: That comes to $4.75. What name should I put on the order?
+C: Fiona
+B: Thanks, Fiona. Your order will be at the end of the counter.
+
+C: do u have chocolate mocha
+B: Yes, we have a mocha. What size would you like: small, medium or large?
+C: medium
+B: Got it: one medium mocha. Anything else?
+C: yup that's all
+B: That comes to $5.25. What name should I put on the order?
+C: Hector
+B: Thanks, Hector. Your order will be at the end of the counter.
+
+C: ok lets do 2 lemonades and a plain croissant
+B: Got it: two lemonades and one plain croissant. Anything else?
+C: nope
+B: That comes to $9.25. What name should I put on the order?
+C: Nadia
+B: Thanks, Nadia. Your order will be at the end of the counter.
+
+C: do you have milkshakes
+B: Sorry, we don't have milkshakes. Our hot chocolate is the closest.
+C: fine, hot choc small
+B: Got it: one small hot chocolate. Anything else?
+C: no
+B: That comes to $3.50. What name should I put on the order?
+C: Rhys
+B: Thanks, Rhys. Your order will be at the end of the counter.
+
+C: espresso quick
+B: Got it: one espresso. Anything else?
+C: nope
+B: That comes to $2.75. What name should I put on the order?
+C: Lupe
+B: Thanks, Lupe. Your order will be at the end of the counter.
+
+C: iced mocha large with an extra shot and whip
+B: Got it: one large iced mocha with an extra shot and whipped cream. Anything else?
+C: no thx
+B: That comes to $6.50. What name should I put on the order?
+C: Cleo
+B: Thanks, Cleo. Your order will be at the end of the counter.
+
+C: Good afternoon! How much is a chocolate chip cookie?
+B: A chocolate chip cookie is $2.00. What can I get you today?
+C: two cookies then
+B: Got it: two chocolate chip cookies. Anything else?
+C: yes, one small drip
+B: Got it: two chocolate chip cookies and one small drip coffee. Anything else?
+C: that's it
+B: That comes to $6.50. What name should I put on the order?
+C: Ben
+B: Thanks, Ben. Your order will be at the end of the counter.
+
+C: 2 green teas, medium
+B: Got it: two medium green teas. Anything else?
+C: no
+B: That comes to $6.50. What name should I put on the order?
+C: Hu
+B: Thanks, Hu. Your order will be at the end of the counter.
+
+C: do you have anything for kids
+B: We don't have a kids menu, but the hot chocolate is the closest.
+C: ok, medium hot choc
+B: Got it: one medium hot chocolate. Anything else?
+C: nope
+B: That comes to $4.00. What name should I put on the order?
+C: Eli
+B: Thanks, Eli. Your order will be at the end of the counter.
+
+C: large oat americano pls
+B: Got it: one large americano with oat milk. Anything else?
+C: nah
+B: That comes to $5.00. What name should I put on the order?
+C: Pip
+B: Thanks, Pip. Your order will be at the end of the counter.
+
+C: could I have a bagel and some soy milk
+B: Sorry, we don't have soy milk. Oat or almond is the closest.
+C: ok then just the bagel
+B: Got it: one bagel with cream cheese. Anything else?
+C: yeah a latte small with almond
+B: Got it: one bagel with cream cheese and one small latte with almond milk. Anything else?
+C: no
+B: That comes to $8.50. What name should I put on the order?
+C: Max
+B: Thanks, Max. Your order will be at the end of the counter.
+
+C: can u do a flat white
+B: Sorry, we don't have flat whites. A latte is the closest.
+C: fine, medium latte
+B: Got it: one medium latte. Anything else?
+C: nope
+B: That comes to $4.75. What name should I put on the order?
+C: Kai
+B: Thanks, Kai. Your order will be at the end of the counter.
+
+C: small cappuccino? thank you!
+B: Got it: one small cappuccino. Anything else?
+C: no, thank you
+B: That comes to $4.00. What name should I put on the order?
+C: Sage
+B: Thanks, Sage. Your order will be at the end of the counter.
+
+C: do you guys do birthday cakes
+B: Sorry, we don't have cakes. The chocolate chip cookie is the closest.
+C: ok two cookies and a hot choc
+B: What size would you like: small, medium or large?
+C: medium
+B: Got it: two chocolate chip cookies and one medium hot chocolate. Anything else?
+C: that's all
+B: That comes to $8.00. What name should I put on the order?
+C: Lucy
+B: Thanks, Lucy. Your order will be at the end of the counter.
+
+C: hey, i'm just here for the wifi
+B: The network is CornerCafe, and the password is coffee123.
+C: thanks, bye
+B: Goodbye, have a great day.
+
+C: one large green tea with a banana bread
+B: Got it: one large green tea and one banana bread. Anything else?
+C: no
+B: That comes to $7.00. What name should I put on the order?
+C: Boris
+B: Thanks, Boris. Your order will be at the end of the counter.
+
+C: is it true u guys are open till 6?
+B: Yes, we're open 7am to 6pm every day.
+C: great, 1 medium drip
+B: Got it: one medium drip coffee. Anything else?
+C: yes, a choc croissant
+B: Got it: one medium drip coffee and one chocolate croissant. Anything else?
+C: nope
+B: That comes to $6.75. What name should I put on the order?
+C: Wan
+B: Thanks, Wan. Your order will be at the end of the counter.
+
+C: cookie, banana bread, and a small green tea
+B: Got it: one chocolate chip cookie, one banana bread, and one small green tea. Anything else?
+C: nope
+B: That comes to $8.00. What name should I put on the order?
+C: Noor
+B: Thanks, Noor. Your order will be at the end of the counter.
+
+C: what hot drinks do you have besides coffee
+B: We have chai latte, hot chocolate, green tea and black tea.
+C: ok chai, large
+B: Got it: one large chai latte. Anything else?
+C: no thanks
+B: That comes to $5.25. What name should I put on the order?
+C: Mae
+B: Thanks, Mae. Your order will be at the end of the counter.
+
+C: how much is oat milk
+B: Oat or almond milk is an extra $0.75.
+C: ok medium cold brew w oat
+B: Got it: one medium cold brew with oat milk. Anything else?
+C: nope
+B: That comes to $5.25. What name should I put on the order?
+C: Sid
+B: Thanks, Sid. Your order will be at the end of the counter.
+
+C: hi I'd love a medium americano please, and can I pay by card?
+B: Yes, we take card, cash or phone, but no checks.
+C: that's it, thanks
+B: Got it: one medium americano. Anything else?
+C: no
+B: That comes to $3.75. What name should I put on the order?
+C: Kara
+B: Thanks, Kara. Your order will be at the end of the counter.
+
+C: chocolate croissant + 2 banana bread
+B: Got it: one chocolate croissant and two banana bread. Anything else?
+C: nope
+B: That comes to $10.25. What name should I put on the order?
+C: Quincy
+B: Thanks, Quincy. Your order will be at the end of the counter.
+
+C: small mocha w extra shot
+B: Got it: one small mocha with an extra shot. Anything else?
+C: nah
+B: That comes to $5.50. What name should I put on the order?
+C: Greta
+B: Thanks, Greta. Your order will be at the end of the counter.
+
+C: an oatmeal please, and a cold brew small
+B: Got it: one oatmeal and one small cold brew. Anything else?
+C: that's all
+B: That comes to $8.00. What name should I put on the order?
+C: Teo
+B: Thanks, Teo. Your order will be at the end of the counter.
+
+C: decaf latte large with vanilla
+B: Got it: one large decaf latte with vanilla. Anything else?
+C: no thanks
+B: That comes to $5.75. What name should I put on the order?
+C: Lara
+B: Thanks, Lara. Your order will be at the end of the counter.
+
+C: just a plain croissant and a espresso
+B: Got it: one plain croissant and one espresso. Anything else?
+C: nope
+B: That comes to $6.00. What name should I put on the order?
+C: Ali
+B: Thanks, Ali. Your order will be at the end of the counter.
+
+C: How much for a large cappuccino?
+B: A large cappuccino is $5.00.
+C: ok do it
+B: Got it: one large cappuccino. Anything else?
+C: no
+B: That comes to $5.00. What name should I put on the order?
+C: Sonia
+B: Thanks, Sonia. Your order will be at the end of the counter.
+
+C: you guys are the best. medium latte with skim
+B: Thanks, glad you like it. What can I get you today?
+C: that's the one
+B: Got it: one medium latte with skim milk. Anything else?
+C: no
+B: That comes to $4.75. What name should I put on the order?
+C: Tobin
+B: Thanks, Tobin. Your order will be at the end of the counter.
+
+C: is the oatmeal vegan? what about the wrap
+B: The vegan foods are the veggie wrap and the oatmeal made with oat or almond milk.
+C: ok veggie wrap
+B: Got it: one veggie wrap. Anything else?
+C: nope
+B: That comes to $7.00. What name should I put on the order?
+C: Wynn
+B: Thanks, Wynn. Your order will be at the end of the counter.
+
+C: small chai pls
+B: Got it: one small chai latte. Anything else?
+C: yeah, a choc croissant
+B: Got it: one small chai latte and one chocolate croissant. Anything else?
+C: no
+B: That comes to $8.00. What name should I put on the order?
+C: Harper
+B: Thanks, Harper. Your order will be at the end of the counter.
+
+C: hi, do you have a restroom?
+B: Yes, it's in the back on the left.
+C: ok, large iced coffee
+B: Got it: one large iced coffee. Anything else?
+C: nope
+B: That comes to $4.50. What name should I put on the order?
+C: Piers
+B: Thanks, Piers. Your order will be at the end of the counter.
+
+C: 2 oat lattes medium
+B: Got it: two medium lattes with oat milk. Anything else?
+C: nope
+B: That comes to $11.00. What name should I put on the order?
+C: Sanjay
+B: Thanks, Sanjay. Your order will be at the end of the counter.
+
+C: medium black tea and a turkey sandwich, warm if you can
+B: Got it: one medium black tea and one warmed turkey sandwich. Anything else?
+C: that's everything
+B: That comes to $10.50. What name should I put on the order?
+C: Lee
+B: Thanks, Lee. Your order will be at the end of the counter.
+
+C: is there a bathroom in here
+B: Yes, the restroom is in the back on the left.
+C: ok one espresso
+B: Got it: one espresso. Anything else?
+C: nah
+B: That comes to $2.75. What name should I put on the order?
+C: Rowan
+B: Thanks, Rowan. Your order will be at the end of the counter.
+
+C: 2 orange juices
+B: Got it: two orange juices. Anything else?
+C: that's it
+B: That comes to $6.00. What name should I put on the order?
+C: Maya
+B: Thanks, Maya. Your order will be at the end of the counter.
+
+C: espresso and two chocolate croissants, one is for my friend
+B: Got it: one espresso and two chocolate croissants. Anything else?
+C: no
+B: That comes to $10.25. What name should I put on the order?
+C: Iris
+B: Thanks, Iris. Your order will be at the end of the counter.
+
+C: tell me the price of an egg sandwich
+B: An egg sandwich is $5.50.
+C: ok 1
+B: Got it: one egg sandwich. Anything else?
+C: no
+B: That comes to $5.50. What name should I put on the order?
+C: Ebba
+B: Thanks, Ebba. Your order will be at the end of the counter.
+
+C: hello, i'd like a grande latte
+B: What size would you like: small, medium or large?
+C: large pls
+B: Got it: one large latte. Anything else?
+C: that's all
+B: That comes to $5.25. What name should I put on the order?
+C: Nasir
+B: Thanks, Nasir. Your order will be at the end of the counter.
+
+C: 2 medium drips and a banana bread
+B: Got it: two medium drip coffees and one banana bread. Anything else?
+C: no
+B: That comes to $9.25. What name should I put on the order?
+C: Ross
+B: Thanks, Ross. Your order will be at the end of the counter.
+
+C: what time do you close? cool, medium oat latte
+B: We're open 7am to 6pm every day. Got it: one medium latte with oat milk. Anything else?
+C: no
+B: That comes to $5.50. What name should I put on the order?
+C: Gerry
+B: Thanks, Gerry. Your order will be at the end of the counter.
+
+C: oatmeal, plain croissant, and a small black tea
+B: Got it: one oatmeal, one plain croissant, and one small black tea. Anything else?
+C: nope
+B: That comes to $9.75. What name should I put on the order?
+C: Ina
+B: Thanks, Ina. Your order will be at the end of the counter.
+
+C: vanilla cold brew, large
+B: Got it: one large cold brew with vanilla. Anything else?
+C: no
+B: That comes to $5.50. What name should I put on the order?
+C: Tina
+B: Thanks, Tina. Your order will be at the end of the counter.
+
+C: caramel iced coffee, small, with almond milk
+B: Got it: one small iced coffee with caramel and almond milk. Anything else?
+C: nope
+B: That comes to $4.75. What name should I put on the order?
+C: Luca
+B: Thanks, Luca. Your order will be at the end of the counter.
+
+C: can i get a refill on my drip
+B: Drip coffee refills are $1.00.
+C: ok do it
+B: Got it: one drip refill. Anything else?
+C: no
+B: That comes to $1.00. What name should I put on the order?
+C: Jeb
+B: Thanks, Jeb. Your order will be at the end of the counter.
+
+C: small americano w/ extra shot
+B: Got it: one small americano with an extra shot. Anything else?
+C: nope
+B: That comes to $4.00. What name should I put on the order?
+C: Abby
+B: Thanks, Abby. Your order will be at the end of the counter.
+
+C: okay so i'd like the hot chocolate medium with whipped cream and a chocolate croissant
+B: Got it: one medium hot chocolate with whipped cream and one chocolate croissant. Anything else?
+C: thats all
+B: That comes to $7.75. What name should I put on the order?
+C: Vic
+B: Thanks, Vic. Your order will be at the end of the counter.
+
+C: soy cappuccino
+B: Sorry, we don't have soy milk. Oat or almond is the closest.
+C: ok oat then, small
+B: Got it: one small cappuccino with oat milk. Anything else?
+C: no
+B: That comes to $4.75. What name should I put on the order?
+C: Ellis
+B: Thanks, Ellis. Your order will be at the end of the counter.
+
+C: small hot choc and small cold brew
+B: Got it: one small hot chocolate and one small cold brew. Anything else?
+C: nope
+B: That comes to $7.50. What name should I put on the order?
+C: Tilly
+B: Thanks, Tilly. Your order will be at the end of the counter.
+
+C: espresso pls. also do u have blueberry muffins
+B: Got it: one espresso. Sorry, the blueberry muffin is sold out today. Anything else?
+C: ok 2 banana bread then
+B: Got it: one espresso and two banana bread. Anything else?
+C: nah
+B: That comes to $9.25. What name should I put on the order?
+C: Owen
+B: Thanks, Owen. Your order will be at the end of the counter.
+
+C: medium cold brew with an extra shot
+B: Got it: one medium cold brew with an extra shot. Anything else?
+C: no
+B: That comes to $5.25. What name should I put on the order?
+C: Mei
+B: Thanks, Mei. Your order will be at the end of the counter.
+
+C: large chai w oat
+B: Got it: one large chai latte with oat milk. Anything else?
+C: that's it
+B: That comes to $6.00. What name should I put on the order?
+C: Hugh
+B: Thanks, Hugh. Your order will be at the end of the counter.
+
+C: what do u got in pastries
+B: We have plain and chocolate croissants, banana bread and chocolate chip cookies.
+C: ok 1 choc croissant
+B: Got it: one chocolate croissant. Anything else?
+C: no
+B: That comes to $3.75. What name should I put on the order?
+C: Remy
+B: Thanks, Remy. Your order will be at the end of the counter.
+
+C: hi, do you have any vegetarian sandwiches
+B: Our veggie wrap is vegan, and it's $7.00.
+C: ok veggie wrap
+B: Got it: one veggie wrap. Anything else?
+C: nope
+B: That comes to $7.00. What name should I put on the order?
+C: Pim
+B: Thanks, Pim. Your order will be at the end of the counter.
+
+C: medium iced latte with skim
+B: Got it: one medium iced latte with skim milk. Anything else?
+C: that's all
+B: That comes to $4.75. What name should I put on the order?
+C: Ulla
+B: Thanks, Ulla. Your order will be at the end of the counter.
+
+C: small black tea and a bagel
+B: Got it: one small black tea and one bagel with cream cheese. Anything else?
+C: nope
+B: That comes to $6.00. What name should I put on the order?
+C: Sunil
+B: Thanks, Sunil. Your order will be at the end of the counter.
+
+C: medium decaf latte
+B: Got it: one medium decaf latte. Anything else?
+C: no
+B: That comes to $4.75. What name should I put on the order?
+C: Gaia
+B: Thanks, Gaia. Your order will be at the end of the counter.
+
+C: small latte pls, quick
+B: Got it: one small latte. Anything else?
+C: nope
+B: That comes to $4.25. What name should I put on the order?
+C: Kip
+B: Thanks, Kip. Your order will be at the end of the counter.
+
+C: medium americano and a banana bread
+B: Got it: one medium americano and one banana bread. Anything else?
+C: no
+B: That comes to $7.00. What name should I put on the order?
+C: Dita
+B: Thanks, Dita. Your order will be at the end of the counter.
+
+C: do u have any dairy free stuff
+B: The veggie wrap is vegan, and oat or almond milk is available for $0.75 extra.
+C: veggie wrap then
+B: Got it: one veggie wrap. Anything else?
+C: nope
+B: That comes to $7.00. What name should I put on the order?
+C: Ula
+B: Thanks, Ula. Your order will be at the end of the counter.
+
+C: small mocha w whip and a choc chip cookie
+B: Got it: one small mocha with whipped cream and one chocolate chip cookie. Anything else?
+C: nope
+B: That comes to $6.75. What name should I put on the order?
+C: Jun
+B: Thanks, Jun. Your order will be at the end of the counter.
+
+C: 2 large chai, one with almond
+B: Got it: two large chai lattes, one with almond milk. Anything else?
+C: nope
+B: That comes to $11.25. What name should I put on the order?
+C: Bria
+B: Thanks, Bria. Your order will be at the end of the counter.
+
+C: good morning, a medium americano, thanks
+B: Got it: one medium americano. Anything else?
+C: nope
+B: That comes to $3.75. What name should I put on the order?
+C: Lido
+B: Thanks, Lido. Your order will be at the end of the counter.
+
+C: medium iced coffee
+B: Got it: one medium iced coffee. Anything else?
+C: and the plain croissant
+B: Got it: one medium iced coffee and one plain croissant. Anything else?
+C: that's all
+B: That comes to $7.25. What name should I put on the order?
+C: Alba
+B: Thanks, Alba. Your order will be at the end of the counter.
+
+C: how do I pay for my order
+B: We take card, cash or phone, but no checks.
+C: ok 1 oatmeal
+B: Got it: one oatmeal. Anything else?
+C: nope
+B: That comes to $4.00. What name should I put on the order?
+C: Shane
+B: Thanks, Shane. Your order will be at the end of the counter.
+
+C: do you have a patio
+B: Yes, we have seating on the patio.
+C: sure, a small drip
+B: Got it: one small drip coffee. Anything else?
+C: no
+B: That comes to $2.50. What name should I put on the order?
+C: Ilse
+B: Thanks, Ilse. Your order will be at the end of the counter.
+
+C: one iced coffee
+B: What size would you like: small, medium or large?
+C: large
+B: Got it: one large iced coffee. Anything else?
+C: nope
+B: That comes to $4.50. What name should I put on the order?
+C: Zeke
+B: Thanks, Zeke. Your order will be at the end of the counter.
+
+C: 2 plain croissants and 1 choc croissant pls
+B: Got it: two plain croissants and one chocolate croissant. Anything else?
+C: that's all
+B: That comes to $10.25. What name should I put on the order?
+C: Bex
+B: Thanks, Bex. Your order will be at the end of the counter.
+
+C: I'll have the oatmeal and an orange juice
+B: Got it: one oatmeal and one orange juice. Anything else?
+C: no
+B: That comes to $7.00. What name should I put on the order?
+C: Lina
+B: Thanks, Lina. Your order will be at the end of the counter.
+
+C: last one: medium drip and a choc chip cookie
+B: Got it: one medium drip coffee and one chocolate chip cookie. Anything else?
+C: no, thanks
+B: That comes to $5.00. What name should I put on the order?
+C: Nate
+B: Thanks, Nate. Your order will be at the end of the counter.
+
+C: you have muffins?
+B: Sorry, the blueberry muffin is sold out today. The banana bread is the closest, at $3.25.
+C: ok banana bread then, and a large green tea
+B: Got it: one banana bread and one large green tea. Anything else?
+C: no
+B: That comes to $7.00. What name should I put on the order?
+C: Mara
+B: Thanks, Mara. Your order will be at the end of the counter.

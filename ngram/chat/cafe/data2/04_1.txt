@@ -1,0 +1,931 @@
+C: hey can i get a veggie wrap
+B: So that's one veggie wrap. Anything else?
+C: yep also a latte
+B: What size would you like?
+C: large
+B: So that's one veggie wrap and one large latte. Anything else?
+C: nope thats it
+B: That's $12.25 total. What name should I put the order under?
+C: Dana
+B: Thanks, Dana! Your order will be at the end of the counter.
+
+C: is the oatmeal gluten free
+B: Yes, oatmeal is the only gluten-free food we have.
+C: ok gimme one
+B: So that's one oatmeal. Anything else?
+C: thats all
+B: That's $4.00 total. What name should I put the order under?
+C: marcus
+B: Thanks, Marcus! Your order will be at the end of the counter.
+
+C: hi
+B: Hi there! What can I get you today?
+C: do u have blueberry muffins
+B: Sorry, the blueberry muffin is sold out today. The closest we have is the banana bread.
+C: ugh. ok what has nuts in it
+B: The cookie and banana bread contain nuts.
+
+C: do you guys do soy milk
+B: Sorry, we don't have soy milk. The closest we have is oat or almond milk.
+C: fine oat then. large americano
+B: So that's one large americano with oat milk. Anything else?
+C: nah
+B: That's $5.00 total. What name should I put the order under?
+C: Priya
+B: Thanks, Priya! Your order will be at the end of the counter.
+
+C: can u warm up a croissant
+B: Only the sandwiches and the bagel can be warmed up.
+C: ok then a turkey sandwich warmed
+B: So that's one warmed turkey sandwich. Anything else?
+C: and a green tea
+B: What size would you like?
+C: small
+B: So that's one warmed turkey sandwich and one small green tea. Anything else?
+C: no thats it
+B: That's $10.25 total. What name should I put the order under?
+C: Alex
+B: Thanks, Alex! Your order will be at the end of the counter.
+
+C: good morning! how r u
+B: Hi there! What can I get you today?
+C: i need something nut free, cookie or banana bread?
+B: The cookie and banana bread both contain nuts.
+C: ok then just a plain croissant
+B: So that's one plain croissant. Anything else?
+C: nah thx
+B: That's $3.25 total. What name should I put the order under?
+C: Sam
+B: Thanks, Sam! Your order will be at the end of the counter.
+
+C: is oatmeal vegan
+B: Oatmeal is vegan with oat or almond milk.
+C: ok what about the wrap
+B: The veggie wrap is vegan.
+C: great. wrap plz
+B: So that's one veggie wrap. Anything else?
+C: nope
+B: That's $7.00 total. What name should I put the order under?
+C: Jo
+B: Thanks, Jo! Your order will be at the end of the counter.
+
+C: latte
+B: What size would you like?
+C: med
+B: So that's one medium latte. Anything else?
+C: make it iced
+B: Got it, that's an iced medium latte. Anything else?
+C: no
+B: That's $4.75 total. What name should I put the order under?
+C: rico
+B: Thanks, Rico! Your order will be at the end of the counter.
+
+C: decaf cappuccino pls, large, skim
+B: So that's one large decaf cappuccino with skim milk. Anything else?
+C: thats all
+B: That's $5.00 total. What name should I put the order under?
+C: Greta
+B: Thanks, Greta! Your order will be at the end of the counter.
+
+C: I have a nut allergy. Is the cookie safe?
+B: The cookie and banana bread contain nuts.
+C: oh. guess ill get the chocolate croissant
+B: So that's one chocolate croissant. Anything else?
+C: ok no
+B: That's $3.75 total. What name should I put the order under?
+C: Hana
+B: Thanks, Hana! Your order will be at the end of the counter.
+
+C: Good afternoon. I would like a bagel with cream cheese, warmed please.
+B: So that's one warmed bagel with cream cheese. Anything else?
+C: Also a hot chocolate, medium.
+B: So that's one warmed bagel with cream cheese and one medium hot chocolate. Anything else?
+C: That is all, thank you.
+B: That's $7.50 total. What name should I put the order under?
+C: Nadia
+B: Thanks, Nadia! Your order will be at the end of the counter.
+
+C: whats in the banana bread
+B: The banana bread contains nuts.
+C: ok skip that. what about the oatmeal, is it gluten free
+B: Yes, oatmeal is the only gluten-free food we have.
+C: cool. i'll take it
+B: So that's one oatmeal. Anything else?
+C: thats it
+B: That's $4.00 total. What name should I put the order under?
+C: Ty
+B: Thanks, Ty! Your order will be at the end of the counter.
+
+C: morning! ok so theres a vegan thing right?
+B: The veggie wrap is vegan, and so is oatmeal made with oat or almond milk.
+C: ok ill take the wrap
+B: So that's one veggie wrap. Anything else?
+C: yea a mocha with oat milk
+B: What size would you like?
+C: large
+B: So that's one veggie wrap and one large mocha with oat milk. Anything else?
+C: no thats all
+B: That's $13.50 total. What name should I put the order under?
+C: Ines
+B: Thanks, Ines! Your order will be at the end of the counter.
+
+C: can i get a chocolate croissant and an egg sandwich, egg sandwich warmed
+B: So that's one chocolate croissant and one warmed egg sandwich. Anything else?
+C: yep a cold brew
+B: What size would you like?
+C: lrg
+B: So that's one chocolate croissant, one warmed egg sandwich, and one large cold brew. Anything else?
+C: nope
+B: That's $14.25 total. What name should I put the order under?
+C: Bo
+B: Thanks, Bo! Your order will be at the end of the counter.
+
+C: Hi! Lovely day outside isn't it?
+B: Hi there! What can I get you today?
+C: a latte and a cookie
+B: What size would you like?
+C: small
+B: So that's one small latte and one chocolate chip cookie. Anything else?
+C: no
+B: That's $6.25 total. What name should I put the order under?
+C: Mia
+B: Thanks, Mia! Your order will be at the end of the counter.
+
+C: whats gluten free here
+B: Oatmeal is the only gluten-free food we have.
+C: ok oatmeal then, with a black tea
+B: What size would you like?
+C: medium
+B: So that's one oatmeal and one medium black tea. Anything else?
+C: thats it
+B: That's $7.00 total. What name should I put the order under?
+C: Ravi
+B: Thanks, Ravi! Your order will be at the end of the counter.
+
+C: no nuts pls. i have an allergy
+B: The cookie and banana bread contain nuts.
+C: ok so can the egg sandwich be warmed?
+B: Yes, sandwiches can be warmed up.
+C: great, warmed egg sandwich and an orange juice
+B: So that's one warmed egg sandwich and one orange juice. Anything else?
+C: nope
+B: That's $8.50 total. What name should I put the order under?
+C: Lee
+B: Thanks, Lee! Your order will be at the end of the counter.
+
+C: Do you have blueberry muffins? Id like one.
+B: Sorry, the blueberry muffin is sold out today. The closest we have is the banana bread.
+C: banana bread has nuts right
+B: Yes, the banana bread contains nuts.
+C: ok then ill just get a bagel with cream cheese
+B: So that's one bagel with cream cheese. Anything else?
+C: no
+B: That's $3.50 total. What name should I put the order under?
+C: Sofia
+B: Thanks, Sofia! Your order will be at the end of the counter.
+
+C: hey
+B: Hi there! What can I get you today?
+C: is the turkey sandwich warmable
+B: Yes, sandwiches can be warmed up.
+C: ok turkey sandwich warmed, with a hot choc, medium
+B: So that's one warmed turkey sandwich and one medium hot chocolate. Anything else?
+C: nope thats good
+B: That's $11.50 total. What name should I put the order under?
+C: Kai
+B: Thanks, Kai! Your order will be at the end of the counter.
+
+C: Could I get a vegan drink? Do you have soy?
+B: Sorry, we don't have soy milk. The closest we have is oat or almond milk.
+C: Oat, then. Iced coffee, large, please.
+B: So that's one large iced coffee with oat milk. Anything else?
+C: That's all.
+B: That's $5.25 total. What name should I put the order under?
+C: Nour
+B: Thanks, Nour! Your order will be at the end of the counter.
+
+C: morning, could I have oatmeal please
+B: So that's one oatmeal. Anything else?
+C: and a banana bread
+B: So that's one oatmeal and one banana bread. Anything else?
+C: nah
+B: That's $7.25 total. What name should I put the order under?
+C: Leo
+B: Thanks, Leo! Your order will be at the end of the counter.
+
+C: what's the best seat?? lol
+B: We have seating inside and on the patio, with outlets along the window wall.
+C: ok patio then. americano small
+B: So that's one small americano. Anything else?
+C: just that
+B: That's $3.25 total. What name should I put the order under?
+C: Yuki
+B: Thanks, Yuki! Your order will be at the end of the counter.
+
+C: Hi, I'm vegan and gluten free. What can I eat?
+B: Oatmeal is the only gluten-free food we have.
+C: is it vegan too?
+B: Oatmeal is vegan with oat or almond milk.
+C: ok what about the wrap
+B: The veggie wrap is vegan.
+C: ok the wrap then. wrap and a black tea, medium
+B: So that's one veggie wrap and one medium black tea. Anything else?
+C: nope
+B: That's $10.00 total. What name should I put the order under?
+C: Wren
+B: Thanks, Wren! Your order will be at the end of the counter.
+
+C: 2 lattes. large. oat.
+B: So that's two large lattes with oat milk. Anything else?
+C: no
+B: That's $12.00 total. What name should I put the order under?
+C: Ozzy
+B: Thanks, Ozzy! Your order will be at the end of the counter.
+
+C: omg hiii. so i was wondering about the muffins
+B: Sorry, the blueberry muffin is sold out today. The closest we have is the banana bread.
+C: ah rip. fine. do the cookies have nuts? my cousin is allergic
+B: The cookie and banana bread contain nuts.
+C: ok no cookie. a plain croissant then
+B: So that's one plain croissant. Anything else?
+C: that's it!!
+B: That's $3.25 total. What name should I put the order under?
+C: Gina
+B: Thanks, Gina! Your order will be at the end of the counter.
+
+C: Good evening. Might I have a chai latte, please?
+B: What size would you like?
+C: A medium, if you would.
+B: So that's one medium chai latte. Anything else?
+C: Yes, a bagel with cream cheese, warmed if possible.
+B: So that's one medium chai latte and one warmed bagel with cream cheese. Anything else?
+C: That will be all, thank you kindly.
+B: That's $8.25 total. What name should I put the order under?
+C: Oliver.
+B: Thanks, Oliver! Your order will be at the end of the counter.
+
+C: vegan wrap, that's all i need
+B: So that's one veggie wrap. Anything else?
+C: nah
+B: That's $7.00 total. What name should I put the order under?
+C: Pip
+B: Thanks, Pip! Your order will be at the end of the counter.
+
+C: do drip refills cost anything
+B: Drip coffee refills are $1.00.
+C: ok then a drip coffee, large
+B: So that's one large drip coffee. Anything else?
+C: nope
+B: That's $3.50 total. What name should I put the order under?
+C: Hugo
+B: Thanks, Hugo! Your order will be at the end of the counter.
+
+C: chai latte. medium
+B: So that's one medium chai latte. Anything else?
+C: plus a banana bread
+B: So that's one medium chai latte and one banana bread. Anything else?
+C: no
+B: That's $8.00 total. What name should I put the order under?
+C: Felix
+B: Thanks, Felix! Your order will be at the end of the counter.
+
+C: can the bagel be warmed?
+B: Yes, the bagel can be warmed up.
+C: nice. warm one plz
+B: So that's one warmed bagel with cream cheese. Anything else?
+C: yea a cold brew, small
+B: So that's one warmed bagel with cream cheese and one small cold brew. Anything else?
+C: nope
+B: That's $7.50 total. What name should I put the order under?
+C: Aaliyah
+B: Thanks, Aaliyah! Your order will be at the end of the counter.
+
+C: I got a latte with whole milk but I ordered oat
+B: Sorry about that! I'll remake it for free right away.
+C: thx
+B: You're welcome!
+
+C: 1 oatmeal
+B: So that's one oatmeal. Anything else?
+C: also can i add a cookie
+B: So that's one oatmeal and one chocolate chip cookie. Anything else?
+C: wait no cookie. cancel that
+B: Got it, that's just one oatmeal. Anything else?
+C: no thats all
+B: That's $4.00 total. What name should I put the order under?
+C: Moe
+B: Thanks, Moe! Your order will be at the end of the counter.
+
+C: I want banana bread. Nuts inside?
+B: Yes, the banana bread contains nuts.
+C: ok, then the chocolate croissant and small latte
+B: So that's one chocolate croissant and one small latte. Anything else?
+C: that is all
+B: That's $8.00 total. What name should I put the order under?
+C: Ahmed
+B: Thanks, Ahmed! Your order will be at the end of the counter.
+
+C: hot choc large with whip
+B: So that's one large hot chocolate with whipped cream. Anything else?
+C: nope
+B: That's $4.50 total. What name should I put the order under?
+C: Rosa
+B: Thanks, Rosa! Your order will be at the end of the counter.
+
+C: mocha, medium, extra shot
+B: So that's one medium mocha with an extra shot. Anything else?
+C: and whip
+B: Got it, that's a medium mocha with an extra shot and whipped cream. Anything else?
+C: yes that's it
+B: That's $6.00 total. What name should I put the order under?
+C: Dev
+B: Thanks, Dev! Your order will be at the end of the counter.
+
+C: vegan lunch?? wrap + iced latte with almond milk, small
+B: So that's one veggie wrap and one small iced latte with almond milk. Anything else?
+C: thats all
+B: That's $12.00 total. What name should I put the order under?
+C: Sana
+B: Thanks, Sana! Your order will be at the end of the counter.
+
+C: americano
+B: What size would you like?
+C: large
+B: So that's one large americano. Anything else?
+C: could u add a turkey sandwich and warm it
+B: So that's one large americano and one warmed turkey sandwich. Anything else?
+C: nope
+B: That's $11.75 total. What name should I put the order under?
+C: Ben
+B: Thanks, Ben! Your order will be at the end of the counter.
+
+C: hiya do you do drinks and food
+B: Yes, we have drinks and food.
+C: ok. just a green tea
+B: What size would you like?
+C: medium
+B: So that's one medium green tea. Anything else?
+C: that's all
+B: That's $3.25 total. What name should I put the order under?
+C: Olu
+B: Thanks, Olu! Your order will be at the end of the counter.
+
+C: vegan and nut allergy. what can i get
+B: The veggie wrap is vegan.
+C: is the wrap nut free?
+B: The cookie and banana bread contain nuts.
+C: so yes? ok the wrap then
+B: So that's one veggie wrap. Anything else?
+C: no
+B: That's $7.00 total. What name should I put the order under?
+C: Wes
+B: Thanks, Wes! Your order will be at the end of the counter.
+
+C: can u warm the croissant
+B: Only the sandwiches and the bagel can be warmed up.
+C: ok egg sandwich warm
+B: So that's one warmed egg sandwich. Anything else?
+C: and a cappuccino
+B: What size would you like?
+C: small
+B: So that's one warmed egg sandwich and one small cappuccino. Anything else?
+C: ye thats all
+B: That's $9.50 total. What name should I put the order under?
+C: Ruth
+B: Thanks, Ruth! Your order will be at the end of the counter.
+
+C: lactose free milk?
+B: Sorry, we don't have lactose-free milk. The closest we have is oat or almond milk.
+C: oat then. latte, small
+B: So that's one small latte with oat milk. Anything else?
+C: no
+B: That's $5.00 total. What name should I put the order under?
+C: Hiro
+B: Thanks, Hiro! Your order will be at the end of the counter.
+
+C: yo cn i gt a bagle w cream cheez, warm it up plz
+B: So that's one warmed bagel with cream cheese. Anything else?
+C: nah thats it fr
+B: That's $3.50 total. What name should I put the order under?
+C: Jax
+B: Thanks, Jax! Your order will be at the end of the counter.
+
+C: i need gluten free AND nut free
+B: Oatmeal is the only gluten-free food we have.
+C: is oatmeal nut free?
+B: The cookie and banana bread contain nuts.
+C: ok oatmeal. and a small black tea
+B: So that's one oatmeal and one small black tea. Anything else?
+C: no
+B: That's $6.50 total. What name should I put the order under?
+C: Noor
+B: Thanks, Noor! Your order will be at the end of the counter.
+
+C: Afternoon. What do you have for breakfast?
+B: We have oatmeal, an egg sandwich, a bagel with cream cheese and croissants.
+C: ok egg sandwich
+B: So that's one egg sandwich. Anything else?
+C: and a hot choc, medium
+B: So that's one egg sandwich and one medium hot chocolate. Anything else?
+C: yep, thats all
+B: That's $9.50 total. What name should I put the order under?
+C: Ken
+B: Thanks, Ken! Your order will be at the end of the counter.
+
+C: the cookie i got has nuts in it?? i said no nuts
+B: Sorry about that! I'll remake it for free right away.
+C: ok thanks
+B: You're welcome!
+
+C: do u have decaf
+B: Any coffee drink can be decaf, hot or iced.
+C: ok decaf americano, medium
+B: So that's one medium decaf americano. Anything else?
+C: yeah an oatmeal
+B: So that's one medium decaf americano and one oatmeal. Anything else?
+C: no
+B: That's $7.75 total. What name should I put the order under?
+C: Pat
+B: Thanks, Pat! Your order will be at the end of the counter.
+
+C: gosh its been such a long day. could i get a large green tea and a cookie? thanks!!
+B: So that's one large green tea and one chocolate chip cookie. Anything else?
+C: nope! that's all
+B: That's $5.75 total. What name should I put the order under?
+C: Lily
+B: Thanks, Lily! Your order will be at the end of the counter.
+
+C: are there outlets
+B: Yes, outlets are along the window wall.
+C: cool. ok a chai latte, small
+B: So that's one small chai latte. Anything else?
+C: nope
+B: That's $4.25 total. What name should I put the order under?
+C: Ming
+B: Thanks, Ming! Your order will be at the end of the counter.
+
+C: is the veggie wrap really vegan, theres cheese??
+B: The veggie wrap is vegan.
+C: ok i'll trust u. one wrap
+B: So that's one veggie wrap. Anything else?
+C: nah
+B: That's $7.00 total. What name should I put the order under?
+C: Ari
+B: Thanks, Ari! Your order will be at the end of the counter.
+
+C: u warm the egg sandwich?
+B: Yes, sandwiches can be warmed up.
+C: yes plz. and a bagel, warm too
+B: So that's one warmed egg sandwich and one warmed bagel with cream cheese. Anything else?
+C: no
+B: That's $9.00 total. What name should I put the order under?
+C: Mira
+B: Thanks, Mira! Your order will be at the end of the counter.
+
+C: is the blueberry muffin back?
+B: Sorry, the blueberry muffin is sold out today. The closest we have is the banana bread.
+C: no thx. chocolate chip cookie then.
+B: So that's one chocolate chip cookie. Anything else?
+C: nope
+B: That's $2.00 total. What name should I put the order under?
+C: Tomas
+B: Thanks, Tomas! Your order will be at the end of the counter.
+
+C: ok is anything here safe for nut allergy
+B: The cookie and banana bread contain nuts.
+C: ugh. ok fine oatmeal
+B: So that's one oatmeal. Anything else?
+C: ye no
+B: That's $4.00 total. What name should I put the order under?
+C: Bree
+B: Thanks, Bree! Your order will be at the end of the counter.
+
+C: whats the cheapest thing
+B: The chocolate chip cookie is the cheapest item at $2.00.
+C: ok cookie. and an espresso
+B: So that's one chocolate chip cookie and one espresso. Anything else?
+C: nah
+B: That's $4.75 total. What name should I put the order under?
+C: Gus
+B: Thanks, Gus! Your order will be at the end of the counter.
+
+C: hi can i grab a cold brew and orange juice
+B: What size would you like?
+C: medium
+B: So that's one medium cold brew and one orange juice. Anything else?
+C: that's it
+B: That's $7.50 total. What name should I put the order under?
+C: Ellie
+B: Thanks, Ellie! Your order will be at the end of the counter.
+
+C: egg sandwich
+B: So that's one egg sandwich. Anything else?
+C: no
+B: That's $5.50 total. What name should I put the order under?
+C: Vic
+B: Thanks, Vic! Your order will be at the end of the counter.
+
+C: i want the chocolate croissant with a mocha. mocha small
+B: So that's one chocolate croissant and one small mocha. Anything else?
+C: add oat milk to the mocha
+B: Got it, that's a small mocha with oat milk. Anything else?
+C: nope
+B: That's $9.25 total. What name should I put the order under?
+C: Ada
+B: Thanks, Ada! Your order will be at the end of the counter.
+
+C: give me a cappuccino. large
+B: So that's one large cappuccino. Anything else?
+C: no. just that
+B: That's $5.00 total. What name should I put the order under?
+C: Lou
+B: Thanks, Lou! Your order will be at the end of the counter.
+
+C: i want a latte
+B: What size would you like?
+C: is the banana bread nut free
+B: The banana bread contains nuts.
+C: ok then a large latte
+B: So that's one large latte. Anything else?
+C: no thats it
+B: That's $5.25 total. What name should I put the order under?
+C: Jin
+B: Thanks, Jin! Your order will be at the end of the counter.
+
+C: hiya! busy day huh
+B: Hi there! What can I get you today?
+C: lemonade please!
+B: So that's one lemonade. Anything else?
+C: wait can it be two
+B: Got it, that's two lemonades. Anything else?
+C: that's all
+B: That's $6.00 total. What name should I put the order under?
+C: Sol
+B: Thanks, Sol! Your order will be at the end of the counter.
+
+C: oatmeal + chai latte
+B: What size would you like?
+C: large
+B: So that's one oatmeal and one large chai latte. Anything else?
+C: take off the oatmeal
+B: Got it, that's one large chai latte. Anything else?
+C: nope
+B: That's $5.25 total. What name should I put the order under?
+C: Ren
+B: Thanks, Ren! Your order will be at the end of the counter.
+
+C: this is a plain croissant but i ordered chocolate
+B: Sorry about that! I'll remake it for free right away.
+C: ok, thanks
+B: You're welcome!
+
+C: is there wifi
+B: Yes, the network is CornerCafe and the password is coffee123.
+C: ok thanks. a hot choc
+B: What size would you like?
+C: lrg
+B: So that's one large hot chocolate. Anything else?
+C: nope
+B: That's $4.50 total. What name should I put the order under?
+C: Chen
+B: Thanks, Chen! Your order will be at the end of the counter.
+
+C: 2 bagels warmed
+B: So that's two warmed bagels with cream cheese. Anything else?
+C: and an oatmeal
+B: So that's two warmed bagels with cream cheese and one oatmeal. Anything else?
+C: that's it
+B: That's $11.00 total. What name should I put the order under?
+C: Hal
+B: Thanks, Hal! Your order will be at the end of the counter.
+
+C: warm my cookie
+B: Only the sandwiches and the bagel can be warmed up.
+C: fine. ok then a cold brew, medium
+B: So that's one medium cold brew. Anything else?
+C: nope that's it
+B: That's $4.50 total. What name should I put the order under?
+C: Maya
+B: Thanks, Maya! Your order will be at the end of the counter.
+
+C: large cold brew with oat milk
+B: So that's one large cold brew with oat milk. Anything else?
+C: yes a veggie wrap
+B: So that's one large cold brew with oat milk and one veggie wrap. Anything else?
+C: nope
+B: That's $12.75 total. What name should I put the order under?
+C: Tess
+B: Thanks, Tess! Your order will be at the end of the counter.
+
+C: wrap
+B: So that's one veggie wrap. Anything else?
+C: also an iced coffee, small
+B: So that's one veggie wrap and one small iced coffee. Anything else?
+C: no
+B: That's $10.50 total. What name should I put the order under?
+C: Gabe
+B: Thanks, Gabe! Your order will be at the end of the counter.
+
+C: what time do u close
+B: We're open 7am to 6pm every day.
+C: ok thanks. just a plain croissant then
+B: So that's one plain croissant. Anything else?
+C: nope
+B: That's $3.25 total. What name should I put the order under?
+C: Nell
+B: Thanks, Nell! Your order will be at the end of the counter.
+
+C: can i get a mocha w/ almond milk and whip, medium
+B: So that's one medium mocha with almond milk and whipped cream. Anything else?
+C: that's it
+B: That's $6.00 total. What name should I put the order under?
+C: Yara
+B: Thanks, Yara! Your order will be at the end of the counter.
+
+C: i have celiac. which stuff is safe
+B: Oatmeal is the only gluten-free food we have.
+C: ok thanks. oatmeal then
+B: So that's one oatmeal. Anything else?
+C: no
+B: That's $4.00 total. What name should I put the order under?
+C: Ola
+B: Thanks, Ola! Your order will be at the end of the counter.
+
+C: heyy
+B: Hi there! What can I get you today?
+C: what's warm and good
+B: Sandwiches and the bagel can be warmed up.
+C: oh ok. egg sandwich warmed
+B: So that's one warmed egg sandwich. Anything else?
+C: and a chai latte, medium
+B: So that's one warmed egg sandwich and one medium chai latte. Anything else?
+C: nope
+B: That's $10.25 total. What name should I put the order under?
+C: Pierre
+B: Thanks, Pierre! Your order will be at the end of the counter.
+
+C: decaf latte w skim
+B: What size would you like?
+C: small
+B: So that's one small decaf latte with skim milk. Anything else?
+C: no
+B: That's $4.25 total. What name should I put the order under?
+C: Dani
+B: Thanks, Dani! Your order will be at the end of the counter.
+
+C: how much is oat milk
+B: Oat or almond milk adds $0.75.
+C: ok. a medium americano with oat
+B: So that's one medium americano with oat milk. Anything else?
+C: nope
+B: That's $4.50 total. What name should I put the order under?
+C: Mo
+B: Thanks, Mo! Your order will be at the end of the counter.
+
+C: warm bagel pls
+B: So that's one warmed bagel with cream cheese. Anything else?
+C: ok also a croissant, plain
+B: So that's one warmed bagel with cream cheese and one plain croissant. Anything else?
+C: no thats it
+B: That's $6.75 total. What name should I put the order under?
+C: Luz
+B: Thanks, Luz! Your order will be at the end of the counter.
+
+C: any vegan sweet stuff?
+B: The veggie wrap is vegan, and so is oatmeal made with oat or almond milk.
+C: ok ill take the wrap
+B: So that's one veggie wrap. Anything else?
+C: no
+B: That's $7.00 total. What name should I put the order under?
+C: Ivo
+B: Thanks, Ivo! Your order will be at the end of the counter.
+
+C: ayy one cappuccino large, lemme get it w oat
+B: So that's one large cappuccino with oat milk. Anything else?
+C: nah
+B: That's $5.75 total. What name should I put the order under?
+C: Remy
+B: Thanks, Remy! Your order will be at the end of the counter.
+
+C: plain croissant warm?
+B: Only the sandwiches and the bagel can be warmed up.
+C: ok then plain croissant, no warm
+B: So that's one plain croissant. Anything else?
+C: no
+B: That's $3.25 total. What name should I put the order under?
+C: Lena
+B: Thanks, Lena! Your order will be at the end of the counter.
+
+C: hi. im allergic to almonds. what has them
+B: The cookie and banana bread contain nuts.
+C: thanks. then just orange juice
+B: So that's one orange juice. Anything else?
+C: no
+B: That's $3.00 total. What name should I put the order under?
+C: Pearl
+B: Thanks, Pearl! Your order will be at the end of the counter.
+
+C: Could I please order a bagel with cream cheese? Warmed, if that's allowed.
+B: So that's one warmed bagel with cream cheese. Anything else?
+C: Yes, a mocha, large, with caramel syrup.
+B: So that's one warmed bagel with cream cheese and one large mocha with caramel syrup. Anything else?
+C: No thank you.
+B: That's $9.75 total. What name should I put the order under?
+C: Ngozi
+B: Thanks, Ngozi! Your order will be at the end of the counter.
+
+C: whats the cheapest drink
+B: The drip coffee and black tea are the cheapest drinks at $2.50 for small.
+C: ok small drip coffee
+B: So that's one small drip coffee. Anything else?
+C: nah just that
+B: That's $2.50 total. What name should I put the order under?
+C: Ike
+B: Thanks, Ike! Your order will be at the end of the counter.
+
+C: can i get a turkey sandwich, not warmed
+B: So that's one turkey sandwich. Anything else?
+C: also a hot choc with whip medium
+B: So that's one turkey sandwich and one medium hot chocolate with whipped cream. Anything else?
+C: no
+B: That's $11.50 total. What name should I put the order under?
+C: Rudy
+B: Thanks, Rudy! Your order will be at the end of the counter.
+
+C: i'm gluten free but love bread. any bread?
+B: Oatmeal is the only gluten-free food we have.
+C: haha ok. just the oatmeal then
+B: So that's one oatmeal. Anything else?
+C: nope
+B: That's $4.00 total. What name should I put the order under?
+C: Vee
+B: Thanks, Vee! Your order will be at the end of the counter.
+
+C: quick, is the egg sandwich warmable and how much
+B: Sandwiches can be warmed up, and the egg sandwich is $5.50.
+C: ok cool. an egg sandwich warm then
+B: So that's one warmed egg sandwich. Anything else?
+C: nope
+B: That's $5.50 total. What name should I put the order under?
+C: Abe
+B: Thanks, Abe! Your order will be at the end of the counter.
+
+C: morning
+B: Hi there! What can I get you today?
+C: can I get the oatmeal and a plain orange juice.
+B: So that's one oatmeal and one orange juice. Anything else?
+C: that's all
+B: That's $7.00 total. What name should I put the order under?
+C: Greer
+B: Thanks, Greer! Your order will be at the end of the counter.
+
+C: is the chocolate chip cookie nut free? my kid can't eat nuts.
+B: The cookie and banana bread contain nuts.
+C: ok thx for checking. chocolate croissant then
+B: So that's one chocolate croissant. Anything else?
+C: no
+B: That's $3.75 total. What name should I put the order under?
+C: Doug
+B: Thanks, Doug! Your order will be at the end of the counter.
+
+C: 1 latte, medium, oat, extra shot
+B: So that's one medium latte with oat milk and an extra shot. Anything else?
+C: nope
+B: That's $6.25 total. What name should I put the order under?
+C: Ash
+B: Thanks, Ash! Your order will be at the end of the counter.
+
+C: can i have the wrap and a bagel, bagel warmed. Thanks!
+B: So that's one veggie wrap and one warmed bagel with cream cheese. Anything else?
+C: thats all, thanks
+B: That's $10.50 total. What name should I put the order under?
+C: Nia
+B: Thanks, Nia! Your order will be at the end of the counter.
+
+C: hello, I'd like a large green tea please.
+B: So that's one large green tea. Anything else?
+C: Yes, banana bread.
+B: So that's one large green tea and one banana bread. Anything else?
+C: That's all, thank you.
+B: That's $7.00 total. What name should I put the order under?
+C: Oscar
+B: Thanks, Oscar! Your order will be at the end of the counter.
+
+C: hi, the iced coffee is for real iced right
+B: Yes, any coffee drink can be iced.
+C: nice. large iced coffee
+B: So that's one large iced coffee. Anything else?
+C: nope
+B: That's $4.50 total. What name should I put the order under?
+C: Ula
+B: Thanks, Ula! Your order will be at the end of the counter.
+
+C: whipped cream on the latte?
+B: Whipped cream is free on mocha and hot chocolate.
+C: ok then mocha with whip, small
+B: So that's one small mocha with whipped cream. Anything else?
+C: yep a cookie
+B: So that's one small mocha with whipped cream and one chocolate chip cookie. Anything else?
+C: nah
+B: That's $6.75 total. What name should I put the order under?
+C: Kit
+B: Thanks, Kit! Your order will be at the end of the counter.
+
+C: EXTRA SHOT on my americano
+B: What size would you like?
+C: small
+B: So that's one small americano with an extra shot. Anything else?
+C: no
+B: That's $4.00 total. What name should I put the order under?
+C: Mavis
+B: Thanks, Mavis! Your order will be at the end of the counter.
+
+C: I'd like a vegan breakfast. What do you suggest?
+B: The oatmeal is vegan with oat or almond milk.
+C: Ok. A veggie wrap and an orange juice, please.
+B: So that's one veggie wrap and one orange juice. Anything else?
+C: No. That's all.
+B: That's $10.00 total. What name should I put the order under?
+C: Jen
+B: Thanks, Jen! Your order will be at the end of the counter.
+
+C: what is a bagel w cream cheese
+B: The bagel with cream cheese is $3.50.
+C: and can it be warmed
+B: Yes, the bagel can be warmed up.
+C: great, one warm one thanks
+B: So that's one warmed bagel with cream cheese. Anything else?
+C: nope
+B: That's $3.50 total. What name should I put the order under?
+C: Tamsin
+B: Thanks, Tamsin! Your order will be at the end of the counter.
+
+C: Hi! Can I please get a chai latte, small, with almond milk and an extra shot?
+B: So that's one small chai latte with almond milk and an extra shot. Anything else?
+C: That's everything. Thank you!
+B: That's $5.75 total. What name should I put the order under?
+C: Benji
+B: Thanks, Benji! Your order will be at the end of the counter.
+
+C: is there anything under 3 bucks
+B: Yes, the chocolate chip cookie is $2.00 and the drip coffee is $2.50.
+C: ok cookie
+B: So that's one chocolate chip cookie. Anything else?
+C: yes a green tea small
+B: So that's one chocolate chip cookie and one small green tea. Anything else?
+C: no
+B: That's $4.75 total. What name should I put the order under?
+C: Rory
+B: Thanks, Rory! Your order will be at the end of the counter.
+
+C: can i pay with my phone
+B: Yes, we take card, cash or phone.
+C: great. 1 plain croissant
+B: So that's one plain croissant. Anything else?
+C: nope
+B: That's $3.25 total. What name should I put the order under?
+C: Quinn
+B: Thanks, Quinn! Your order will be at the end of the counter.
+
+C: a mocha and a banana bread
+B: What size would you like?
+C: medium
+B: So that's one medium mocha and one banana bread. Anything else?
+C: nope
+B: That's $8.50 total. What name should I put the order under?
+C: Zed
+B: Thanks, Zed! Your order will be at the end of the counter.
+
+C: you guys take checks?
+B: We take card, cash or phone, but no checks.
+C: ok. card. one iced coffee small
+B: So that's one small iced coffee. Anything else?
+C: no
+B: That's $3.50 total. What name should I put the order under?
+C: Roxy
+B: Thanks, Roxy! Your order will be at the end of the counter.
+
+C: Hi. Do you have a gluten-free bagel?
+B: Oatmeal is the only gluten-free food we have.
+C: Ok. I'll have the oatmeal then. Thank you.
+B: So that's one oatmeal. Anything else?
+C: No thanks.
+B: That's $4.00 total. What name should I put the order under?
+C: Esme
+B: Thanks, Esme! Your order will be at the end of the counter.
+
+C: egg sandwich and oat cappuccino, medium
+B: So that's one egg sandwich and one medium cappuccino with oat milk. Anything else?
+C: thats all
+B: That's $10.75 total. What name should I put the order under?
+C: Hayden
+B: Thanks, Hayden! Your order will be at the end of the counter.
+
+C: I'd love a veggie wrap but it's cold. Can it be warmed?
+B: Only the sandwiches and the bagel can be warmed up.
+C: Ah ok. Veggie wrap, then.
+B: So that's one veggie wrap. Anything else?
+C: Nope, that's everything.
+B: That's $7.00 total. What name should I put the order under?
+C: Amara
+B: Thanks, Amara! Your order will be at the end of the counter.

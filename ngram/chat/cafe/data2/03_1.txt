@@ -1,0 +1,817 @@
+C: hey
+B: Hi! What can I get you today?
+C: large cappuccino pls
+B: Got it: one large cappuccino. Anything else?
+C: nope thats it
+B: That comes to $5.00. What name should I put the order under?
+C: dana
+B: Thanks, Dana! Your order will be at the end of the counter.
+
+C: Could I get a medium latte with soy milk?
+B: Sorry, we don't have soy milk. Oat or almond is the closest we have.
+C: ugh ok then oat
+B: Got it: one medium latte with oat milk. Anything else?
+C: no thats all
+B: That comes to $5.50. What name should I put the order under?
+C: Marcus
+B: Thanks, Marcus! Your order will be at the end of the counter.
+
+C: morning! do u have decaf
+B: Good morning! Yes, any coffee drink can be decaf. What would you like?
+C: decaf latte, large
+B: Got it: one large decaf latte. Anything else?
+C: that's it
+B: That comes to $5.25. What name should I put the order under?
+C: ok its Priya
+B: Thanks, Priya! Your order will be at the end of the counter.
+
+C: small iced coffee with vanilla
+B: Got it: one small iced coffee with vanilla. Anything else?
+C: nah
+B: That comes to $4.00. What name should I put the order under?
+C: Ray
+B: Thanks, Ray! Your order will be at the end of the counter.
+
+C: hi can i get a mocha
+B: What size would you like?
+C: medium, with whip
+B: Got it: one medium mocha with whipped cream. Anything else?
+C: just that
+B: That comes to $5.25. What name should I put the order under?
+C: Jo
+B: Thanks, Jo! Your order will be at the end of the counter.
+
+C: Can I get a hot chocolate with whipped cream?
+B: What size would you like?
+C: large pls
+B: Got it: one large hot chocolate with whipped cream. Anything else?
+C: no thanks, is that it
+B: That comes to $4.50. What name should I put the order under?
+C: Tomas
+B: Thanks, Tomas! Your order will be at the end of the counter.
+
+C: whats the cheapest drink
+B: Drip coffee and black tea are both $2.50 for small. What would you like?
+C: ok black tea small
+B: Got it: one small black tea. Anything else?
+C: nope
+B: That comes to $2.50. What name should I put the order under?
+C: lena
+B: Thanks, Lena! Your order will be at the end of the counter.
+
+C: one oat latte, large
+B: Got it: one large latte with oat milk. Anything else?
+C: that's everything
+B: That comes to $6.00. What name should I put the order under?
+C: Ben
+B: Thanks, Ben! Your order will be at the end of the counter.
+
+C: can I get a green tea
+B: What size would you like?
+C: tall
+B: Sorry, we don't have tall. We have small, medium, and large.
+C: fine, medium
+B: Got it: one medium green tea. Anything else?
+C: no
+B: That comes to $3.25. What name should I put the order under?
+C: Ines
+B: Thanks, Ines! Your order will be at the end of the counter.
+
+C: hi!! I want a caramel latte with almond milk, medium, and an extra shot
+B: Got it: one medium latte with caramel, almond milk, and an extra shot. Anything else?
+C: thats all
+B: That comes to $6.75. What name should I put the order under?
+C: Rosa
+B: Thanks, Rosa! Your order will be at the end of the counter.
+
+C: decaf cold brew?
+B: What size would you like?
+C: large
+B: Got it: one large decaf cold brew. Anything else?
+C: yep add a vanilla
+B: Done, it's now one large decaf cold brew with vanilla. Anything else?
+C: no thats it
+B: That comes to $5.50. What name should I put the order under?
+C: Kai
+B: Thanks, Kai! Your order will be at the end of the counter.
+
+C: is oat milk extra
+B: Yes, oat or almond milk is an extra $0.75. What would you like?
+C: ok a small latte with oat
+B: Got it: one small latte with oat milk. Anything else?
+C: no
+B: That comes to $5.00. What name should I put the order under?
+C: Ava
+B: Thanks, Ava! Your order will be at the end of the counter.
+
+C: whipped cream on a latte?
+B: Sorry, we don't have whipped cream on lattes. It's free on mocha and hot chocolate.
+C: ok mocha then, large
+B: Got it: one large mocha with whipped cream. Anything else?
+C: nope
+B: That comes to $5.75. What name should I put the order under?
+C: Sam
+B: Thanks, Sam! Your order will be at the end of the counter.
+
+C: is there wifi
+B: Yes, the wifi network is CornerCafe with password coffee123. What would you like?
+C: cool, a small decaf americano
+B: Got it: one small decaf americano. Anything else?
+C: that's all
+B: That comes to $3.25. What name should I put the order under?
+C: Pete
+B: Thanks, Pete! Your order will be at the end of the counter.
+
+C: latte w/ extra shot pls, medium
+B: Got it: one medium latte with an extra shot. Anything else?
+C: nope
+B: That comes to $5.50. What name should I put the order under?
+C: Ola
+B: Thanks, Ola! Your order will be at the end of the counter.
+
+C: Yo, cappuccino, large, skim
+B: Got it: one large cappuccino with skim milk. Anything else?
+C: nah
+B: That comes to $5.00. What name should I put the order under?
+C: Yuki
+B: Thanks, Yuki! Your order will be at the end of the counter.
+
+C: iced latte please
+B: What size would you like?
+C: large
+B: Got it: one large iced latte. Anything else?
+C: caramel too
+B: Done, it's now one large iced latte with caramel. Anything else?
+C: that's it
+B: That comes to $5.75. What name should I put the order under?
+C: Hal
+B: Thanks, Hal! Your order will be at the end of the counter.
+
+C: Do you do almond milk for a chai?
+B: Yes, almond milk is an extra $0.75. What would you like?
+C: medium chai w almond
+B: Got it: one medium chai latte with almond milk. Anything else?
+C: no thanks
+B: That comes to $5.50. What name should I put the order under?
+C: Hana
+B: Thanks, Hana! Your order will be at the end of the counter.
+
+C: hiya
+B: Hi! What can I get you today?
+C: sorry, two drinks: a small black tea and a medium mocha
+B: Got it: one small black tea and one medium mocha. Anything else?
+C: that's all
+B: That comes to $7.75. What name should I put the order under?
+C: Ruth
+B: Thanks, Ruth! Your order will be at the end of the counter.
+
+C: decaf latte, small, with skim
+B: Got it: one small decaf latte with skim milk. Anything else?
+C: that's it
+B: That comes to $4.25. What name should I put the order under?
+C: Ned
+B: Thanks, Ned! Your order will be at the end of the counter.
+
+C: iced americano pls
+B: What size would you like?
+C: large
+B: Got it: one large iced americano. Anything else?
+C: ok thats all
+B: That comes to $4.25. What name should I put the order under?
+C: Mo
+B: Thanks, Mo! Your order will be at the end of the counter.
+
+C: morning, what's good?
+B: Good morning! We have drinks like coffee, lattes, and tea, plus some food. What would you like?
+C: ok medium drip
+B: Got it: one medium drip coffee. Anything else?
+C: no
+B: That comes to $3.00. What name should I put the order under?
+C: Gia
+B: Thanks, Gia! Your order will be at the end of the counter.
+
+C: Can i get a soy latte
+B: Sorry, we don't have soy milk. Oat or almond is the closest we have.
+C: almond then. small
+B: Got it: one small latte with almond milk. Anything else?
+C: no
+B: That comes to $5.00. What name should I put the order under?
+C: Tariq
+B: Thanks, Tariq! Your order will be at the end of the counter.
+
+C: is the iced coffee decaf-able
+B: Yes, any coffee drink can be decaf. What would you like?
+C: decaf iced coffee, medium
+B: Got it: one medium decaf iced coffee. Anything else?
+C: nope that's it
+B: That comes to $4.00. What name should I put the order under?
+C: Zara
+B: Thanks, Zara! Your order will be at the end of the counter.
+
+C: can I pay w/ my phone
+B: Yes, we take phone, card, or cash. What would you like?
+C: ok, small hot chocolate
+B: Got it: one small hot chocolate. Anything else?
+C: no
+B: That comes to $3.50. What name should I put the order under?
+C: Ari
+B: Thanks, Ari! Your order will be at the end of the counter.
+
+C: whats the price of a large chai
+B: A large chai latte is $5.25. What would you like?
+C: ok then a large chai
+B: Got it: one large chai latte. Anything else?
+C: nope
+B: That comes to $5.25. What name should I put the order under?
+C: Olu
+B: Thanks, Olu! Your order will be at the end of the counter.
+
+C: how much is a refill on drip
+B: Drip coffee refills are $1.00. What would you like?
+C: ok a small drip then
+B: Got it: one small drip coffee. Anything else?
+C: that's all
+B: That comes to $2.50. What name should I put the order under?
+C: Ida
+B: Thanks, Ida! Your order will be at the end of the counter.
+
+C: a large latte with vanilla and oat milk
+B: Got it: one large latte with vanilla and oat milk. Anything else?
+C: nah just that
+B: That comes to $6.50. What name should I put the order under?
+C: Ceci
+B: Thanks, Ceci! Your order will be at the end of the counter.
+
+C: Hey can you make my mocha with no whipped cream? it's medium
+B: Got it: one medium mocha with no whipped cream. Anything else?
+C: yeah thats it
+B: That comes to $5.25. What name should I put the order under?
+C: Felix
+B: Thanks, Felix! Your order will be at the end of the counter.
+
+C: small cold brew please. and make it vanilla
+B: Got it: one small cold brew with vanilla. Anything else?
+C: no
+B: That comes to $4.50. What name should I put the order under?
+C: Noor
+B: Thanks, Noor! Your order will be at the end of the counter.
+
+C: my latte came with whole milk but I ordered oat
+B: Sorry about that! I'll remake it with oat milk for free right away.
+C: thanks
+B: You're welcome!
+
+C: hi, a mocha and a green tea. small mocha, medium green tea
+B: Got it: one small mocha and one medium green tea. Anything else?
+C: nope that's all
+B: That comes to $8.00. What name should I put the order under?
+C: Ravi
+B: Thanks, Ravi! Your order will be at the end of the counter.
+
+C: how do I pay
+B: You can pay by card, cash, or phone. What would you like?
+C: a small decaf latte w almond
+B: Got it: one small decaf latte with almond milk. Anything else?
+C: no thanks
+B: That comes to $5.00. What name should I put the order under?
+C: Mina
+B: Thanks, Mina! Your order will be at the end of the counter.
+
+C: can I get a caramel macchiato
+B: Sorry, we don't have macchiato. A latte with caramel is the closest we have.
+C: ok a medium latte with caramel
+B: Got it: one medium latte with caramel. Anything else?
+C: nope
+B: That comes to $5.25. What name should I put the order under?
+C: Bea
+B: Thanks, Bea! Your order will be at the end of the counter.
+
+C: morning
+B: Hi! What can I get you today?
+C: uh, large iced mocha, extra shot
+B: Got it: one large iced mocha with an extra shot. Anything else?
+C: no
+B: That comes to $6.50. What name should I put the order under?
+C: Cal
+B: Thanks, Cal! Your order will be at the end of the counter.
+
+C: is there a gluten free option?
+B: Our oatmeal is the only gluten-free food. What would you like?
+C: ok. small green tea
+B: Got it: one small green tea. Anything else?
+C: nope
+B: That comes to $2.75. What name should I put the order under?
+C: Ada
+B: Thanks, Ada! Your order will be at the end of the counter.
+
+C: small latte + oat + extra shot
+B: Got it: one small latte with oat milk and an extra shot. Anything else?
+C: nope
+B: That comes to $5.75. What name should I put the order under?
+C: Dom
+B: Thanks, Dom! Your order will be at the end of the counter.
+
+C: 2 lattes, medium, one with oat and one with almond
+B: Got it: two medium lattes, one with oat milk and one with almond milk. Anything else?
+C: yup
+B: That comes to $11.00. What name should I put the order under?
+C: Stella
+B: Thanks, Stella! Your order will be at the end of the counter.
+
+C: iced americano with vanilla, small
+B: Got it: one small iced americano with vanilla. Anything else?
+C: that's it
+B: That comes to $3.75. What name should I put the order under?
+C: Jay
+B: Thanks, Jay! Your order will be at the end of the counter.
+
+C: whipped cream on hot chocolate, medium
+B: Got it: one medium hot chocolate with whipped cream. Anything else?
+C: no
+B: That comes to $4.00. What name should I put the order under?
+C: Lou
+B: Thanks, Lou! Your order will be at the end of the counter.
+
+C: I'd like a latte but with coconut milk
+B: Sorry, we don't have coconut milk. Oat or almond is the closest we have.
+C: ok oat then, medium
+B: Got it: one medium latte with oat milk. Anything else?
+C: no thanks
+B: That comes to $5.50. What name should I put the order under?
+C: Mae
+B: Thanks, Mae! Your order will be at the end of the counter.
+
+C: Do you have hot or iced versions of the mocha?
+B: Yes, any coffee drink can be hot or iced. What would you like?
+C: iced mocha, medium
+B: Got it: one medium iced mocha. Anything else?
+C: nope
+B: That comes to $5.25. What name should I put the order under?
+C: Vic
+B: Thanks, Vic! Your order will be at the end of the counter.
+
+C: small espresso w vanilla pls
+B: Got it: one espresso with vanilla. Anything else?
+C: that's it
+B: That comes to $3.25. What name should I put the order under?
+C: Ty
+B: Thanks, Ty! Your order will be at the end of the counter.
+
+C: Hi there! I'm in a rush. Orange juice please.
+B: Got it: one orange juice. Anything else?
+C: nope
+B: That comes to $3.00. What name should I put the order under?
+C: Ramon
+B: Thanks, Ramon! Your order will be at the end of the counter.
+
+C: Can I get a green tea latte?
+B: Sorry, we don't have green tea lattes. Plain green tea is the closest we have.
+C: ok, medium green tea
+B: Got it: one medium green tea. Anything else?
+C: no
+B: That comes to $3.25. What name should I put the order under?
+C: Yara
+B: Thanks, Yara! Your order will be at the end of the counter.
+
+C: medium cappuccino with almond
+B: Got it: one medium cappuccino with almond milk. Anything else?
+C: nah
+B: That comes to $5.25. What name should I put the order under?
+C: Sue
+B: Thanks, Sue! Your order will be at the end of the counter.
+
+C: Large latte, decaf, iced, vanilla
+B: Got it: one large iced decaf latte with vanilla. Anything else?
+C: that's all
+B: That comes to $5.75. What name should I put the order under?
+C: Ike
+B: Thanks, Ike! Your order will be at the end of the counter.
+
+C: is there a bathroom
+B: Yes, the restroom is in the back on the left. What would you like?
+C: ok a small coffee
+B: Got it: one small drip coffee. Anything else?
+C: no
+B: That comes to $2.50. What name should I put the order under?
+C: Hal2
+B: Thanks, Hal2! Your order will be at the end of the counter.
+
+C: small chai with skim
+B: Got it: one small chai latte with skim milk. Anything else?
+C: nah
+B: That comes to $4.25. What name should I put the order under?
+C: Amy
+B: Thanks, Amy! Your order will be at the end of the counter.
+
+C: How much is cold brew?
+B: Cold brew is $4.00 small, $4.50 medium, and $5.00 large. What would you like?
+C: large cold brew with a caramel
+B: Got it: one large cold brew with caramel. Anything else?
+C: no
+B: That comes to $5.50. What name should I put the order under?
+C: Pia
+B: Thanks, Pia! Your order will be at the end of the counter.
+
+C: Is oat milk more expensive? and do you do soy?
+B: Oat and almond are +$0.75, but we don't have soy milk.
+C: ok then whole. medium latte
+B: Got it: one medium latte with whole milk. Anything else?
+C: no
+B: That comes to $4.75. What name should I put the order under?
+C: Kim
+B: Thanks, Kim! Your order will be at the end of the counter.
+
+C: One medium iced coffee, with almond milk. And a plain croissant
+B: Got it: one medium iced coffee with almond milk and one plain croissant. Anything else?
+C: nope
+B: That comes to $8.00. What name should I put the order under?
+C: Jin
+B: Thanks, Jin! Your order will be at the end of the counter.
+
+C: hi, cappucino pls
+B: What size would you like?
+C: small
+B: Got it: one small cappuccino. Anything else?
+C: add caramel and make it decaf
+B: Done, it's now one small decaf cappuccino with caramel. Anything else?
+C: nope
+B: That comes to $4.50. What name should I put the order under?
+C: Eli
+B: Thanks, Eli! Your order will be at the end of the counter.
+
+C: is the whipped cream on the mocha free?
+B: Yes, whipped cream is free on mocha and hot chocolate. What would you like?
+C: nice. mocha, large, whip
+B: Got it: one large mocha with whipped cream. Anything else?
+C: no
+B: That comes to $5.75. What name should I put the order under?
+C: Gwen
+B: Thanks, Gwen! Your order will be at the end of the counter.
+
+C: my latte came hot but I wanted iced
+B: Sorry about that! I'll remake it iced for free right away.
+C: ok thanks
+B: You're welcome!
+
+C: Small cappuccino, extra shot
+B: Got it: one small cappuccino with an extra shot. Anything else?
+C: that's it
+B: That comes to $4.75. What name should I put the order under?
+C: Oscar
+B: Thanks, Oscar! Your order will be at the end of the counter.
+
+C: medium latte w vanilla
+B: Got it: one medium latte with vanilla. Anything else?
+C: wait, no vanilla, just plain
+B: Done, it's now one medium latte. Anything else?
+C: that's all
+B: That comes to $4.75. What name should I put the order under?
+C: Bree
+B: Thanks, Bree! Your order will be at the end of the counter.
+
+C: to go please
+B: Got it, to go. What would you like?
+C: small iced latte w oat
+B: Got it: one small iced latte with oat milk. Anything else?
+C: no
+B: That comes to $5.00. What name should I put the order under?
+C: Nia
+B: Thanks, Nia! Your order will be at the end of the counter.
+
+C: Two large cold brews
+B: Got it: two large cold brews. Anything else?
+C: that's all
+B: That comes to $10.00. What name should I put the order under?
+C: Sun
+B: Thanks, Sun! Your order will be at the end of the counter.
+
+C: hi! small mocha please, with oat milk and a shot
+B: Got it: one small mocha with oat milk and an extra shot. Anything else?
+C: nah
+B: That comes to $6.25. What name should I put the order under?
+C: Lia
+B: Thanks, Lia! Your order will be at the end of the counter.
+
+C: Do you have a hazelnut syrup?
+B: Sorry, we don't have hazelnut. We have vanilla and caramel syrup.
+C: vanilla then, on a medium latte
+B: Got it: one medium latte with vanilla. Anything else?
+C: no
+B: That comes to $5.25. What name should I put the order under?
+C: Ash
+B: Thanks, Ash! Your order will be at the end of the counter.
+
+C: Can I have a large black tea?
+B: Got it: one large black tea. Anything else?
+C: nope
+B: That comes to $3.50. What name should I put the order under?
+C: Greg
+B: Thanks, Greg! Your order will be at the end of the counter.
+
+C: Hi. I'll have a medium americano with extra shot, decaf. Also a chocolate chip cookie.
+B: Got it: one medium decaf americano with an extra shot and one chocolate chip cookie. Anything else?
+C: that's it
+B: That comes to $6.50. What name should I put the order under?
+C: Ruby
+B: Thanks, Ruby! Your order will be at the end of the counter.
+
+C: Iced mocha, medium, with caramel pls
+B: Got it: one medium iced mocha with caramel. Anything else?
+C: nope that's it
+B: That comes to $5.75. What name should I put the order under?
+C: Kofi
+B: Thanks, Kofi! Your order will be at the end of the counter.
+
+C: are you open now
+B: Yes, we're open 7am to 6pm every day. What would you like?
+C: great. small drip
+B: Got it: one small drip coffee. Anything else?
+C: Nope
+B: That comes to $2.50. What name should I put the order under?
+C: Lee
+B: Thanks, Lee! Your order will be at the end of the counter.
+
+C: I want a decaf latte with soy milk
+B: Sorry, we don't have soy milk. Oat or almond is the closest we have.
+C: almond then, large
+B: Got it: one large decaf latte with almond milk. Anything else?
+C: no
+B: That comes to $6.00. What name should I put the order under?
+C: Ibo
+B: Thanks, Ibo! Your order will be at the end of the counter.
+
+C: Can I get a mocha without whipped cream and with vanilla? large
+B: Got it: one large mocha with vanilla and no whipped cream. Anything else?
+C: that's all
+B: That comes to $6.25. What name should I put the order under?
+C: Rae
+B: Thanks, Rae! Your order will be at the end of the counter.
+
+C: iced chai
+B: Sorry, iced is only for coffee drinks. Our iced coffee and cold brew are the closest we have.
+C: ok iced coffee then, small
+B: Got it: one small iced coffee. Anything else?
+C: no
+B: That comes to $3.50. What name should I put the order under?
+C: Tara
+B: Thanks, Tara! Your order will be at the end of the counter.
+
+C: Is a cappuccino more than a latte?
+B: A small cappuccino is $4.00, and a small latte is $4.25. What would you like?
+C: a small cappuccino then
+B: Got it: one small cappuccino. Anything else?
+C: no
+B: That comes to $4.00. What name should I put the order under?
+C: Hugo
+B: Thanks, Hugo! Your order will be at the end of the counter.
+
+C: hi. Please can I get a hot chocolate, medium, decaf?
+B: Sorry, decaf is only for coffee drinks. Our coffee drinks can be decaf.
+C: ok then a medium hot chocolate
+B: Got it: one medium hot chocolate. Anything else?
+C: nope
+B: That comes to $4.00. What name should I put the order under?
+C: Ellie
+B: Thanks, Ellie! Your order will be at the end of the counter.
+
+C: large latte, skim, extra shot, vanilla
+B: Got it: one large latte with skim milk, an extra shot, and vanilla. Anything else?
+C: no
+B: That comes to $6.50. What name should I put the order under?
+C: Yusuf
+B: Thanks, Yusuf! Your order will be at the end of the counter.
+
+C: I'd like a small iced latte with caramel and coconut
+B: Sorry, we don't have coconut milk. Oat or almond is the closest we have.
+C: oat
+B: Got it: one small iced latte with caramel and oat milk. Anything else?
+C: that's it
+B: That comes to $5.50. What name should I put the order under?
+C: Maya
+B: Thanks, Maya! Your order will be at the end of the counter.
+
+C: hey
+B: Hi! What can I get you today?
+C: nah just leaving, bye
+B: Goodbye!
+
+C: small black tea w honey
+B: Sorry, we don't have honey. We have vanilla and caramel syrup.
+C: fine, just the tea
+B: Got it: one small black tea. Anything else?
+C: no
+B: That comes to $2.50. What name should I put the order under?
+C: Ozzy
+B: Thanks, Ozzy! Your order will be at the end of the counter.
+
+C: lemonade please
+B: Got it: one lemonade. Anything else?
+C: yes, a large latte with oat
+B: Got it: one lemonade and one large latte with oat milk. Anything else?
+C: that's all
+B: That comes to $9.00. What name should I put the order under?
+C: Dev
+B: Thanks, Dev! Your order will be at the end of the counter.
+
+C: I ordered a medium mocha but it came small
+B: Sorry about that! I'll remake it medium for free right away.
+C: ty
+B: You're welcome!
+
+C: sm latte skim plz
+B: Got it: one small latte with skim milk. Anything else?
+C: ya thats it
+B: That comes to $4.25. What name should I put the order under?
+C: Liv
+B: Thanks, Liv! Your order will be at the end of the counter.
+
+C: how much is a medium mocha
+B: A medium mocha is $5.25. What would you like?
+C: ok, and whipped on it
+B: Got it: one medium mocha with whipped cream. Anything else?
+C: no
+B: That comes to $5.25. What name should I put the order under?
+C: Marta
+B: Thanks, Marta! Your order will be at the end of the counter.
+
+C: Heya, a chai latte please, with vanilla, large, and oat
+B: Got it: one large chai latte with vanilla and oat milk. Anything else?
+C: nope, cheers
+B: That comes to $6.50. What name should I put the order under?
+C: Pau
+B: Thanks, Pau! Your order will be at the end of the counter.
+
+C: is there a patio?
+B: Yes, we have seating inside and on the patio. What would you like?
+C: medium iced coffee to go
+B: Got it, to go: one medium iced coffee. Anything else?
+C: that's all
+B: That comes to $4.00. What name should I put the order under?
+C: Nik
+B: Thanks, Nik! Your order will be at the end of the counter.
+
+C: a dcaf latte small
+B: Got it: one small decaf latte. Anything else?
+C: yep and a cappuccino, medium
+B: Got it: one small decaf latte and one medium cappuccino. Anything else?
+C: nope
+B: That comes to $8.75. What name should I put the order under?
+C: Ann
+B: Thanks, Ann! Your order will be at the end of the counter.
+
+C: whats your loyalty card
+B: Every 10th drink is free with our loyalty card. What would you like?
+C: nice. large iced latte
+B: Got it: one large iced latte. Anything else?
+C: no
+B: That comes to $5.25. What name should I put the order under?
+C: Ron
+B: Thanks, Ron! Your order will be at the end of the counter.
+
+C: an oat cappuccino, medium
+B: Got it: one medium cappuccino with oat milk. Anything else?
+C: no
+B: That comes to $5.25. What name should I put the order under?
+C: Fern
+B: Thanks, Fern! Your order will be at the end of the counter.
+
+C: can I get it in a bigger cup than large
+B: Sorry, we don't have anything bigger than large. What would you like?
+C: ok large cold brew then
+B: Got it: one large cold brew. Anything else?
+C: no
+B: That comes to $5.00. What name should I put the order under?
+C: Joss
+B: Thanks, Joss! Your order will be at the end of the counter.
+
+C: medium green tea for here
+B: Got it: one medium green tea. Anything else?
+C: nope
+B: That comes to $3.25. What name should I put the order under?
+C: Lucy
+B: Thanks, Lucy! Your order will be at the end of the counter.
+
+C: decaf vanilla mocha, small
+B: Got it: one small decaf mocha with vanilla. Anything else?
+C: no
+B: That comes to $5.25. What name should I put the order under?
+C: Theo
+B: Thanks, Theo! Your order will be at the end of the counter.
+
+C: Do you offer refills on iced coffee?
+B: Drip coffee refills are $1.00. What would you like?
+C: ok, a medium drip, then
+B: Got it: one medium drip coffee. Anything else?
+C: no
+B: That comes to $3.00. What name should I put the order under?
+C: Zed
+B: Thanks, Zed! Your order will be at the end of the counter.
+
+C: two small hot chocolates, one with whip
+B: Got it: two small hot chocolates, one with whipped cream. Anything else?
+C: yep that's it
+B: That comes to $7.00. What name should I put the order under?
+C: Aria
+B: Thanks, Aria! Your order will be at the end of the counter.
+
+C: iced mocha with almond, medium
+B: Got it: one medium iced mocha with almond milk. Anything else?
+C: actually change to skim
+B: Done, it's now one medium iced mocha with skim milk. Anything else?
+C: no
+B: That comes to $5.25. What name should I put the order under?
+C: Jules
+B: Thanks, Jules! Your order will be at the end of the counter.
+
+C: Hey can I order a latte?
+B: What size would you like?
+C: sm
+B: Got it: one small latte. Anything else?
+C: caramel
+B: Done, it's now one small latte with caramel. Anything else?
+C: that's it, thanks
+B: That comes to $4.75. What name should I put the order under?
+C: Ivy
+B: Thanks, Ivy! Your order will be at the end of the counter.
+
+C: Do you do almond milk?
+B: Yes, oat and almond milk are an extra $0.75. What would you like?
+C: small oat latte, no wait medium
+B: Got it: one medium latte with oat milk. Anything else?
+C: no
+B: That comes to $5.50. What name should I put the order under?
+C: Lex
+B: Thanks, Lex! Your order will be at the end of the counter.
+
+C: I'd like an americano, large, with an extra shot and caramel.
+B: Got it: one large americano with an extra shot and caramel. Anything else?
+C: nope
+B: That comes to $5.50. What name should I put the order under?
+C: Mika
+B: Thanks, Mika! Your order will be at the end of the counter.
+
+C: hi
+B: Hi! What can I get you today?
+C: thanks for yesterday, just looking
+B: You're welcome!
+C: bye
+B: Goodbye!
+
+C: Can I get a cold brew with oat milk?
+B: What size would you like?
+C: medium
+B: Got it: one medium cold brew with oat milk. Anything else?
+C: that's all
+B: That comes to $5.25. What name should I put the order under?
+C: Brock
+B: Thanks, Brock! Your order will be at the end of the counter.
+
+C: ummm... what drinks are cheapest?
+B: Drip coffee and black tea are both $2.50 for small. What would you like?
+C: ok small drip, and a small espresso
+B: Got it: one small drip coffee and one espresso. Anything else?
+C: no
+B: That comes to $5.25. What name should I put the order under?
+C: Sol
+B: Thanks, Sol! Your order will be at the end of the counter.
+
+C: I'll take a chai, medium, with skim
+B: Got it: one medium chai latte with skim milk. Anything else?
+C: yes add caramel
+B: Done, it's now one medium chai latte with skim milk and caramel. Anything else?
+C: nope
+B: That comes to $5.25. What name should I put the order under?
+C: Tia
+B: Thanks, Tia! Your order will be at the end of the counter.
+
+C: oat latte. no size.
+B: What size would you like?
+C: large. and a plain croissant
+B: Got it: one large latte with oat milk and one plain croissant. Anything else?
+C: no
+B: That comes to $9.25. What name should I put the order under?
+C: Neha
+B: Thanks, Neha! Your order will be at the end of the counter.
+
+C: do you have sugar?
+B: Sorry, we don't have sugar. Vanilla and caramel syrup are the closest we have.
+C: ok then vanilla on a small latte
+B: Got it: one small latte with vanilla. Anything else?
+C: no
+B: That comes to $4.75. What name should I put the order under?
+C: Oz
+B: Thanks, Oz! Your order will be at the end of the counter.
+
+C: decaf americano small please
+B: Got it: one small decaf americano. Anything else?
+C: no
+B: That comes to $3.25. What name should I put the order under?
+C: Ro
+B: Thanks, Ro! Your order will be at the end of the counter.
+
+C: Hey, can I order a large iced latte with caramel AND an extra shot, for pickup
+B: Got it, to go: one large iced latte with caramel and an extra shot. Anything else?
+C: no that's it
+B: That comes to $6.50. What name should I put the order under?
+C: Pim
+B: Thanks, Pim! Your order will be at the end of the counter.

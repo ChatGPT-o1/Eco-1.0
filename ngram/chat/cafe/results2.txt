@@ -1,0 +1,54 @@
+2,397 conversations from 12 agents, 2,396 after removing exact duplicates; 2,039 train, 357 held out
+28 templates (each used by at least 25 training replies) cover 94% of training replies and 93% of held-out replies; 7,319 training pairs, 1,290 held-out pairs
+    0  1861  Thanks, {name}. Your order will be at the end of the counter.
+    1  1606  Got it: one {order}. Anything else?
+    2  1567  That comes to {price}. Can I get a name for the order?
+    3   539  So that's a {order}. Anything else?
+    4   327  Your total is {price}. What name is the order under?
+    5   225  What size would you like?
+    6   199  Sorry about that. I can remake or replace it for free right away.
+    7   144  Sure, I'll take care of it now at no charge.
+    8    94  We take card, cash or phone.
+    9    69  A {order} is {price}.
+   10    58  You're welcome!
+   11    51  We have {order}.
+   12    51  Yes, the {order} can be warmed up.
+   13    46  Free wifi: network CornerCafe, password coffee123.
+   14    46  Okay, changed to a {order}. Anything else?
+   15    45  We're open 7am to 6pm every day.
+   16    40  Oatmeal is the only gluten-free food we have.
+   17    40  Oatmeal is vegan with oat or almond milk.
+   18    40  Sorry, the blueberry muffin is sold out today. The closest we have is the banana bread.
+   19    39  Hi, doing well. What can I get you?
+   20    32  The restroom is in the back on the left.
+   21    31  Any coffee drink can be decaf, hot or iced.
+   22    31  Thanks for paying!
+   23    29  Yes, the {order} contains nuts.
+   24    29  We have seating inside and on the patio.
+   25    28  Goodbye, have a good day.
+   26    26  Whipped cream is free on {order}.
+   27    26  The cookie and banana bread contain nuts.
+
+held-out messages worded differently from every training message: 41% (524)
+ceiling: a message repeated in training (same words, same context) gets its most common template 90% of the time (3,764 replies)
+  the same message gets the same template 100% of the time within one agent, 90% across agents
+
+baselines:
+  chance                                                 1 in 28 = 3.6%
+  always the most common template                     0  all 25.3%  new wording 10.1%  seen 35.6%  per-template  3.6%
+  most common after what the barista said         table  all 68.8%  new wording 50.6%  seen 81.3%  per-template 17.3%
+  lookup (copy the most similar training message) all data  all 78.6%  new wording 63.9%  seen 88.6%  per-template 71.2%
+
+choosers (mean of 3 training runs):
+  message only                                      988  all 79.1%  new wording 67.4%  seen 87.2%  per-template 55.9%  top-3 95.8%
+                                                         (all, 3 runs: 78.9% to 79.5%)
+  message + what the barista said last              964  all 81.4%  new wording 70.6%  seen 88.8%  per-template 58.7%  top-3 96.4%
+                                                         (all, 3 runs: 80.9% to 81.9%)
+  message + what the barista said last            2,938  all 84.0%  new wording 74.6%  seen 90.3%  per-template 66.2%  top-3 97.8%
+                                                         (all, 3 runs: 84.0% to 84.3%)
+  message + what the barista said last            9,877  all 83.9%  new wording 74.4%  seen 90.3%  per-template 72.4%  top-3 98.3%
+                                                         (all, 3 runs: 83.6% to 85.2%)
+  message + what the barista said last           29,812  all 84.7%  new wording 76.9%  seen 90.1%  per-template 73.2%  top-3 98.3%
+                                                         (all, 3 runs: 83.2% to 84.8%)
+
+wrote chat/cafe/cafe.json: message + what the barista said last, 964 parameters

@@ -1,0 +1,947 @@
+C: is there wifi
+B: Free wifi: network CornerCafe, password coffee123.
+C: thx. also latte pls
+B: Which size would you like?
+C: medium
+B: Got it, medium latte. Anything else?
+C: nope thats it
+B: That comes to $4.75. What name should I put the order under?
+C: Jo
+B: Thanks, Jo. Your order will be at the end of the counter.
+
+C: whats the wifi pass
+B: Free wifi: network CornerCafe, password coffee123.
+C: ok cool. can i get a cold brew
+B: Which size would you like?
+C: large
+B: Got it, large cold brew. Anything else?
+C: no
+B: That comes to $5.00. What name should I put the order under?
+C: Marcus
+B: Thanks, Marcus. Your order will be at the end of the counter.
+
+C: where's the bathroom
+B: The restroom is in the back on the left.
+C: cool. americano small
+B: Got it, small americano. Anything else?
+C: that's all, thanks
+B: That comes to $3.25. What name should I put the order under?
+C: Ruth
+B: Thanks, Ruth. Your order will be at the end of the counter.
+
+C: hi! do you guys have outlets? i need to charge my laptop
+B: There are outlets along the window wall.
+C: ok. mocha pls
+B: Which size would you like?
+C: small, oat milk
+B: Got it, small mocha with oat milk. Anything else?
+C: no thanks
+B: That comes to $5.50. What name should I put the order under?
+C: Nia
+B: Thanks, Nia. Your order will be at the end of the counter.
+
+C: Is parking available?
+B: We only have street parking.
+C: Gotcha. Can I get a large drip coffee and a chocolate chip cookie?
+B: Got it, large coffee and a chocolate chip cookie. Anything else?
+C: Nope, that's it.
+B: That comes to $5.50. What name should I put the order under?
+C: Dev
+B: Thanks, Dev. Your order will be at the end of the counter.
+
+C: hey, how late are you open
+B: We're open 7am to 6pm every day.
+C: ok so i got 20 min left. iced coffee
+B: Which size would you like?
+C: medium
+B: Got it, medium iced coffee. Anything else?
+C: thats all
+B: That comes to $4.00. What name should I put the order under?
+C: Tess
+B: Thanks, Tess. Your order will be at the end of the counter.
+
+C: do you have soy milk
+B: Sorry, we don't have soy milk. The closest thing we have is oat or almond milk.
+C: ugh ok. then oat latte, medium
+B: Got it, medium latte with oat milk. Anything else?
+C: no
+B: That comes to $5.50. What name should I put the order under?
+C: Kenji
+B: Thanks, Kenji. Your order will be at the end of the counter.
+
+C: morning!
+B: Hi, doing well. What can I get you?
+C: good! small hot chocolate pls
+B: Got it, small hot chocolate. Anything else?
+C: nah
+B: That comes to $3.50. What name should I put the order under?
+C: Ana
+B: Thanks, Ana. Your order will be at the end of the counter.
+
+C: can i pay with a check
+B: We take card, cash or phone, but no checks.
+C: rip. ok cash. one espresso
+B: Got it, espresso. Anything else?
+C: no
+B: That comes to $2.75. What name should I put the order under?
+C: Sam
+B: Thanks, Sam. Your order will be at the end of the counter.
+
+C: is there a patio
+B: We have seating inside and on the patio.
+C: sweet. I'll take a black tea, large
+B: Got it, large black tea. Anything else?
+C: that's everything
+B: That comes to $3.50. What name should I put the order under?
+C: Lena
+B: Thanks, Lena. Your order will be at the end of the counter.
+
+C: do you have pizza
+B: Sorry, we don't have pizza. The closest thing we have is the turkey sandwich.
+C: lol ok. turkey sandwich then, warmed up
+B: Got it, warmed turkey sandwich. Anything else?
+C: yeah cappuccino
+B: Which size would you like?
+C: small
+B: Got it, small cappuccino. Anything else?
+C: nope
+B: That comes to $11.50. What name should I put the order under?
+C: Dan
+B: Thanks, Dan. Your order will be at the end of the counter.
+
+C: wheres the restroom? sorry im in a rush
+B: The restroom is in the back on the left.
+C: thanks. can i get a regular coffee?
+B: Which size would you like?
+C: medium
+B: Got it, medium coffee. Anything else?
+C: nope
+B: That comes to $3.00. What name should I put the order under?
+C: Ivan
+B: Thanks, Ivan. Your order will be at the end of the counter.
+
+C: how do i get the wifi
+B: Free wifi: network CornerCafe, password coffee123.
+C: k. i'm here for a while. could i get a chai latte and a banana bread
+B: Which size would you like?
+C: large
+B: Got it, large chai latte and a banana bread. Anything else?
+C: nah thats good
+B: That comes to $8.50. What name should I put the order under?
+C: Ruby
+B: Thanks, Ruby. Your order will be at the end of the counter.
+
+C: any seats outside
+B: We have seating inside and on the patio.
+C: great. one cold brew pls and a plain croissant
+B: Which size would you like?
+C: small
+B: Got it, small cold brew and a plain croissant. Anything else?
+C: no
+B: That comes to $7.25. What name should I put the order under?
+C: Otto
+B: Thanks, Otto. Your order will be at the end of the counter.
+
+C: yo is there a bathroom
+B: The restroom is in the back on the left.
+C: ok ty. blueberry muffin?
+B: Sorry, we don't have blueberry muffins today. The closest thing we have is banana bread.
+C: ugh fine. banana bread then
+B: Got it, banana bread. Anything else?
+C: yeah, medium green tea
+B: Got it, medium green tea. Anything else?
+C: no
+B: That comes to $6.50. What name should I put the order under?
+C: Max
+B: Thanks, Max. Your order will be at the end of the counter.
+
+C: good morning. what time do you close
+B: We're open 7am to 6pm every day.
+C: nice. can i get a cappuccino
+B: Which size would you like?
+C: large
+B: Got it, large cappuccino. Anything else?
+C: no
+B: That comes to $5.00. What name should I put the order under?
+C: Edith
+B: Thanks, Edith. Your order will be at the end of the counter.
+
+C: how are you
+B: Hi, doing well. What can I get you?
+C: good. iced coffee and a chocolate croissant
+B: Which size would you like?
+C: large
+B: Got it, large iced coffee and a chocolate croissant. Anything else?
+C: nah
+B: That comes to $8.25. What name should I put the order under?
+C: Lu
+B: Thanks, Lu. Your order will be at the end of the counter.
+
+C: is the cookie nut free
+B: The cookie and banana bread contain nuts.
+C: damn ok. oatmeal then
+B: Got it, oatmeal. Anything else?
+C: add a small mocha
+B: Got it, oatmeal and a small mocha. Anything else?
+C: that's all
+B: That comes to $8.75. What name should I put the order under?
+C: Rosa
+B: Thanks, Rosa. Your order will be at the end of the counter.
+
+C: do u have gluten free stuff
+B: Oatmeal is our only gluten-free food.
+C: ok. one oatmeal and a large coffee
+B: Got it, oatmeal and a large coffee. Anything else?
+C: that's it
+B: That comes to $7.50. What name should I put the order under?
+C: Ash
+B: Thanks, Ash. Your order will be at the end of the counter.
+
+C: can i get a turkey sandwich? warm if possible
+B: Got it, warmed turkey sandwich. Anything else?
+C: yep and an americano medium
+B: Got it, warmed turkey sandwich and a medium americano. Anything else?
+C: nope
+B: That comes to $11.25. What name should I put the order under?
+C: Pam
+B: Thanks, Pam. Your order will be at the end of the counter.
+
+C: is the veggie wrap vegan
+B: The veggie wrap is vegan.
+C: great. ill take that and a large latte with skim
+B: Got it, veggie wrap and a large latte with skim milk. Anything else?
+C: that's it
+B: That comes to $12.25. What name should I put the order under?
+C: Ari
+B: Thanks, Ari. Your order will be at the end of the counter.
+
+C: wifi?
+B: Free wifi: network CornerCafe, password coffee123.
+C: thanks. flat white?
+B: Sorry, we don't have flat whites. The closest thing we have is a cappuccino.
+C: ok cappuccino medium
+B: Got it, medium cappuccino. Anything else?
+C: no
+B: That comes to $4.50. What name should I put the order under?
+C: Ned
+B: Thanks, Ned. Your order will be at the end of the counter.
+
+C: where can i sit with my laptop
+B: We have seating inside and on the patio.
+C: and are there plugs anywhere
+B: There are outlets along the window wall.
+C: nice. one large mocha
+B: Got it, large mocha. Anything else?
+C: nah
+B: That comes to $5.75. What name should I put the order under?
+C: Yuki
+B: Thanks, Yuki. Your order will be at the end of the counter.
+
+C: are yall open on sundays
+B: We're open 7am to 6pm every day.
+C: ok thx. hot choc w whip
+B: Which size would you like?
+C: large
+B: Got it, large hot chocolate with whipped cream. Anything else?
+C: no thats it
+B: That comes to $4.50. What name should I put the order under?
+C: Cy
+B: Thanks, Cy. Your order will be at the end of the counter.
+
+C: is there parking
+B: We only have street parking.
+C: ok. can i just get a plain croissant and a small black tea
+B: Got it, plain croissant and a small black tea. Anything else?
+C: that's all
+B: That comes to $5.75. What name should I put the order under?
+C: Pat
+B: Thanks, Pat. Your order will be at the end of the counter.
+
+C: what's a drip refill cost
+B: Drip coffee refills are $1.00.
+C: ok medium drip
+B: Got it, medium coffee. Anything else?
+C: no
+B: That comes to $3.00. What name should I put the order under?
+C: Ola
+B: Thanks, Ola. Your order will be at the end of the counter.
+
+C: hi
+B: Hi, doing well. What can I get you?
+C: can i have an espresso w extra shot
+B: Got it, espresso with an extra shot. Anything else?
+C: nah
+B: That comes to $3.50. What name should I put the order under?
+C: Bea
+B: Thanks, Bea. Your order will be at the end of the counter.
+
+C: do you have a bathroom for customers
+B: The restroom is in the back on the left.
+C: cool. and a cold brew with almond milk, medium
+B: Got it, medium cold brew with almond milk. Anything else?
+C: no
+B: That comes to $5.25. What name should I put the order under?
+C: Hugo
+B: Thanks, Hugo. Your order will be at the end of the counter.
+
+C: can i order a hot dog
+B: Sorry, we don't have hot dogs. The closest thing we have is the turkey sandwich.
+C: no. ok turkey sandwich not warmed
+B: Got it, turkey sandwich. Anything else?
+C: nope
+B: That comes to $7.50. What name should I put the order under?
+C: Ren
+B: Thanks, Ren. Your order will be at the end of the counter.
+
+C: where's the loo
+B: The restroom is in the back on the left.
+C: cheers. latte, small
+B: Got it, small latte. Anything else?
+C: add vanilla
+B: Got it, small vanilla latte. Anything else?
+C: no
+B: That comes to $4.75. What name should I put the order under?
+C: Gabe
+B: Thanks, Gabe. Your order will be at the end of the counter.
+
+C: do u guys have beer
+B: Sorry, we don't have beer. The closest thing we have is lemonade.
+C: lol ok. lemonade
+B: Got it, lemonade. Anything else?
+C: that's it
+B: That comes to $3.00. What name should I put the order under?
+C: Mina
+B: Thanks, Mina. Your order will be at the end of the counter.
+
+C: tips?
+B: Tips go in the jar.
+C: got it. can i get a chocolate croissant and a medium iced coffee
+B: Got it, chocolate croissant and a medium iced coffee. Anything else?
+C: nah
+B: That comes to $7.75. What name should I put the order under?
+C: Hal
+B: Thanks, Hal. Your order will be at the end of the counter.
+
+C: what are your hours on weekends
+B: We're open 7am to 6pm every day.
+C: perfect. just a regular coffee
+B: Which size would you like?
+C: small
+B: Got it, small coffee. Anything else?
+C: that's it
+B: That comes to $2.50. What name should I put the order under?
+C: Dina
+B: Thanks, Dina. Your order will be at the end of the counter.
+
+C: is there an egg sandwich
+B: The egg sandwich is $5.50, and it can be warmed up.
+C: ok warm one please
+B: Got it, warmed egg sandwich. Anything else?
+C: oat latte medium
+B: Got it, medium latte with oat milk. Anything else?
+C: that's it
+B: That comes to $11.00. What name should I put the order under?
+C: Eve
+B: Thanks, Eve. Your order will be at the end of the counter.
+
+C: wifi info plz
+B: Free wifi: network CornerCafe, password coffee123.
+C: thx. can i get a large black tea + a small green tea
+B: Got it, large black tea and a small green tea. Anything else?
+C: nope
+B: That comes to $6.25. What name should I put the order under?
+C: Joel
+B: Thanks, Joel. Your order will be at the end of the counter.
+
+C: can i sit on the patio
+B: We have seating inside and on the patio.
+C: cool, medium chai latte and a cookie
+B: Got it, medium chai latte and a chocolate chip cookie. Anything else?
+C: that's all
+B: That comes to $6.75. What name should I put the order under?
+C: Ivy
+B: Thanks, Ivy. Your order will be at the end of the counter.
+
+C: how's your day going
+B: Hi, doing well. What can I get you?
+C: large cold brew
+B: Got it, large cold brew. Anything else?
+C: nah
+B: That comes to $5.00. What name should I put the order under?
+C: Vance
+B: Thanks, Vance. Your order will be at the end of the counter.
+
+C: do you have chocolate chip cookies
+B: Yes, the chocolate chip cookie is $2.00, and it contains nuts.
+C: 2 cookies
+B: Got it, two chocolate chip cookies. Anything else?
+C: that's it
+B: That comes to $4.00. What name should I put the order under?
+C: Vic
+B: Thanks, Vic. Your order will be at the end of the counter.
+
+C: do u have a bagel
+B: Yes, the bagel with cream cheese is $3.50, and it can be warmed up.
+C: warm plz. and an americano, small
+B: Got it, warmed bagel and a small americano. Anything else?
+C: no thanks
+B: That comes to $6.75. What name should I put the order under?
+C: Erin
+B: Thanks, Erin. Your order will be at the end of the counter.
+
+C: is it cash only
+B: We take card, cash or phone, but no checks.
+C: ok card. small drip coffee
+B: Got it, small coffee. Anything else?
+C: nah
+B: That comes to $2.50. What name should I put the order under?
+C: Hiro
+B: Thanks, Hiro. Your order will be at the end of the counter.
+
+C: can i pay with my phone
+B: We take card, cash or phone, but no checks.
+C: thx. medium mocha with whipped cream
+B: Got it, medium mocha with whipped cream. Anything else?
+C: that's all
+B: That comes to $5.25. What name should I put the order under?
+C: Sia
+B: Thanks, Sia. Your order will be at the end of the counter.
+
+C: is the croissant gluten free
+B: Oatmeal is our only gluten-free food.
+C: oof. ok then not the croissant. just a hot choc, small
+B: Got it, small hot chocolate. Anything else?
+C: no
+B: That comes to $3.50. What name should I put the order under?
+C: Hana
+B: Thanks, Hana. Your order will be at the end of the counter.
+
+C: do you guys have oat milk
+B: Yes, oat or almond milk is $0.75 extra.
+C: ok then oat latte, large
+B: Got it, large latte with oat milk. Anything else?
+C: no
+B: That comes to $6.00. What name should I put the order under?
+C: Jay
+B: Thanks, Jay. Your order will be at the end of the counter.
+
+C: whats the wifi password lol
+B: Free wifi: network CornerCafe, password coffee123.
+C: ty. banana bread
+B: Got it, banana bread. Anything else?
+C: yeah a green tea. large
+B: Got it, large green tea. Anything else?
+C: ok thats all
+B: That comes to $7.00. What name should I put the order under?
+C: Kim
+B: Thanks, Kim. Your order will be at the end of the counter.
+
+C: how many outlets are there
+B: There are outlets along the window wall.
+C: ok so i can sit there. americano, large
+B: Got it, large americano. Anything else?
+C: nope
+B: That comes to $4.25. What name should I put the order under?
+C: Dee
+B: Thanks, Dee. Your order will be at the end of the counter.
+
+C: sup
+B: Hi, doing well. What can I get you?
+C: can i get an orange juice
+B: Got it, orange juice. Anything else?
+C: nah
+B: That comes to $3.00. What name should I put the order under?
+C: Ozzy
+B: Thanks, Ozzy. Your order will be at the end of the counter.
+
+C: any alcohol
+B: Sorry, we don't have alcohol. The closest thing we have is a chai latte.
+C: ok. chai latte then, medium
+B: Got it, medium chai latte. Anything else?
+C: nope
+B: That comes to $4.75. What name should I put the order under?
+C: Pia
+B: Thanks, Pia. Your order will be at the end of the counter.
+
+C: do u have pastries
+B: Yes, plain croissants are $3.25 and chocolate croissants are $3.75.
+C: chocolate one. plus a latte medium
+B: Got it, chocolate croissant and a medium latte. Anything else?
+C: thats it
+B: That comes to $8.50. What name should I put the order under?
+C: Ben
+B: Thanks, Ben. Your order will be at the end of the counter.
+
+C: can i get a cappuccino
+B: Which size would you like?
+C: lrg
+B: Got it, large cappuccino. Anything else?
+C: no
+B: That comes to $5.00. What name should I put the order under?
+C: Anita
+B: Thanks, Anita. Your order will be at the end of the counter.
+
+C: is the patio open
+B: We have seating inside and on the patio.
+C: ok ill take a small mocha. and a veggie wrap
+B: Got it, small mocha and a veggie wrap. Anything else?
+C: no thanks
+B: That comes to $11.75. What name should I put the order under?
+C: Abe
+B: Thanks, Abe. Your order will be at the end of the counter.
+
+C: do you have sugar free syrup
+B: Sorry, we don't have sugar-free syrup. The closest thing we have is vanilla or caramel syrup.
+C: ok vanilla. latte medium w vanilla
+B: Got it, medium vanilla latte. Anything else?
+C: thats it
+B: That comes to $5.25. What name should I put the order under?
+C: Mara
+B: Thanks, Mara. Your order will be at the end of the counter.
+
+C: are the sandwiches warmable
+B: Yes, the sandwiches and the bagel can be warmed up.
+C: nice. turkey sandwich warm
+B: Got it, warmed turkey sandwich. Anything else?
+C: nah
+B: That comes to $7.50. What name should I put the order under?
+C: Lex
+B: Thanks, Lex. Your order will be at the end of the counter.
+
+C: is there a restroom
+B: The restroom is in the back on the left.
+C: k. cold brew
+B: Which size would you like?
+C: medium, with skim
+B: Got it, medium cold brew with skim milk. Anything else?
+C: nah
+B: That comes to $4.50. What name should I put the order under?
+C: Pete
+B: Thanks, Pete. Your order will be at the end of the counter.
+
+C: what hours r u open til
+B: We're open 7am to 6pm every day.
+C: ok whats ur cheapest drink
+B: Drip coffee and black tea are both $2.50 for a small.
+C: ok small drip
+B: Got it, small coffee. Anything else?
+C: no
+B: That comes to $2.50. What name should I put the order under?
+C: Gia
+B: Thanks, Gia. Your order will be at the end of the counter.
+
+C: whats the restroom situation
+B: The restroom is in the back on the left.
+C: ok hmm. can i get two americanos medium
+B: Got it, two medium americanos. Anything else?
+C: nope
+B: That comes to $7.50. What name should I put the order under?
+C: Rico
+B: Thanks, Rico. Your order will be at the end of the counter.
+
+C: Hi there! Is there seating?
+B: We have seating inside and on the patio.
+C: great. I'd like a large hot chocolate, please.
+B: Got it, large hot chocolate. Anything else?
+C: That's everything, thank you.
+B: That comes to $4.50. What name should I put the order under?
+C: Greta
+B: Thanks, Greta. Your order will be at the end of the counter.
+
+C: is parking free
+B: We only have street parking.
+C: rude lol. ok. one plain croissant pls
+B: Got it, plain croissant. Anything else?
+C: and a hot choc, small
+B: Got it, small hot chocolate. Anything else?
+C: nope
+B: That comes to $6.75. What name should I put the order under?
+C: Tomi
+B: Thanks, Tomi. Your order will be at the end of the counter.
+
+C: can i swap to almond milk? does it cost more
+B: Yes, almond milk is $0.75 extra.
+C: ok medium americano with almond then
+B: Got it, medium americano with almond milk. Anything else?
+C: nope
+B: That comes to $4.50. What name should I put the order under?
+C: Ada
+B: Thanks, Ada. Your order will be at the end of the counter.
+
+C: got any drinks w/o caffeine
+B: Any coffee drink can be decaf.
+C: decaf latte then, small
+B: Got it, small decaf latte. Anything else?
+C: nah
+B: That comes to $4.25. What name should I put the order under?
+C: Fi
+B: Thanks, Fi. Your order will be at the end of the counter.
+
+C: do you have a patio or no
+B: We have seating inside and on the patio.
+C: ok patio. large cold brew and a banana bread
+B: Got it, large cold brew and a banana bread. Anything else?
+C: nope
+B: That comes to $8.25. What name should I put the order under?
+C: Nico
+B: Thanks, Nico. Your order will be at the end of the counter.
+
+C: can I get a latte with almond milk. don't know sizes
+B: Which size would you like?
+C: small
+B: Got it, small latte with almond milk. Anything else?
+C: that's it
+B: That comes to $5.00. What name should I put the order under?
+C: Bo
+B: Thanks, Bo. Your order will be at the end of the counter.
+
+C: is the wifi free?
+B: Free wifi: network CornerCafe, password coffee123.
+C: ok thanks. bye
+B: Goodbye, have a great day!
+
+C: do drip refills cost extra
+B: Drip coffee refills are $1.00.
+C: ok medium drip
+B: Got it, medium coffee. Anything else?
+C: no
+B: That comes to $3.00. What name should I put the order under?
+C: Saf
+B: Thanks, Saf. Your order will be at the end of the counter.
+
+C: what time do u open
+B: We're open 7am to 6pm every day.
+C: ok. could I get the egg sandwich, not warm
+B: Got it, egg sandwich. Anything else?
+C: yes, a green tea small
+B: Got it, egg sandwich and a small green tea. Anything else?
+C: no
+B: That comes to $8.25. What name should I put the order under?
+C: Ming
+B: Thanks, Ming. Your order will be at the end of the counter.
+
+C: do you sell cakes
+B: Sorry, we don't have cakes. The closest thing we have is the banana bread.
+C: fine. banana bread
+B: Got it, banana bread. Anything else?
+C: nah
+B: That comes to $3.25. What name should I put the order under?
+C: Ty
+B: Thanks, Ty. Your order will be at the end of the counter.
+
+C: do u have sweet tea
+B: Sorry, we don't have sweet tea. The closest thing we have is black tea.
+C: ok black tea w/ caramel syrup, medium
+B: Got it, medium black tea with caramel syrup. Anything else?
+C: no
+B: That comes to $3.50. What name should I put the order under?
+C: Rhea
+B: Thanks, Rhea. Your order will be at the end of the counter.
+
+C: can you put a coffee in a to-go cup. large
+B: Got it, large coffee to go. Anything else?
+C: nah
+B: That comes to $3.50. What name should I put the order under?
+C: Jade
+B: Thanks, Jade. Your order will be at the end of the counter.
+
+C: do you have turkey sandwiches
+B: Yes, the turkey sandwich is $7.50, and it can be warmed up.
+C: cool. warm please, and a banana bread
+B: Got it, warmed turkey sandwich and a banana bread. Anything else?
+C: nope
+B: That comes to $10.75. What name should I put the order under?
+C: Otis
+B: Thanks, Otis. Your order will be at the end of the counter.
+
+C: is the banana bread nut free
+B: The cookie and banana bread contain nuts.
+C: rats. okay one oatmeal
+B: Got it, oatmeal. Anything else?
+C: yeah a cold brew, medium
+B: Got it, oatmeal and a medium cold brew. Anything else?
+C: no
+B: That comes to $8.50. What name should I put the order under?
+C: Mel
+B: Thanks, Mel. Your order will be at the end of the counter.
+
+C: morning
+B: Hi, doing well. What can I get you?
+C: do you have blueberry muffins
+B: Sorry, we don't have blueberry muffins today. The closest thing we have is banana bread.
+C: then banana bread and a latte, large
+B: Got it, banana bread and a large latte. Anything else?
+C: nope
+B: That comes to $8.50. What name should I put the order under?
+C: Sun
+B: Thanks, Sun. Your order will be at the end of the counter.
+
+C: what's the wifi password again
+B: Free wifi: network CornerCafe, password coffee123.
+C: ok so, cappuccino large
+B: Got it, large cappuccino. Anything else?
+C: no
+B: That comes to $5.00. What name should I put the order under?
+C: Walt
+B: Thanks, Walt. Your order will be at the end of the counter.
+
+C: is there a bathroom inside
+B: The restroom is in the back on the left.
+C: ok, i'll take an oatmeal and a small chai
+B: Got it, oatmeal and a small chai latte. Anything else?
+C: that's all
+B: That comes to $8.25. What name should I put the order under?
+C: Lyn
+B: Thanks, Lyn. Your order will be at the end of the counter.
+
+C: iced tea?
+B: Sorry, we don't have iced tea. The closest thing we have is iced coffee.
+C: fine. iced coffee medium
+B: Got it, medium iced coffee. Anything else?
+C: no
+B: That comes to $4.00. What name should I put the order under?
+C: Oz
+B: Thanks, Oz. Your order will be at the end of the counter.
+
+C: is there outdoor seating
+B: We have seating inside and on the patio.
+C: ok. bagel with cream cheese, warm it
+B: Got it, warmed bagel with cream cheese. Anything else?
+C: no
+B: That comes to $3.50. What name should I put the order under?
+C: Rex
+B: Thanks, Rex. Your order will be at the end of the counter.
+
+C: is there electricity to plug in
+B: There are outlets along the window wall.
+C: nice. 2 chai lattes, large
+B: Got it, two large chai lattes. Anything else?
+C: nope
+B: That comes to $10.50. What name should I put the order under?
+C: Pearl
+B: Thanks, Pearl. Your order will be at the end of the counter.
+
+C: whats the wifi lol
+B: Free wifi: network CornerCafe, password coffee123.
+C: k. thnx. do you do oatmeal w almond milk
+B: Yes, oatmeal is vegan when made with oat or almond milk.
+C: ok then just an oatmeal
+B: Got it, oatmeal. Anything else?
+C: nope
+B: That comes to $4.00. What name should I put the order under?
+C: Bri
+B: Thanks, Bri. Your order will be at the end of the counter.
+
+C: do you accept apple pay
+B: We take card, cash or phone, but no checks.
+C: ok phone. small mocha & plain croissant
+B: Got it, small mocha and a plain croissant. Anything else?
+C: no
+B: That comes to $8.00. What name should I put the order under?
+C: Gwen
+B: Thanks, Gwen. Your order will be at the end of the counter.
+
+C: is it open till 6?
+B: We're open 7am to 6pm every day.
+C: ok. one drip coffee, large
+B: Got it, large coffee. Anything else?
+C: no
+B: That comes to $3.50. What name should I put the order under?
+C: Mac
+B: Thanks, Mac. Your order will be at the end of the counter.
+
+C: do you have hazelnut
+B: Sorry, we don't have hazelnut syrup. The closest thing we have is vanilla or caramel syrup.
+C: ok caramel. medium latte w caramel
+B: Got it, medium latte with caramel syrup. Anything else?
+C: no
+B: That comes to $5.25. What name should I put the order under?
+C: Yara
+B: Thanks, Yara. Your order will be at the end of the counter.
+
+C: is the veggie wrap vegan
+B: The veggie wrap is vegan.
+C: great, get me one and an espresso
+B: Got it, veggie wrap and an espresso. Anything else?
+C: no
+B: That comes to $9.75. What name should I put the order under?
+C: Tim
+B: Thanks, Tim. Your order will be at the end of the counter.
+
+C: where do i park
+B: We only have street parking.
+C: rough. a small americano & a banana bread
+B: Got it, small americano and a banana bread. Anything else?
+C: that's it
+B: That comes to $6.50. What name should I put the order under?
+C: Ali
+B: Thanks, Ali. Your order will be at the end of the counter.
+
+C: ok so the restroom is in the back right?
+B: The restroom is in the back on the left.
+C: oops. cool. green tea please
+B: Which size would you like?
+C: large
+B: Got it, large green tea. Anything else?
+C: nah
+B: That comes to $3.75. What name should I put the order under?
+C: Nell
+B: Thanks, Nell. Your order will be at the end of the counter.
+
+C: gday
+B: Hi, doing well. What can I get you?
+C: one orange juice & a cookie
+B: Got it, orange juice and a chocolate chip cookie. Anything else?
+C: no
+B: That comes to $5.00. What name should I put the order under?
+C: Ray
+B: Thanks, Ray. Your order will be at the end of the counter.
+
+C: Do you have a loyalty card?
+B: Every 10th drink is free on our loyalty card.
+C: nice. medium iced coffee
+B: Got it, medium iced coffee. Anything else?
+C: nope
+B: That comes to $4.00. What name should I put the order under?
+C: Gil
+B: Thanks, Gil. Your order will be at the end of the counter.
+
+C: can u do tea with milk
+B: Sorry, we don't have milk tea. The closest thing we have is a chai latte.
+C: ok chai, small
+B: Got it, small chai latte. Anything else?
+C: no
+B: That comes to $4.25. What name should I put the order under?
+C: Bex
+B: Thanks, Bex. Your order will be at the end of the counter.
+
+C: are cookies nut-free?
+B: The cookie and banana bread contain nuts.
+C: no thanks. two plain croissants
+B: Got it, two plain croissants. Anything else?
+C: nope
+B: That comes to $6.50. What name should I put the order under?
+C: Rae
+B: Thanks, Rae. Your order will be at the end of the counter.
+
+C: whats good for a quick breakfast
+B: The egg sandwich is $5.50, and it can be warmed up.
+C: ok egg sandwich warmed and a small coffee
+B: Got it, warmed egg sandwich and a small coffee. Anything else?
+C: nope
+B: That comes to $8.00. What name should I put the order under?
+C: Gus
+B: Thanks, Gus. Your order will be at the end of the counter.
+
+C: wifi?
+B: Free wifi: network CornerCafe, password coffee123.
+C: small mocha pls, w oat
+B: Got it, small mocha with oat milk. Anything else?
+C: no
+B: That comes to $5.50. What name should I put the order under?
+C: Dara
+B: Thanks, Dara. Your order will be at the end of the counter.
+
+C: do u have bottled water
+B: Sorry, we don't have bottled water. The closest thing we have is lemonade.
+C: lol ok lemonade
+B: Got it, lemonade. Anything else?
+C: no
+B: That comes to $3.00. What name should I put the order under?
+C: Ike
+B: Thanks, Ike. Your order will be at the end of the counter.
+
+C: seating?
+B: We have seating inside and on the patio.
+C: good. large mocha w whipped cream
+B: Got it, large mocha with whipped cream. Anything else?
+C: that's all
+B: That comes to $5.75. What name should I put the order under?
+C: Owen
+B: Thanks, Owen. Your order will be at the end of the counter.
+
+C: which drinks come with whipped cream free
+B: Whipped cream is free on mocha and hot chocolate.
+C: cool. hot choc small
+B: Got it, small hot chocolate. Anything else?
+C: no
+B: That comes to $3.50. What name should I put the order under?
+C: Mimi
+B: Thanks, Mimi. Your order will be at the end of the counter.
+
+C: a cappuccino, medium, and a bagel
+B: Got it, medium cappuccino and a bagel with cream cheese. Anything else?
+C: no thanks
+B: That comes to $8.00. What name should I put the order under?
+C: Pip
+B: Thanks, Pip. Your order will be at the end of the counter.
+
+C: is the oatmeal vegan
+B: Oatmeal is vegan when it's made with oat or almond milk.
+C: ok oatmeal then
+B: Got it, oatmeal. Anything else?
+C: nope
+B: That comes to $4.00. What name should I put the order under?
+C: Kit
+B: Thanks, Kit. Your order will be at the end of the counter.
+
+C: hi there, I'd like a green tea and a chocolate croissant
+B: Which size would you like?
+C: small
+B: Got it, small green tea and a chocolate croissant. Anything else?
+C: nope
+B: That comes to $6.50. What name should I put the order under?
+C: Ella
+B: Thanks, Ella. Your order will be at the end of the counter.
+
+C: is there a restroom for customers
+B: The restroom is in the back on the left.
+C: thanks. nothing for me, bye
+B: Goodbye, have a great day!
+
+C: 2 espressos and a banana bread
+B: Got it, two espressos and a banana bread. Anything else?
+C: nope
+B: That comes to $8.75. What name should I put the order under?
+C: Jan
+B: Thanks, Jan. Your order will be at the end of the counter.
+
+C: is it true the cookies have nuts
+B: The cookie and banana bread contain nuts.
+C: what? ok just a coffee
+B: Which size would you like?
+C: large
+B: Got it, large coffee. Anything else?
+C: no
+B: That comes to $3.50. What name should I put the order under?
+C: Lee
+B: Thanks, Lee. Your order will be at the end of the counter.
+
+C: how much is a latte
+B: A small latte is $4.25, and medium and large are $0.50 and $1.00 more.
+C: ok large latte
+B: Got it, large latte. Anything else?
+C: no
+B: That comes to $5.25. What name should I put the order under?
+C: Jin
+B: Thanks, Jin. Your order will be at the end of the counter.
+
+C: do you have decaf
+B: Any coffee drink can be decaf, hot or iced.
+C: ok decaf cappuccino medium
+B: Got it, medium decaf cappuccino. Anything else?
+C: no thanks
+B: That comes to $4.50. What name should I put the order under?
+C: Sabine
+B: Thanks, Sabine. Your order will be at the end of the counter.
+
+C: wifi name and pw please
+B: Free wifi: network CornerCafe, password coffee123.
+C: lovely. blueberry muffin?
+B: Sorry, we don't have blueberry muffins today. The closest thing we have is banana bread.
+C: fine, one banana bread
+B: Got it, banana bread. Anything else?
+C: that's all
+B: That comes to $3.25. What name should I put the order under?
+C: Cass
+B: Thanks, Cass. Your order will be at the end of the counter.

@@ -1,0 +1,850 @@
+C: hi
+B: Hi, welcome to Corner Cafe! What would you like?
+C: latte pls
+B: What size would you like: small, medium or large?
+C: medium
+B: Got it, one medium latte. Anything else?
+C: thats all
+B: Your total is $4.75. What name is the order under?
+C: Dana
+B: Thanks, Dana! Your order will be at the end of the counter.
+
+C: HOW MUCH IS A MOCHA
+B: A small mocha is $4.75, with medium $0.50 more and large $1.00 more.
+C: ok then large mocha pls
+B: Got it, one large mocha. Anything else?
+C: no thx
+B: Your total is $5.75. What name is the order under?
+C: Ruth
+B: Thanks, Ruth! Your order will be at the end of the counter.
+
+C: good morning how r u
+B: Doing well, thanks! What would you like?
+C: 2 croissants plz, one plain and one chocolate
+B: Got it, one plain croissant and one chocolate croissant. Anything else?
+C: thats it
+B: Your total is $7.00. What name is the order under?
+C: Kofi
+B: Thanks, Kofi! Your order will be at the end of the counter.
+
+C: wifi password?
+B: The wifi network is CornerCafe and the password is coffee123.
+C: thx. can i get a cappuccino
+B: What size would you like: small, medium or large?
+C: small
+B: Got it, one small cappuccino. Anything else?
+C: nope thats it
+B: Your total is $4.00. What name is the order under?
+C: Mia
+B: Thanks, Mia! Your order will be at the end of the counter.
+
+C: do u have oat milk
+B: Yes, oat and almond milk are both $0.75 extra.
+C: ok 1 latte with oat
+B: What size would you like: small, medium or large?
+C: large
+B: Got it, one large latte with oat milk. Anything else?
+C: no
+B: Your total is $6.00. What name is the order under?
+C: Priya
+B: Thanks, Priya! Your order will be at the end of the counter.
+
+C: is the veggie wrap vegan
+B: Yes, the veggie wrap is vegan.
+C: great. i want one wrap and a cookie
+B: Got it, one veggie wrap and one chocolate chip cookie. Anything else?
+C: thats all
+B: Your total is $9.00. What name is the order under?
+C: Ben
+B: Thanks, Ben! Your order will be at the end of the counter.
+
+C: whats the cheapest drink
+B: The cheapest drinks are the coffee and black tea, at $2.50 each.
+C: ok coffee small
+B: Got it, one small coffee. Anything else?
+C: no
+B: Your total is $2.50. What name is the order under?
+C: Lee
+B: Thanks, Lee! Your order will be at the end of the counter.
+
+C: Hello! Could I please get a cold brew? Medium, if possible.
+B: Got it, one medium cold brew. Anything else?
+C: No, thank you.
+B: Your total is $4.50. What name is the order under?
+C: Oliver
+B: Thanks, Oliver! Your order will be at the end of the counter.
+
+C: lemonade ppl
+B: Got it, one lemonade. Anything else?
+C: yea a choc croissant
+B: Got it, one lemonade and one chocolate croissant. Anything else?
+C: thats it
+B: Your total is $6.75. What name is the order under?
+C: Fatima
+B: Thanks, Fatima! Your order will be at the end of the counter.
+
+C: can i pay w my phone
+B: We take card, cash or phone, but no checks.
+C: ok. one americano
+B: What size would you like: small, medium or large?
+C: large
+B: Got it, one large americano. Anything else?
+C: nope
+B: Your total is $4.25. What name is the order under?
+C: Sun
+B: Thanks, Sun! Your order will be at the end of the counter.
+
+C: u take checks?
+B: We take card, cash or phone, but no checks.
+C: cash then. 2 cookies
+B: Got it, two chocolate chip cookies. Anything else?
+C: thats all
+B: Your total is $4.00. What name is the order under?
+C: Hae
+B: Thanks, Hae! Your order will be at the end of the counter.
+
+C: i want a hot chocolate with whip cream
+B: What size would you like: small, medium or large?
+C: large
+B: Got it, one large hot chocolate with whipped cream. Anything else?
+C: no that's it
+B: Your total is $4.50. What name is the order under?
+C: Yusuf
+B: Thanks, Yusuf! Your order will be at the end of the counter.
+
+C: is the cookie nut free
+B: No, the cookie contains nuts.
+C: damn ok. then a bagel with cream cheese
+B: Got it, one bagel with cream cheese. Anything else?
+C: no thats all
+B: Your total is $3.50. What name is the order under?
+C: Ana
+B: Thanks, Ana! Your order will be at the end of the counter.
+
+C: can i get a black tea and a cookie
+B: What size would you like: small, medium or large?
+C: medium
+B: Got it, one medium black tea and one chocolate chip cookie. Anything else?
+C: that's all
+B: Your total is $5.00. What name is the order under?
+C: Rina
+B: Thanks, Rina! Your order will be at the end of the counter.
+
+C: can u warm up an egg sandwich
+B: Sandwiches can be warmed up, so yes, we can warm your egg sandwich.
+C: yes pls, warmed
+B: Got it, one warmed egg sandwich. Anything else?
+C: thats all
+B: Your total is $5.50. What name is the order under?
+C: Tomas
+B: Thanks, Tomas! Your order will be at the end of the counter.
+
+C: IM IN A RUSH PLS JUST A ESPRESSO
+B: Got it, one espresso. Anything else?
+C: no
+B: Your total is $2.75. What name is the order under?
+C: Jo
+B: Thanks, Jo! Your order will be at the end of the counter.
+
+C: do u have seats outside
+B: We have seating inside and on the patio.
+C: ok then a espresso and a turkey sandwich
+B: Got it, one espresso and one turkey sandwich. Anything else?
+C: no thanks
+B: Your total is $10.25. What name is the order under?
+C: Mel
+B: Thanks, Mel! Your order will be at the end of the counter.
+
+C: can u heat up a sandwich
+B: Yes, sandwiches can be warmed up.
+C: nice. turkey sandwich warmed
+B: Got it, one warmed turkey sandwich. Anything else?
+C: thats all
+B: Your total is $7.50. What name is the order under?
+C: Gina
+B: Thanks, Gina! Your order will be at the end of the counter.
+
+C: Good afternoon, I'd like to order a chai latte, please.
+B: What size would you like: small, medium or large?
+C: Large, thank you.
+B: Got it, one large chai latte. Anything else?
+C: No, that will be all.
+B: Your total is $5.25. What name is the order under?
+C: Marcus
+B: Thanks, Marcus! Your order will be at the end of the counter.
+
+C: how much is a cold brew and do u have vanilla
+B: A small cold brew is $4.00, and vanilla syrup is $0.50 extra.
+C: ok a small cold brew with vanilla
+B: Got it, one small cold brew with vanilla syrup. Anything else?
+C: nah
+B: Your total is $4.50. What name is the order under?
+C: Lia
+B: Thanks, Lia! Your order will be at the end of the counter.
+
+C: 1 green tea large + 1 croissant plain
+B: Got it, one large green tea and one plain croissant. Anything else?
+C: thats all
+B: Your total is $7.00. What name is the order under?
+C: Ines
+B: Thanks, Ines! Your order will be at the end of the counter.
+
+C: sorry can i get a MOCHA with OAT MILK
+B: What size would you like: small, medium or large?
+C: medium
+B: Got it, one medium mocha with oat milk. Anything else?
+C: no
+B: Your total is $6.00. What name is the order under?
+C: Sima
+B: Thanks, Sima! Your order will be at the end of the counter.
+
+C: is ur oatmeal gluten free
+B: Yes, the oatmeal is the only gluten-free food we have.
+C: ok 1 oatmeal
+B: Got it, one oatmeal. Anything else?
+C: thats it
+B: Your total is $4.00. What name is the order under?
+C: Hana
+B: Thanks, Hana! Your order will be at the end of the counter.
+
+C: do u have muffin
+B: Sorry, the blueberry muffin is sold out today. Banana bread is the closest we have.
+C: ugh. ok banana bread
+B: Got it, one banana bread. Anything else?
+C: no
+B: Your total is $3.25. What name is the order under?
+C: Wes
+B: Thanks, Wes! Your order will be at the end of the counter.
+
+C: whats the wifi
+B: The wifi network is CornerCafe and the password is coffee123.
+C: thanks. can i get 2 americanos small
+B: Got it, two small americanos. Anything else?
+C: no
+B: Your total is $6.50. What name is the order under?
+C: Sasha
+B: Thanks, Sasha! Your order will be at the end of the counter.
+
+C: wht tym do u close
+B: We're open 7am to 6pm every day.
+C: ok. i'll get a hot choc large
+B: Got it, one large hot chocolate. Anything else?
+C: no, that's all
+B: Your total is $4.50. What name is the order under?
+C: Tam
+B: Thanks, Tam! Your order will be at the end of the counter.
+
+C: i need a latte no milk?? can it be black
+B: Sorry, we don't have a latte without milk. An americano is the closest we have.
+C: ok americano small
+B: Got it, one small americano. Anything else?
+C: yes a bagel
+B: Got it, one small americano and one bagel with cream cheese. Anything else?
+C: no
+B: Your total is $6.75. What name is the order under?
+C: Rafa
+B: Thanks, Rafa! Your order will be at the end of the counter.
+
+C: heyy can i get a small latte w extra shot
+B: Got it, one small latte with an extra shot. Anything else?
+C: nope
+B: Your total is $5.00. What name is the order under?
+C: Nico
+B: Thanks, Nico! Your order will be at the end of the counter.
+
+C: whats the price of the egg sandwich
+B: The egg sandwich is $5.50, and sandwiches can be warmed up.
+C: ok i'll take one, warmed. and a small orange juice
+B: Got it, one warmed egg sandwich and one orange juice. Anything else?
+C: thats it
+B: Your total is $8.50. What name is the order under?
+C: Chen
+B: Thanks, Chen! Your order will be at the end of the counter.
+
+C: can u make it decaf?
+B: Yes, any coffee drink can be decaf, hot or iced.
+C: ok a small decaf cappuccino
+B: Got it, one small decaf cappuccino. Anything else?
+C: no
+B: Your total is $4.00. What name is the order under?
+C: Ayaan
+B: Thanks, Ayaan! Your order will be at the end of the counter.
+
+C: Excuse me, may I have a medium green tea?
+B: Got it, one medium green tea. Anything else?
+C: Yes, do you have vegan options?
+B: The veggie wrap is vegan, and oatmeal is vegan with oat or almond milk. Anything else?
+C: A veggie wrap then.
+B: Got it, one medium green tea and one veggie wrap. Anything else?
+C: no
+B: Your total is $10.00. What name is the order under?
+C: Olu
+B: Thanks, Olu! Your order will be at the end of the counter.
+
+C: i want a cappuccino but with almond milk and a extra shot
+B: What size would you like: small, medium or large?
+C: large
+B: Got it, one large cappuccino with almond milk and an extra shot. Anything else?
+C: that's it
+B: Your total is $6.50. What name is the order under?
+C: Lucy
+B: Thanks, Lucy! Your order will be at the end of the counter.
+
+C: i want a bagel, warm please
+B: Got it, one warmed bagel with cream cheese. Anything else?
+C: no ty
+B: Your total is $3.50. What name is the order under?
+C: Nour
+B: Thanks, Nour! Your order will be at the end of the counter.
+
+C: Do you sell pastries?
+B: Yes, we have plain and chocolate croissants, banana bread and cookies.
+C: ok, a plain croissant, and yes two cookies
+B: Got it, one plain croissant and two chocolate chip cookies. Anything else?
+C: no
+B: Your total is $7.25. What name is the order under?
+C: Bo
+B: Thanks, Bo! Your order will be at the end of the counter.
+
+C: large drip coffee plz
+B: Got it, one large coffee. Anything else?
+C: no
+B: Your total is $3.50. What name is the order under?
+C: Hugo
+B: Thanks, Hugo! Your order will be at the end of the counter.
+
+C: i want 2 hot chocolate medium, one with whip
+B: Got it, two medium hot chocolates, one with whipped cream. Anything else?
+C: no
+B: Your total is $8.00. What name is the order under?
+C: Vi
+B: Thanks, Vi! Your order will be at the end of the counter.
+
+C: whats ur hours
+B: We're open 7am to 6pm every day.
+C: ok thx. one small black tea
+B: Got it, one small black tea. Anything else?
+C: no
+B: Your total is $2.50. What name is the order under?
+C: Ari
+B: Thanks, Ari! Your order will be at the end of the counter.
+
+C: DO U HAVE ICED LATTE
+B: Yes, any coffee drink can be iced.
+C: ok large iced latte
+B: Got it, one large iced latte. Anything else?
+C: no
+B: Your total is $5.25. What name is the order under?
+C: Saul
+B: Thanks, Saul! Your order will be at the end of the counter.
+
+C: What are the sizes and how much extra for large
+B: Medium is $0.50 more and large is $1.00 more than small.
+C: ok then a large cappuccino
+B: Got it, one large cappuccino. Anything else?
+C: no
+B: Your total is $5.00. What name is the order under?
+C: Pat
+B: Thanks, Pat! Your order will be at the end of the counter.
+
+C: will u make my drink to go
+B: Got it, to go. What would you like?
+C: cold brew medium
+B: Got it, one medium cold brew to go. Anything else?
+C: no
+B: Your total is $4.50. What name is the order under?
+C: Dom
+B: Thanks, Dom! Your order will be at the end of the counter.
+
+C: can i pay w cash
+B: We take card, cash or phone, but no checks.
+C: ok cash then. 1 bagel.
+B: Got it, one bagel with cream cheese. Anything else?
+C: nope
+B: Your total is $3.50. What name is the order under?
+C: Bella
+B: Thanks, Bella! Your order will be at the end of the counter.
+
+C: Hi! Can I have a cappuccino, large, with skim milk, please?
+B: Got it, one large cappuccino with skim milk. Anything else?
+C: No, thank you.
+B: Your total is $5.00. What name is the order under?
+C: Noah
+B: Thanks, Noah! Your order will be at the end of the counter.
+
+C: can i get a espresso pls
+B: Got it, one espresso. Anything else?
+C: no
+B: Your total is $2.75. What name is the order under?
+C: Elin
+B: Thanks, Elin! Your order will be at the end of the counter.
+
+C: nightmare day. need coffee. medium drip
+B: Got it, one medium coffee. Anything else?
+C: yes a banana bread
+B: Got it, one medium coffee and one banana bread. Anything else?
+C: that's it
+B: Your total is $6.25. What name is the order under?
+C: Hye
+B: Thanks, Hye! Your order will be at the end of the counter.
+
+C: can u say the price of a cold brew
+B: A small cold brew is $4.00.
+C: large then
+B: Got it, one large cold brew. Anything else?
+C: nah
+B: Your total is $5.00. What name is the order under?
+C: Ike
+B: Thanks, Ike! Your order will be at the end of the counter.
+
+C: any seats inside?
+B: Yes, we have seating inside and on the patio.
+C: ok one cookie
+B: Got it, one chocolate chip cookie. Anything else?
+C: yes a small latte w almond
+B: Got it, one chocolate chip cookie and one small latte with almond milk. Anything else?
+C: no thats it
+B: Your total is $7.00. What name is the order under?
+C: Tia
+B: Thanks, Tia! Your order will be at the end of the counter.
+
+C: i want a latte
+B: What size would you like: small, medium or large?
+C: medium
+B: Got it, one medium latte. Anything else?
+C: add vanilla pls
+B: Okay, I changed it to a medium latte with vanilla syrup. Anything else?
+C: no
+B: Your total is $5.25. What name is the order under?
+C: Ned
+B: Thanks, Ned! Your order will be at the end of the counter.
+
+C: hey! i'd like to try the chai, medium
+B: Got it, one medium chai latte. Anything else?
+C: that's everything
+B: Your total is $4.75. What name is the order under?
+C: Ming
+B: Thanks, Ming! Your order will be at the end of the counter.
+
+C: soy latte?
+B: Sorry, we don't have soy milk. Oat or almond milk is the closest we have.
+C: ok almond latte small
+B: Got it, one small latte with almond milk. Anything else?
+C: no
+B: Your total is $5.00. What name is the order under?
+C: Grace
+B: Thanks, Grace! Your order will be at the end of the counter.
+
+C: r u open now
+B: We're open 7am to 6pm every day.
+C: cool. 1 plain croissant
+B: Got it, one plain croissant. Anything else?
+C: no thanks
+B: Your total is $3.25. What name is the order under?
+C: Bea
+B: Thanks, Bea! Your order will be at the end of the counter.
+
+C: could I please get a americano, large, with an extra shot, thank you so much
+B: Got it, one large americano with an extra shot. Anything else?
+C: No, that's all.
+B: Your total is $5.00. What name is the order under?
+C: Ruben
+B: Thanks, Ruben! Your order will be at the end of the counter.
+
+C: whats loyalty
+B: Every 10th drink is free on our loyalty card.
+C: ok small latte
+B: Got it, one small latte. Anything else?
+C: no
+B: Your total is $4.25. What name is the order under?
+C: Mo
+B: Thanks, Mo! Your order will be at the end of the counter.
+
+C: can I pay by phone?
+B: We take card, cash or phone, but no checks.
+C: ok phone. i'll get a veggie wrap
+B: Got it, one veggie wrap. Anything else?
+C: nothing
+B: Your total is $7.00. What name is the order under?
+C: Yara
+B: Thanks, Yara! Your order will be at the end of the counter.
+
+C: Medium iced coffee and a chocolate croissant, please
+B: Got it, one medium iced coffee and one chocolate croissant. Anything else?
+C: that's all, thanks
+B: Your total is $7.75. What name is the order under?
+C: Mandy
+B: Thanks, Mandy! Your order will be at the end of the counter.
+
+C: wat r the sandwiches
+B: We have an egg sandwich at $5.50 and a turkey sandwich at $7.50.
+C: 1 egg sand
+B: Got it, one egg sandwich. Anything else?
+C: ye. and a large cold brew
+B: Got it, one egg sandwich and one large cold brew. Anything else?
+C: no
+B: Your total is $10.50. What name is the order under?
+C: Yan
+B: Thanks, Yan! Your order will be at the end of the counter.
+
+C: can i get the bagel toasted
+B: Sorry, we don't toast bagels, but the bagel with cream cheese can be warmed up.
+C: ok warmed one
+B: Got it, one warmed bagel with cream cheese. Anything else?
+C: no thx
+B: Your total is $3.50. What name is the order under?
+C: Sami
+B: Thanks, Sami! Your order will be at the end of the counter.
+
+C: i'm vegan. what can i have
+B: The veggie wrap is vegan, and oatmeal is vegan with oat or almond milk.
+C: ok the wrap then
+B: Got it, one veggie wrap. Anything else?
+C: no
+B: Your total is $7.00. What name is the order under?
+C: Ali
+B: Thanks, Ali! Your order will be at the end of the counter.
+
+C: u got milk for coffee w/o dairy?
+B: Yes, we have oat and almond milk for $0.75 extra.
+C: ok a medium latte with oat
+B: Got it, one medium latte with oat milk. Anything else?
+C: no
+B: Your total is $5.50. What name is the order under?
+C: Jade
+B: Thanks, Jade! Your order will be at the end of the counter.
+
+C: 3 cookies pls
+B: Got it, three chocolate chip cookies. Anything else?
+C: no thanks
+B: Your total is $6.00. What name is the order under?
+C: Tuan
+B: Thanks, Tuan! Your order will be at the end of the counter.
+
+C: how much for an egg sandwich and a large mocha
+B: An egg sandwich is $5.50, and a large mocha is $5.75.
+C: ok both
+B: Got it, one egg sandwich and one large mocha. Anything else?
+C: no
+B: Your total is $11.25. What name is the order under?
+C: Lou
+B: Thanks, Lou! Your order will be at the end of the counter.
+
+C: can i get a cookie without nuts
+B: Sorry, we don't have a nut-free cookie. A plain croissant is the closest we have.
+C: ok croissant then
+B: Got it, one plain croissant. Anything else?
+C: no
+B: Your total is $3.25. What name is the order under?
+C: Yui
+B: Thanks, Yui! Your order will be at the end of the counter.
+
+C: LARGE DRIP COFFEE AND ONE BANANA BREAD
+B: Got it, one large coffee and one banana bread. Anything else?
+C: NO
+B: Your total is $6.75. What name is the order under?
+C: Jin
+B: Thanks, Jin! Your order will be at the end of the counter.
+
+C: i'll take a cold brew. small. to go pls
+B: Got it, one small cold brew to go. Anything else?
+C: no
+B: Your total is $4.00. What name is the order under?
+C: Remy
+B: Thanks, Remy! Your order will be at the end of the counter.
+
+C: small cappuccino, extra shot
+B: Got it, one small cappuccino with an extra shot. Anything else?
+C: no
+B: Your total is $4.75. What name is the order under?
+C: Sana
+B: Thanks, Sana! Your order will be at the end of the counter.
+
+C: can u remake my coffee it was too bitter
+B: Sorry about that! I can remake it for free right away.
+C: ok thx
+B: You're welcome!
+
+C: my order was wrong i got a latte not a mocha
+B: Sorry about that! I can remake it for free right away.
+C: ok thanks
+B: You're welcome!
+
+C: Morning! Could you tell me how to pay?
+B: We take card, cash or phone, but no checks.
+C: ok. cappuccino small pls
+B: Got it, one small cappuccino. Anything else?
+C: no
+B: Your total is $4.00. What name is the order under?
+C: Hal
+B: Thanks, Hal! Your order will be at the end of the counter.
+
+C: do u have decaf
+B: Yes, any coffee drink can be decaf, hot or iced.
+C: decaf medium latte
+B: Got it, one medium decaf latte. Anything else?
+C: no
+B: Your total is $4.75. What name is the order under?
+C: Kay
+B: Thanks, Kay! Your order will be at the end of the counter.
+
+C: is the banana bread nutty
+B: Yes, the cookie and banana bread contain nuts.
+C: ok i'll skip it. one latte small
+B: Got it, one small latte. Anything else?
+C: no
+B: Your total is $4.25. What name is the order under?
+C: Eli
+B: Thanks, Eli! Your order will be at the end of the counter.
+
+C: whole milk default? yes?
+B: Yes, whole milk is the default, and skim, oat and almond are also available.
+C: ok skim cappuccino large
+B: Got it, one large cappuccino with skim milk. Anything else?
+C: no
+B: Your total is $5.00. What name is the order under?
+C: Yoshi
+B: Thanks, Yoshi! Your order will be at the end of the counter.
+
+C: can i get 2 medium lattes and a bagel
+B: Got it, two medium lattes and one bagel with cream cheese. Anything else?
+C: thats it
+B: Your total is $13.00. What name is the order under?
+C: Ola
+B: Thanks, Ola! Your order will be at the end of the counter.
+
+C: hi I'd like one large mocha, and a veggie wrap, please.
+B: Got it, one large mocha and one veggie wrap. Anything else?
+C: No, thank you.
+B: Your total is $12.75. What name is the order under?
+C: Ilse
+B: Thanks, Ilse! Your order will be at the end of the counter.
+
+C: for here, two chocolate croissants
+B: Got it, two chocolate croissants, for here. Anything else?
+C: no
+B: Your total is $7.50. What name is the order under?
+C: Anh
+B: Thanks, Anh! Your order will be at the end of the counter.
+
+C: cookie AND small black tea
+B: Got it, one chocolate chip cookie and one small black tea. Anything else?
+C: no
+B: Your total is $4.50. What name is the order under?
+C: Otto
+B: Thanks, Otto! Your order will be at the end of the counter.
+
+C: medium mocha w whip and a banana bread
+B: Got it, one medium mocha with whipped cream and one banana bread. Anything else?
+C: no
+B: Your total is $8.50. What name is the order under?
+C: Pia
+B: Thanks, Pia! Your order will be at the end of the counter.
+
+C: do u take phone payment or only card
+B: We take card, cash or phone, but no checks.
+C: ok. one small americano
+B: Got it, one small americano. Anything else?
+C: that's it
+B: Your total is $3.25. What name is the order under?
+C: Dez
+B: Thanks, Dez! Your order will be at the end of the counter.
+
+C: Hello, what is your cheapest food item?
+B: Our cheapest food item is the chocolate chip cookie at $2.00.
+C: Ok, two of those.
+B: Got it, two chocolate chip cookies. Anything else?
+C: no
+B: Your total is $4.00. What name is the order under?
+C: Kat
+B: Thanks, Kat! Your order will be at the end of the counter.
+
+C: can u warm my turkey sandwich
+B: Got it, one warmed turkey sandwich. Anything else?
+C: yes a small coffee
+B: Got it, one warmed turkey sandwich and one small coffee. Anything else?
+C: that's all
+B: Your total is $10.00. What name is the order under?
+C: Ozzie
+B: Thanks, Ozzie! Your order will be at the end of the counter.
+
+C: Can I have a small green tea and an egg sandwich warmed?
+B: Got it, one small green tea and one warmed egg sandwich. Anything else?
+C: that's everything
+B: Your total is $8.25. What name is the order under?
+C: Nell
+B: Thanks, Nell! Your order will be at the end of the counter.
+
+C: Hey! I'd like a latte.
+B: What size would you like: small, medium or large?
+C: Small, please. And a croissant, plain.
+B: Got it, one small latte and one plain croissant. Anything else?
+C: No, that's it.
+B: Your total is $7.50. What name is the order under?
+C: Marta
+B: Thanks, Marta! Your order will be at the end of the counter.
+
+C: will the banana bread have nuts
+B: Yes, the cookie and banana bread contain nuts.
+C: ok then no banana bread. just a small coffee
+B: Got it, one small coffee. Anything else?
+C: no
+B: Your total is $2.50. What name is the order under?
+C: Ty
+B: Thanks, Ty! Your order will be at the end of the counter.
+
+C: Good day! I'd like a medium mocha with caramel syrup and whipped cream, please.
+B: Got it, one medium mocha with caramel syrup and whipped cream. Anything else?
+C: No, thanks.
+B: Your total is $5.75. What name is the order under?
+C: Efua
+B: Thanks, Efua! Your order will be at the end of the counter.
+
+C: can i get oat milk on a large cappuccino plz
+B: Got it, one large cappuccino with oat milk. Anything else?
+C: no
+B: Your total is $5.75. What name is the order under?
+C: Drew
+B: Thanks, Drew! Your order will be at the end of the counter.
+
+C: Two lemonades please
+B: Got it, two lemonades. Anything else?
+C: and a plain croissant
+B: Got it, two lemonades and one plain croissant. Anything else?
+C: no
+B: Your total is $9.25. What name is the order under?
+C: Hiro
+B: Thanks, Hiro! Your order will be at the end of the counter.
+
+C: uh... just a coffee i guess, small
+B: Got it, one small coffee. Anything else?
+C: nah
+B: Your total is $2.50. What name is the order under?
+C: Vera
+B: Thanks, Vera! Your order will be at the end of the counter.
+
+C: is there a no caffeine option
+B: Yes, any coffee drink can be decaf, hot or iced.
+C: ok decaf latte small
+B: Got it, one small decaf latte. Anything else?
+C: that's it
+B: Your total is $4.25. What name is the order under?
+C: Ryu
+B: Thanks, Ryu! Your order will be at the end of the counter.
+
+C: what's the banana bread price and chocolate croissant price
+B: Banana bread is $3.25 and a chocolate croissant is $3.75.
+C: ok 1 each
+B: Got it, one banana bread and one chocolate croissant. Anything else?
+C: no
+B: Your total is $7.00. What name is the order under?
+C: Sid
+B: Thanks, Sid! Your order will be at the end of the counter.
+
+C: HI CAN I GET A COLD BREW MEDIUM AND A COOKIE
+B: Got it, one medium cold brew and one chocolate chip cookie. Anything else?
+C: that's it
+B: Your total is $6.50. What name is the order under?
+C: Kira
+B: Thanks, Kira! Your order will be at the end of the counter.
+
+C: hi i wanna a hot choc small
+B: Got it, one small hot chocolate. Anything else?
+C: can i pay w cash
+B: We take card, cash or phone, but no checks. Anything else?
+C: nah
+B: Your total is $3.50. What name is the order under?
+C: Mee
+B: Thanks, Mee! Your order will be at the end of the counter.
+
+C: i'd like two cappuccinos, both large
+B: Got it, two large cappuccinos. Anything else?
+C: no
+B: Your total is $10.00. What name is the order under?
+C: Ayo
+B: Thanks, Ayo! Your order will be at the end of the counter.
+
+C: small latte w vanilla pls
+B: Got it, one small latte with vanilla syrup. Anything else?
+C: no
+B: Your total is $4.75. What name is the order under?
+C: Gio
+B: Thanks, Gio! Your order will be at the end of the counter.
+
+C: do u sell bottled water
+B: Sorry, we don't have bottled water. Lemonade is the closest we have.
+C: ok lemonade then
+B: Got it, one lemonade. Anything else?
+C: no thx
+B: Your total is $3.00. What name is the order under?
+C: Ash
+B: Thanks, Ash! Your order will be at the end of the counter.
+
+C: plain bagel?
+B: Sorry, we don't have a plain bagel. The bagel with cream cheese is the closest we have.
+C: ok that one
+B: Got it, one bagel with cream cheese. Anything else?
+C: that's all
+B: Your total is $3.50. What name is the order under?
+C: Jules
+B: Thanks, Jules! Your order will be at the end of the counter.
+
+C: Ahh, large lemonade and an egg sandwich
+B: Lemonade comes in one size. Got it, one lemonade and one egg sandwich. Anything else?
+C: no
+B: Your total is $8.50. What name is the order under?
+C: Pen
+B: Thanks, Pen! Your order will be at the end of the counter.
+
+C: hi u have ice coffee?
+B: Yes, iced coffee is $3.50 for small, with medium and large costing more.
+C: medium pls
+B: Got it, one medium iced coffee. Anything else?
+C: no
+B: Your total is $4.00. What name is the order under?
+C: Tomi
+B: Thanks, Tomi! Your order will be at the end of the counter.
+
+C: i'll have a large latte with an extra shot and a turkey sandwich
+B: Got it, one large latte with an extra shot and one turkey sandwich. Anything else?
+C: that's it
+B: Your total is $13.50. What name is the order under?
+C: Benji
+B: Thanks, Benji! Your order will be at the end of the counter.
+
+C: one small chai latte
+B: Got it, one small chai latte. Anything else?
+C: no thats all
+B: Your total is $4.25. What name is the order under?
+C: Quinn
+B: Thanks, Quinn! Your order will be at the end of the counter.
+C: ok can i pay by card
+B: We take card, cash or phone, but no checks.
+
+C: what time do u close
+B: We're open 7am to 6pm every day.
+C: ok. 2 plain croissants
+B: Got it, two plain croissants. Anything else?
+C: nah
+B: Your total is $6.50. What name is the order under?
+C: Ferdi
+B: Thanks, Ferdi! Your order will be at the end of the counter.
+
+C: Do you have outlets for laptops?
+B: Yes, outlets are along the window wall.
+C: ok, cappuccino, small, and a cookie
+B: Got it, one small cappuccino and one chocolate chip cookie. Anything else?
+C: no
+B: Your total is $6.00. What name is the order under?
+C: Joss
+B: Thanks, Joss! Your order will be at the end of the counter.
+
+C: what's the price of a small hot chocolate
+B: A small hot chocolate is $3.50, and whipped cream is free on it.
+C: good, large one
+B: Got it, one large hot chocolate. Anything else?
+C: no
+B: Your total is $4.50. What name is the order under?
+C: Tolu
+B: Thanks, Tolu!
+
