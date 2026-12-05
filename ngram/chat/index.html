@@ -104,7 +104,7 @@ $('reset').addEventListener('click', () => { transcript = ''; $('msgs').replaceC
 
 (async () => {
   try {
-    const [ids, tok] = await Promise.all([fetch('tokens.bin').then((r) => r.arrayBuffer()), fetch('tokens.json').then((r) => r.json())]);
+    const [ids, tok] = await Promise.all([fetch('tokens.b64.txt').then((r) => r.text()).then((t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0)).buffer), fetch('tokens.json').then((r) => r.json())]);
     $('status').textContent = 'Counting…';
     worker = new Worker('tworker.js');
     worker.onmessage = (e) => {
