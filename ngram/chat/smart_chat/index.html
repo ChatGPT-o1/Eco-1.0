@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coda 0 Chat · smart templates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a plain test bench, calm and exact
+   IDEA: a chat log whose every reply shows the template it was cut from
+   PICTURE: the conversation itself, slots highlighted where words were filled in
+   COLOUR and TYPE: white and ink, warm yellow only on filled slots; Manrope
+   LAYOUT: header, full-height log, input bar; one column */
+:root{color-scheme:light dark;--bg:light-dark(#fafaf7,#111317);--card:light-dark(#fff,#1a1d22);--ink:light-dark(#14161a,#eceae4);--mute:light-dark(#5d636e,#9aa0aa);--line:light-dark(#e3e3dd,#2b2f36);--me:light-dark(#14161a,#eceae4);--meink:light-dark(#fff,#14161a);--slot:light-dark(#ffe58a,#6b5a12);--copy:light-dark(#cfe3ff,#1f3f6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+header{padding:16px max(4vw,16px) 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.wrap{max-width:760px;margin:0 auto;width:100%}
+h1{margin:0;font-size:24px;line-height:1.15;letter-spacing:-.01em}
+header p{margin:6px 0 0;color:var(--mute);font-size:14px}
+#log{flex:1;overflow-y:auto;padding:20px max(4vw,16px)}
+.msg{max-width:82%;padding:10px 14px;border-radius:16px;margin:0 0 12px;overflow-wrap:anywhere}
+.you{margin-left:auto;background:var(--me);color:var(--meink);border-bottom-right-radius:4px;white-space:pre-wrap}
+.coda{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.coda .t{display:block}
+mark{background:var(--slot);color:inherit;border-radius:4px;padding:0 2px}
+mark.cp{background:var(--copy)}
+.coda details{margin-top:6px;font-size:13px;color:var(--mute)}
+.coda summary{cursor:pointer;list-style:none}.coda summary::-webkit-details-marker{display:none}
+.coda summary::before{content:"▸ ";font-size:11px}.coda details[open] summary::before{content:"▾ "}
+.tpl{margin:4px 0 0;font-size:13px}
+.tpl b{font-weight:600;color:var(--ink)}
+.alts{margin:6px 0 0;padding:0;list-style:none;font-size:13px}
+.alts li{padding:1px 0}
+.sys{color:var(--mute);font-size:14px;text-align:center;margin:6px 0 16px}
+form{border-top:1px solid var(--line);background:var(--card);padding:12px max(4vw,16px)}
+.row{display:flex;gap:8px}
+input[type=text]{flex:1;font:inherit;font-size:16px;padding:11px 14px;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.opts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13px;color:var(--mute);align-items:center}
+.opts label{display:flex;gap:6px;align-items:center}
+.opts input[type=range]{width:110px}
+.reset{background:none;color:var(--mute);padding:0 4px;text-decoration:underline;font-weight:400}
+.key{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:6px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Coda 0 Chat · smart templates</h1>
+  <p id="sub">Every reply is a real reply from training, with slots filled in. Loading…</p>
+  <div class="key"><span><mark>word</mark> picked from a word kind</span><span><mark class="cp">word</mark> copied from the conversation</span></div>
+</div></header>
+<div id="log" aria-live="polite"><div class="wrap" id="msgs"><p class="sys" id="status">Loading the model…</p></div></div>
+<form id="f"><div class="wrap">
+  <div class="row"><input id="in" type="text" placeholder="Say something…" autocomplete="off" disabled aria-label="Your message"><button id="send" disabled>Send</button></div>
+  <div class="opts">
+    <label>Variety <input id="temp" type="range" min="0" max="1.5" step="0.1" value="0.3"><output id="tv">0.3</output></label>
+    <button type="button" class="reset" id="reset">New conversation</button>
+  </div>
+</div></form>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const WORD = /[a-z']+|#/g;
+const toks = (s) => s.toLowerCase().replace(/\d+/g, '#').match(WORD) || [];
+let M = null, W = {}, rankOf = new Map(), seed = 7, turns = [], recent = [];
+
+function mat(buf, scales, q8, m) {  // int8 rows x per-row scale -> Float32Array
+  const out = new Float32Array(m.rows * m.cols);
+  for (let r = 0; r < m.rows; r++) { const s = scales[m.s + r], o = m.q + r * m.cols;
+    for (let c = 0; c < m.cols; c++) out[r * m.cols + c] = q8[o + c] * s; }
+  return { a: out, rows: m.rows, cols: m.cols };
+}
+function msgIds(msg) {
+  const ids = new Set();
+  for (const w of toks(msg)) { const i = rankOf.get(w); if (i !== undefined) ids.add(i); }
+  return [...ids];
+}
+function hidden(ids, base, E) {  // sum of embedding rows + base, then tanh
+  const H = E.cols, h = Float32Array.from(base);
+  for (const i of ids) for (let j = 0; j < H; j++) h[j] += E.a[i * H + j];
+  for (let j = 0; j < H; j++) h[j] = Math.tanh(h[j]);
+  return h;
+}
+function dot(h, Wm, r, b) { let s = b; const H = Wm.cols, o = r * H; for (let j = 0; j < H; j++) s += h[j] * Wm.a[o + j]; return s; }
+
+function choose(ids) {
+  const h = hidden(ids, M.c_b1, W.c_emb);
+  return M.c_bout.map((b, t) => dot(h, W.c_out, t, b));
+}
+function fill(ids, slot, used) {  // the filler: the best word of the slot's kind not already used in this reply
+  const H = W.f_emb.cols, base = new Float32Array(H);
+  for (let j = 0; j < H; j++) base[j] = W.f_kind.a[slot.k * H + j] + W.f_left.a[slot.l * H + j] + W.f_right.a[slot.r * H + j];
+  const h = hidden(ids, base, W.f_emb);
+  let best = -1, bs = -Infinity;
+  for (const a of M.members[slot.k]) { if (used.has(a)) continue; const s = dot(h, W.f_out, a, M.f_bout[a]); if (s > bs) { bs = s; best = a; } }
+  return best;
+}
+function copyWords() {  // uncommon words of the conversation, latest message first, rarest first within a message
+  const out = [];
+  for (let t = turns.length - 1; t >= 0 && out.length < 4; t--) {
+    const raw = turns[t].text.match(/[A-Za-z']+/g) || [];
+    const cands = raw.filter((w) => w.length > 2 && !((rankOf.get(w.toLowerCase()) ?? 1e9) < M.n_lit))
+      .sort((a, b) => (rankOf.get(b.toLowerCase()) ?? 1e9) - (rankOf.get(a.toLowerCase()) ?? 1e9));
+    for (const w of cands) if (!out.some((x) => x.toLowerCase() === w.toLowerCase())) out.push(w);
+    if (turns[t].who === 'you' && out.length) break;
+  }
+  return out;
+}
+function rand() { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }
+const kindLabel = (k) => '{' + M.kind_label[k] + '}';
+const tplText = (t) => t.p.map((p) => typeof p === 'string' ? p : p.c ? '{copied word}' : kindLabel(p.k)).join('');
+
+function reply(msg) {
+  const ids = msgIds(msg), z = choose(ids), cw = copyWords();
+  const usable = (t) => (cw.length || !M.templates[t].p.some((p) => p.c)) && !recent.includes(t);
+  const order = z.map((v, t) => t).filter(usable).sort((a, b) => z[b] - z[a]);
+  const mx = z[order[0]], top = order.slice(0, 20), T = Number($('temp').value);
+  const p = top.map((t) => Math.exp((z[t] - mx) / Math.max(T, 1e-3)));
+  const ps = p.reduce((a, b) => a + b, 0);
+  let k = top[0];
+  if (T > 0) { let r = rand() * ps; for (let i = 0; i < top.length; i++) { r -= p[i]; if (r <= 0) { k = top[i]; break; } } }
+  recent = [k, ...recent].slice(0, 4);
+  const pAll = z.map((v) => Math.exp(v - mx)), sAll = pAll.reduce((a, b) => a + b, 0);
+  // build the reply: text pieces as they are, slots filled
+  const used = new Set(); let ci = 0;
+  const parts = M.templates[k].p.map((piece, i, arr) => {
+    if (typeof piece === 'string') return { text: piece };
+    const before = arr.slice(0, i).map((q) => typeof q === 'string' ? q : 'x').join('');
+    const cap = !before.trim() || /[.!?]\s*$/.test(before);
+    let w, cls;
+    if (piece.c) { w = cw[Math.min(ci++, cw.length - 1)]; cls = 'cp'; }
+    else { const a = fill(ids, piece, used); used.add(a); w = M.words[a]; cls = ''; }
+    if (cap) w = w[0].toUpperCase() + w.slice(1);
+    return { text: w, cls, slot: piece };
+  });
+  return { parts, k, conf: pAll[k] / sAll, alts: order.slice(0, 4).map((t) => [t, pAll[t] / sAll]) };
+}
+
+function add(cls, text) {
+  const d = document.createElement('div'); d.className = 'msg ' + cls;
+  if (text !== undefined) d.textContent = text;
+  $('msgs').append(d); $('log').scrollTop = $('log').scrollHeight; return d;
+}
+function show(r) {
+  const el = add('coda'), body = document.createElement('span'); body.className = 't';
+  for (const p of r.parts) {
+    if (p.slot) { const m = document.createElement('mark'); if (p.cls) m.className = p.cls; m.textContent = p.text;
+      m.title = p.slot.c ? 'copied from the conversation' : 'kind ' + kindLabel(p.slot.k) + '; the training reply had “' + p.slot.w + '”'; body.append(m); }
+    else body.append(document.createTextNode(p.text));
+  }
+  el.append(body);
+  const det = document.createElement('details'), sm = document.createElement('summary');
+  sm.textContent = `How it was made · ${(r.conf * 100).toFixed(0)}% sure`;
+  const t = M.templates[r.k], tp = document.createElement('p'); tp.className = 'tpl';
+  tp.append('Template #' + (r.k + 1) + ' (' + t.n.toLocaleString('en-US') + ' training replies): ');
+  const b = document.createElement('b'); b.textContent = tplText(t); tp.append(b);
+  const ul = document.createElement('ul'); ul.className = 'alts';
+  for (const [a, pa] of r.alts) { const li = document.createElement('li'); li.textContent = `${(pa * 100).toFixed(0)}%  ${tplText(M.templates[a])}`; ul.append(li); }
+  det.append(sm, tp, document.createTextNode('The chooser’s top picks:'), ul);
+  el.append(det); $('log').scrollTop = $('log').scrollHeight;
+  turns.push({ who: 'coda', text: body.textContent });
+}
+
+$('f').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const msg = $('in').value.trim();
+  if (!msg || !M) return;
+  $('in').value = ''; add('you', msg); turns.push({ who: 'you', text: msg });
+  show(reply(msg));
+});
+$('temp').addEventListener('input', () => { $('tv').textContent = $('temp').value; });
+$('reset').addEventListener('click', () => { turns = []; recent = []; $('msgs').replaceChildren(); add('sys', 'New conversation.').className = 'sys'; $('in').focus(); });
+
+Promise.all([fetch('model.json').then((r) => r.json()), fetch('model.bin').then((r) => r.arrayBuffer())]).then(([j, buf]) => {
+  M = j;
+  const scales = new Float32Array(buf, 0, j.n_scales), q8 = new Int8Array(buf, j.n_scales * 4);
+  for (const [name, m] of Object.entries(j.mats)) W[name] = mat(buf, scales, q8, m);
+  j.vocab.forEach((w, i) => rankOf.set(w, i));
+  const e = j.eval;
+  $('sub').textContent = `Templates only, with slots. Each reply is one of ${j.templates.length.toLocaleString('en-US')} real replies from SODA conversations (Kim et al., 2023, CC BY 4.0), chosen by a small model reading your message. Words rarer than the ${j.n_lit.toLocaleString('en-US')} most common became slots: a word copied from the conversation, or a word picked from its kind by a second small model (${(j.params / 1e6).toFixed(1)}M parameters in all). On held-out conversations the chooser picks the real person’s template ${(e.top1 * 100).toFixed(0)}% of the time (top 5: ${(e.top5 * 100).toFixed(0)}%), and the filler picks their exact slot word ${(e.slot_acc * 100).toFixed(0)}% of the time.`;
+  $('status').textContent = 'Ready. Say hello. Tap “How it was made” under a reply to see its template.';
+  $('in').disabled = $('send').disabled = false; $('in').focus();
+}).catch((err) => { $('status').textContent = 'Could not load the model (' + err.message + ').'; });
+}
+</script>
+</body>
+</html>
