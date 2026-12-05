@@ -32,7 +32,8 @@ function discounts(map) {
   }
   if (!n1 || !n2 || !n3 || !n4) return [0.5, 1.0, 1.5];
   const y = n1 / (n1 + 2 * n2);
-  return [1 - 2 * y * n2 / n1, 2 - 3 * y * n3 / n2, 3 - 4 * y * n4 / n3];
+  const d = [1 - 2 * y * n2 / n1, 2 - 3 * y * n3 / n2, 3 - 4 * y * n4 / n3];
+  return d.map((x, i) => Math.min(Math.max(x, 0.05), i + 0.95));  // keep each discount inside [0, c]
 }
 
 // Per context: total count of its continuations and gamma, the mass handed to the shorter context.

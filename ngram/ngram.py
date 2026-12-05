@@ -69,7 +69,9 @@ def modified_kn_discounts(table):
     if min(n1, n2, n3, n4) == 0:
         return (0.5, 1.0, 1.5)  # too little data to estimate; use the usual defaults
     y = n1 / (n1 + 2 * n2)
-    return (1 - 2 * y * n2 / n1, 2 - 3 * y * n3 / n2, 3 - 4 * y * n4 / n3)
+    d = (1 - 2 * y * n2 / n1, 2 - 3 * y * n3 / n2, 3 - 4 * y * n4 / n3)
+    # with few distinct n-grams (e.g. unigrams of English) the estimate can leave [0, c]: clamp it
+    return tuple(min(max(x, 0.05), c - 0.05) for x, c in zip(d, (1, 2, 3)))
 
 
 def context_stats(table, discounts):
