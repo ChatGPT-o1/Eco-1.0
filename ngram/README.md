@@ -16,7 +16,11 @@ python -I ngram.py train    --data msdata/count_code.jsonl --order 8 --max-bytes
 python -I ngram.py eval     --model runs/code8.pkl --data msdata/heldout_code.jsonl
 python -I ngram.py generate --model runs/code8.pkl --prompt "def fib(n):" --bytes 200 --temp 0.7
 python -I selftest.py       # mechanics checks, a few seconds, no data needed
+python -I serve.py --model runs/code8.pkl   # web page at http://127.0.0.1:8000
 ```
+
+`serve.py` binds to `127.0.0.1` only, so it is reachable only from the machine it runs on. Run it on the computer
+whose browser you use: the page cannot reach a server running in someone else's container.
 
 `--data` accepts `.jsonl` files (field `text`), plain files, or directories (files ending in `--ext`, default `.py`),
 so it also runs on any local code, e.g. `--data /usr/local/lib/python3.13 --ext .py`.
@@ -59,5 +63,6 @@ the order and the amount of training data.
 |---|---|
 | `ngram.py` | The model (`train`, `NGramModel.prob` / `distribution` / `score` / `generate`) and the CLI |
 | `selftest.py` | Checks that distributions sum to 1, `prob()` matches `distribution()`, save/load round trips, and generation runs |
+| `serve.py` | Local web page: type a prompt, get a continuation. Standard library only; one generation at a time |
 
 Model files are pickles, so only load ones you trained yourself.
