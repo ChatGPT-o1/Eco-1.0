@@ -5,8 +5,12 @@ Components (each predicts the next byte; a learned gate mixes them per position)
   global  interpolated modified Kneser-Ney n-gram over the training corpus (ngram.py; Chen & Goodman)
   cache   n-gram over the current file so far, absolute discounting
           (idea: Tu et al. 2014 "On the localness of software"; SLP-Core CacheModel; CACHECA)
-  match   long-context matches in the corpus, 12 and 24 bytes, beyond the global order
+  match   long-context matches in the corpus, 12/16/24/32 bytes, beyond the global order
           (idea: unbounded-order matching as in infini-gram and PPM; here approximated with hashed fixed lengths)
+  code    three code-aware context models counted on the corpus (ideas: paq8px / cmix specialised contexts):
+          column  the byte above in the previous line, previous byte, column, indentation
+          word    current identifier prefix, previous identifier, previous byte
+          state   inside string / comment, bracket depth, last 3 bytes
   mixer   small network that weights the components by their confidence, never seeing the answer
           (idea: SLP-Core's confidence-weighted mixing; learned here as in mix10k.py)
 
@@ -21,7 +25,8 @@ import torch, torch.nn as nn, torch.nn.functional as F
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ngram
 
-MATCH_LENS = (12, 24)
+MATCH_LENS = (12, 16, 24, 32)
+IDENT = frozenset(b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_")
 CACHE_ORDER = 8
 CACHE_D = 0.75
 CTX = 8
@@ -39,6 +44,75 @@ def build_match_tables(text, lens):
             cnt[g] = cnt.get(g, 0) + 1
         tables.append((L, tot, cnt))
     return tables
+
+
+class CodeState:
+    """Cheap code structure tracker: column, indentation, line above, identifiers, strings, comments, brackets."""
+    __slots__ = ("col", "indent", "in_indent", "prev_line", "cur_line", "word", "prev_word", "quote", "comment", "depth")
+
+    def __init__(self):
+        self.col = self.indent = self.quote = self.depth = 0
+        self.in_indent, self.comment = True, False
+        self.prev_line, self.cur_line, self.word, self.prev_word = b"", bytearray(), b"", b""
+
+    def keys(self, hist):
+        above = self.prev_line[self.col] if self.col < len(self.prev_line) else 10
+        p1 = hist[-1]
+        return ((0, above, p1, min(self.col, 80), min(self.indent, 40)),
+                (1, self.prev_word, self.word, p1),
+                (2, self.quote, self.comment, self.depth, hist[-3:]))
+
+    def feats(self):
+        return [min(self.col, 80) / 80, min(self.indent, 40) / 40, float(self.quote > 0), float(self.comment),
+                self.depth / 8]
+
+    def update(self, b):
+        if b == 10:
+            self.prev_line, self.cur_line = bytes(self.cur_line), bytearray()
+            self.col = self.indent = self.quote = 0
+            self.in_indent, self.comment = True, False
+        else:
+            self.cur_line.append(b)
+            self.col += 1
+            if self.in_indent:
+                if b in (32, 9):
+                    self.indent += 1
+                else:
+                    self.in_indent = False
+            if self.quote:
+                if b == self.quote:
+                    self.quote = 0
+            elif not self.comment:
+                if b in (34, 39):
+                    self.quote = b
+                elif b == 35:
+                    self.comment = True
+                elif b in (40, 91, 123):
+                    self.depth = min(self.depth + 1, 15)
+                elif b in (41, 93, 125):
+                    self.depth = max(self.depth - 1, 0)
+        if b in IDENT:
+            self.word = (self.word + bytes((b,)))[-24:]
+        elif self.word:
+            self.prev_word, self.word = self.word, b""
+
+
+def build_code_tables(text):
+    """Counts for the three code-aware models over the corpus: per model, hash(key) -> total, hash(key, y) -> count."""
+    tabs = [({}, {}) for _ in range(3)]
+    st, hist = CodeState(), b"\x00\x00\x00"
+    for y in text:
+        if y == 0:
+            st, hist = CodeState(), b"\x00\x00\x00"
+            continue
+        for (tot, cnt), key in zip(tabs, st.keys(hist)):
+            h = hash(key)
+            tot[h] = tot.get(h, 0) + 1
+            g = hash((key, y))
+            cnt[g] = cnt.get(g, 0) + 1
+        st.update(y)
+        hist = hist[1:] + bytes((y,))
+    return tabs
 
 
 class Cache:
@@ -75,14 +149,14 @@ class Cache:
             self.ctxs[h] = (t + 1, u + (1 if new else 0))
 
 
-def features(model, tables, docs):
+def features(model, tables, code_tabs, docs):
     """Per byte: component probabilities of the true byte (used only inside the loss) and
     answer-free confidence features for the gate."""
     N = model.order
     P, Fe, C, Y = [], [], [], []
     for doc in docs:
         hist = ngram.BOUNDARY * max(N - 1, CTX, max(MATCH_LENS))
-        cache, own = Cache(CACHE_ORDER), b""
+        cache, own, st = Cache(CACHE_ORDER), b"", CodeState()
         for y in doc:
             # global Kneser-Ney, keeping the probability after each order
             p, ps, fs = 1.0 / 256, [1.0 / 256], []
@@ -108,11 +182,19 @@ def features(model, tables, docs):
                 c = cnt.get(hash(ctx + bytes((y,))), 0) if t else 0
                 p_match.append((c + 0.5 * p_global) / (t + 0.5))
                 mconf.append(math.log1p(t) / 5)
-            P.append(ps + [p_cache] + p_match)
-            Fe.append(fs + cconf + mconf + [math.log1p(len(own)) / 8])
+            # code-aware models, smoothed toward the global prediction
+            p_code, kconf = [], []
+            for (tot, cnt), key in zip(code_tabs, st.keys(hist)):
+                t = tot.get(hash(key), 0)
+                c = cnt.get(hash((key, y)), 0) if t else 0
+                p_code.append((c + 1.0 * p_global) / (t + 1.0))
+                kconf.append(math.log1p(t) / 8)
+            P.append(ps + [p_cache] + p_match + p_code)
+            Fe.append(fs + cconf + mconf + kconf + st.feats() + [math.log1p(len(own)) / 8])
             C.append(list(hist[-CTX:]))
             Y.append(y)
             cache.add(own, y)
+            st.update(y)
             own += bytes((y,))
             hist = hist[1:] + bytes((y,))
     return (torch.tensor(P, dtype=torch.float64), torch.tensor(Fe, dtype=torch.float32),
@@ -165,6 +247,8 @@ def main():
     log(f"global n-gram: order {model.order}, {len(text):,} bytes counted")
     tables = build_match_tables(text, MATCH_LENS)
     log(f"match tables for lengths {MATCH_LENS}: {sum(len(t[1]) for t in tables):,} contexts")
+    code_tabs = build_code_tables(text)
+    log(f"code-aware tables: {', '.join(f'{len(t[0]):,}' for t in code_tabs)} contexts (column, word, state)")
     del text
 
     gate_docs, seen, got = [], 0, 0
@@ -175,38 +259,45 @@ def main():
         gate_docs.append(d); got += len(d)
         if got >= a.gate_bytes:
             break
-    tr = features(model, tables, gate_docs)
+    tr = features(model, tables, code_tabs, gate_docs)
     log(f"gate training features: {len(tr[0]):,} bytes from {len(gate_docs)} files the model never counted")
-    te = features(model, tables, list(ngram.read_docs([a.heldout])))
+    te = features(model, tables, code_tabs, list(ngram.read_docs([a.heldout])))
     log(f"held-out features: {len(te[0]):,} bytes")
 
     N = model.order
     n_comp = tr[0].shape[1]           # orders 0..N, cache, matches
-    idx_cache, idx_match = N + 1, list(range(N + 2, n_comp))
+    idx_cache = N + 1
+    idx_match = list(range(N + 2, N + 2 + len(MATCH_LENS)))
+    idx_code = list(range(N + 2 + len(MATCH_LENS), n_comp))
+    short = [idx_match[MATCH_LENS.index(L)] for L in (12, 24)]
     base = (-torch.log2(te[0][:, N])).mean().item()
 
-    def mask(cache, match):
+    def mask(cache=False, match=(), code=False):
         m = torch.zeros(n_comp, dtype=torch.bool)
         m[:N + 1] = True
-        if cache:
-            m[idx_cache] = True
-        if match:
-            m[idx_match] = True
+        m[idx_cache] = cache
+        for i in match:
+            m[i] = True
+        if code:
+            m[idx_code] = True
         return m
 
     rows = [("global n-gram alone (Kneser-Ney)", base, 0)]
-    for name, c, m in (("+ learned mixer over its orders", False, False),
-                       ("+ file cache", True, False),
-                       ("+ long matches", False, True),
-                       ("Coda 0: all components", True, True)):
-        bits, params = train_gate(tr, te, mask(c, m), a.epochs)
+    for name, m in (("+ learned mixer over its orders", mask()),
+                    ("+ file cache", mask(cache=True)),
+                    ("+ code-aware contexts", mask(code=True)),
+                    ("first Coda 0 (cache + 12/24 matches)", mask(cache=True, match=short)),
+                    ("  + 16/32-byte matches", mask(cache=True, match=idx_match)),
+                    ("  + code-aware contexts", mask(cache=True, match=short, code=True)),
+                    ("Coda 0: all components", mask(cache=True, match=idx_match, code=True))):
+        bits, params = train_gate(tr, te, m, a.epochs)
         rows.append((name, bits, params))
         log(f"{name}: {bits:.4f}")
 
     print(f"\nheld-out code ({len(te[0]):,} bytes, files cut to 1,500 characters), bits per byte:")
     for name, bits, params in rows:
         extra = f"  (gate {params:,} params)" if params else ""
-        print(f"  {name:36s} {bits:.4f}  {(bits / base - 1) * 100:+5.1f}%{extra}")
+        print(f"  {name:40s} {bits:.4f}  {(bits / base - 1) * 100:+5.1f}%{extra}")
 
 
 if __name__ == "__main__":
