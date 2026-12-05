@@ -22,7 +22,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scale_templates import WORD, SEED, load  # noqa: E402
 
 LITERAL_MIN = 100  # the most common words, never slots, not grouped
-EXTRA_FROM, EXTRA_BYTES = 50_000_000, 150_000_000  # extra text: SODA bytes past every test's sample
+EXTRA_FROM = 50_000_000  # extra text: SODA bytes past every test's sample (soda10k reads the first 40 MB)
+EXTRA_BYTES = int(os.environ.get("EXTRA_MB", 150)) * 1_000_000
 N_CTX = 2000
 DIMS = 150
 
@@ -31,13 +32,17 @@ def toks(text):
     return WORD.findall(re.sub(r"\d+", "#", text.lower()))
 
 
-def extra_text(path, start=EXTRA_FROM, size=EXTRA_BYTES):
-    """Turns of conversations from a slice of the file no test reads (soda10k reads its first 40 MB)."""
-    with open(path, encoding="utf-8", errors="ignore") as f:
+def extra_convs(path, start=EXTRA_FROM, size=EXTRA_BYTES):
+    """Conversations (lists of turns) from a slice of the file no test reads (soda10k reads its first 40 MB)."""
+    with open(path, "rb") as f:
         f.seek(start)
-        raw = f.read(size)
+        raw = f.read(size).decode("utf-8", errors="ignore")
     docs = raw.split("\x00")[1:-1]  # drop the partial first and last conversations
-    return [l.split(": ", 1)[1] for d in docs for l in d.split("\n") if ": " in l]
+    return [t for t in ([l.split(": ", 1)[1].strip() for l in d.split("\n") if ": " in l] for d in docs) if len(t) >= 2]
+
+
+def extra_text(path, start=EXTRA_FROM, size=EXTRA_BYTES):
+    return [t for c in extra_convs(path, start, size) for t in c]
 
 
 def old_kinds(texts, n_kinds):

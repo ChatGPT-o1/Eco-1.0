@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Smarter templates: typed slots. Words rarer than the N most common become a slot for their kind of word
-({place}, {food}, {time}...), with the kinds found by counting (words used in the same contexts are one kind). Words
-repeated from the conversation stay copy slots. One template now covers many replies:
+({place}, {food}, {colour}...), with the kinds found by counting (chat/word_kinds.py: words used in the same places are
+one kind). Words repeated from the conversation stay copy slots. One template now covers many replies:
 
   "I'm going to Paris next week."  ->  "i'm going to {kind 12} next {kind 40}"
 
-A slot is filled by a chooser that picks the exact word from its kind (message words + the slot's kind + the template
+A slot is filled by a filler that picks the exact word from its kind (message words + the slot's kind + the template
 words on each side of it -> word), so nothing is written freely: every word comes from a closed list. Copy slots are
 assumed filled with the right words, as in chat/smart_templates.py. Three measures for held-out replies (up to 3
 sentence parts, each part's template among the top T):
@@ -15,8 +15,10 @@ sentence parts, each part's template among the top T):
             part is as close to the real one (rarity-weighted cosine >= 0.5) as a plain template's members are to it.
             The same test for every row, slots or not: the fair comparison.
 
-Same corpora, split and grouping as chat/scale_templates.py.
-  python3 -I chat/smarter_templates.py dailydialog chat_docs.txt [soda10k soda_docs.txt 10000]
+Templates always come from the corpus's own training replies. With EXTRA=<path to SODA text>, the word kinds and the
+filler also learn from ~1.7M turns of extra conversations in a slice of that file no test reads (chat/word_kinds.py).
+  KINDS_FROM=old|new (default new), KINDS (default 200), EPOCHS (default 3), MAX_EX (most slot words per level)
+  EXTRA=soda_docs.txt python3 -I chat/smarter_templates.py dailydialog chat_docs.txt [soda10k soda_docs.txt 10000]
 """
 import collections, os, re, sys
 import numpy as np
@@ -24,11 +26,17 @@ import torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scale_templates import Grouper, load, WORD, SEED, log  # noqa: E402
 from combine_templates import sentences  # noqa: E402
+import word_kinds  # noqa: E402
 
 LITERAL_N = (100, 300, 1000, 3000)  # the N most common words stay as they are
 T_GRID = (300, 3000, 10000)
 KINDS = int(os.environ.get("KINDS", 200))
+KINDS_FROM = os.environ.get("KINDS_FROM", "new")
+EXTRA = os.environ.get("EXTRA")
+EPOCHS = int(os.environ.get("EPOCHS", 3))
+MAX_EX = int(os.environ.get("MAX_EX", 4_000_000))
 SIM = 0.5
+MSG_V = 3000
 COPY, OOV = "xcopyx", "xunknownx"
 
 
@@ -44,44 +52,14 @@ def toks(text):
     return WORD.findall(re.sub(r"\d+", "#", text.lower()))
 
 
-def word_kinds(texts, n_kinds):
-    """Kinds of words by counting: each word's left and right neighbours (among the 1,000 most common words), weighted
-    by PPMI, reduced to 100 numbers by SVD, then k-means. Words seen fewer than 3 times get no kind."""
-    cnt = collections.Counter(t for x in texts for t in toks(x))
-    vocab = [w for w, c in cnt.most_common() if c >= 3]
-    vid = {w: i for i, w in enumerate(vocab)}
-    ctx = {w: i for i, w in enumerate(vocab[:1000])}
-    M = np.zeros((len(vocab), 2000), np.float32)
-    for x in texts:
-        t = toks(x)
-        for a, b in zip(t, t[1:]):
-            if a in vid and b in ctx: M[vid[a], 1000 + ctx[b]] += 1  # right neighbour
-            if b in vid and a in ctx: M[vid[b], ctx[a]] += 1  # left neighbour
-    tot = M.sum(); pw = M.sum(1, keepdims=True) / tot; pc = M.sum(0, keepdims=True) / tot
-    with np.errstate(divide="ignore", invalid="ignore"):
-        P = np.maximum(np.log((M / tot) / (pw * pc)), 0)
-    P = np.nan_to_num(P)
-    U, S, _ = np.linalg.svd(P, full_matrices=False)
-    E = U[:, :100] * S[:100]
-    E /= np.linalg.norm(E, axis=1, keepdims=True) + 1e-9
-    rng = np.random.default_rng(SEED)
-    C = E[rng.choice(len(E), n_kinds, replace=False)]
-    for _ in range(25):
-        a = (E @ C.T).argmax(1)
-        for k in range(n_kinds):
-            if (a == k).any():
-                C[k] = E[a == k].mean(0); C[k] /= np.linalg.norm(C[k]) + 1e-9
-    return {w: int(k) for w, k in zip(vocab, a)}, vocab
-
-
-def abstract(text, source, literal, kind, copy=True, typed=True):
-    """Template form of a sentence, its typed slots [(kind, word, left, right)] and the words its copy slots stand for.
-    Literal words stay; other words repeated from the conversation become a copy slot; the rest become a slot for their
-    kind (typed), or stay as they are (not typed). With typed slots, a word too rare to have a kind cannot be filled."""
-    have = set(toks(source)) if copy else set()
+def abstract(tokens, have, n_lit, rank, kind, typed=True):
+    """Template form of a sentence (its tokens), its typed slots [(kind, word, left, right)] and the words its copy
+    slots stand for. The n_lit most common words stay; other words found in `have` (the conversation so far) become a
+    copy slot; the rest become a slot for their kind (typed), or stay as they are (not typed). With typed slots, a word
+    too rare to have a kind becomes a slot that cannot be filled."""
     out, slots, copied = [], [], []
-    for t in toks(text):
-        if t in literal or t == "#":
+    for t in tokens:
+        if t == "#" or rank.get(t, 1 << 30) < n_lit:
             out.append(t)
         elif t in have and len(t) > 1:
             copied.append(t)
@@ -90,9 +68,9 @@ def abstract(text, source, literal, kind, copy=True, typed=True):
         elif not typed:
             out.append(t)
         elif t in kind:
-            slots.append([kind[t], t, len(out)]); out.append(kind_name(kind[t]))
+            slots.append((kind[t], t, len(out))); out.append(kind_name(kind[t]))
         else:
-            slots.append([-1, t, len(out)]); out.append(OOV)
+            slots.append((-1, t, len(out))); out.append(OOV)
     nb = lambda i: (out[i - 1] if i > 0 else "<s>", out[i + 1] if i + 1 < len(out) else "</s>")
     return " ".join(out), [(k, w) + nb(i) for k, w, i in slots], copied
 
@@ -112,55 +90,96 @@ class Filler(torch.nn.Module):
         return self.out(torch.tanh(self.emb(idx, off) + self.kind(k) + self.left(lt) + self.right(rt)))
 
 
-def run(name, convs):
+def pairs_of(convs):
+    """(words of the conversation so far, message, reply) for every reply, the word set built up as it goes."""
+    for c in convs:
+        have = set()
+        for k in range(len(c) - 1):
+            have |= set(toks(c[k]))
+            yield have, c[k], c[k + 1]
+
+
+def run(name, convs, extra):
     rng = np.random.default_rng(SEED)
     held = set(rng.permutation(len(convs))[: len(convs) // 10])
-    def triples(ids):
-        return [(" ".join(c[:k + 1]), c[k], c[k + 1]) for i, c in enumerate(convs) if i in ids for k in range(len(c) - 1)]
-    tr, te = triples(set(range(len(convs))) - held), triples(held)
-    kind, vocab = word_kinds([m for _, m, _ in tr] + [r for _, _, r in tr], KINDS)
+    train_c = [c for i, c in enumerate(convs) if i not in held]
+    test_c = [c for i, c in enumerate(convs) if i in held]
+    tr = [(set(h), m, r) for h, m, r in pairs_of(train_c)]
+    te = [(set(h), m, r) for h, m, r in pairs_of(test_c)]
+    train_text = [t for c in train_c for t in c]
+    if KINDS_FROM == "old":
+        kind, vocab = word_kinds.old_kinds(train_text, KINDS)
+    else:
+        kind, vocab = word_kinds.new_kinds(train_text, [t for c in extra for t in c], KINDS)
     rank = {w: i for i, w in enumerate(vocab)}
-    log(f"{name}: {len(tr):,} training replies, {len(te):,} held out; {len(vocab):,} words sorted into {KINDS} kinds")
-    by_kind = collections.defaultdict(list)
-    for w, k in kind.items():
-        by_kind[k].append(w)
-    for w in ("paris", "monday", "pizza", "doctor", "happy", "sister", "car"):
-        if w in kind:
-            k = kind[w]
-            print(f"      kind of {w!r:9s} ({len(by_kind[k]):,} words): " + ", ".join(sorted(by_kind[k], key=lambda x: rank[x])[:14]))
+    log(f"{name}: {len(tr):,} training replies, {len(te):,} held out; {len(kind):,} words sorted into {KINDS} kinds "
+        f"({KINDS_FROM} method{', with ' + format(sum(map(len, extra)), ',') + ' extra turns' if extra else ''})")
+    word_kinds.show(kind, vocab)
 
     words_all = sorted(kind, key=lambda w: rank[w]); wid = {w: i for i, w in enumerate(words_all)}
-    msg_vocab = {w: i for i, w in enumerate(vocab[:3000])}
-    nbs = {w: i for i, w in enumerate(vocab[:3000] + [kind_name(k) for k in range(KINDS)] + [COPY, OOV, "#", "<s>", "</s>"])}
+    msg_vocab = {w: i for i, w in enumerate(vocab[:MSG_V])}
+    nbs = {w: i for i, w in enumerate(vocab[:MSG_V] + [kind_name(k) for k in range(KINDS)] + [COPY, OOV, "#", "<s>", "</s>"])}
     nb_id = lambda t: nbs.get(t, len(nbs))
     members = torch.zeros(KINDS, len(words_all), dtype=torch.bool)
     for w, k in kind.items():
         members[k, wid[w]] = True
-    def bag(ms):
-        idx, off = [], []
-        for m in ms:
-            off.append(len(idx)); idx += sorted({msg_vocab[w] for w in toks(m) if w in msg_vocab}) or [3000]
-        return torch.tensor(idx), torch.tensor(off)
-    def batch_logits(f, jobs, allowed):  # jobs: (message, kind, left, right)
-        i, o = bag([j[0] for j in jobs]); k = torch.tensor([j[1] for j in jobs])
-        z = f(i, o, k, torch.tensor([nb_id(j[2]) for j in jobs]), torch.tensor([nb_id(j[3]) for j in jobs]))
-        return z.masked_fill(~(members[k] & allowed[None, :]), -1e9)
-    def train_filler(ex, allowed):
+    def msg_ids(m):
+        return sorted({msg_vocab[w] for w in toks(m) if w in msg_vocab}) or [MSG_V]
+
+    # every typed slot in the training replies (corpus + extra conversations), for each level, made once
+    levels = LITERAL_N
+    def slot_examples(pairs):
+        ids, starts, ex = [], [], {N: [] for N in levels}
+        for p, (have, m, r) in enumerate(pairs):
+            starts.append(len(ids)); ids += msg_ids(m)
+            for part in sentences(r):
+                t = toks(part)
+                for N in levels:
+                    for k, w, lt, rt in abstract(t, have, N, rank, kind)[1]:
+                        if k >= 0 and w in wid:
+                            ex[N].append((p, k, nb_id(lt), nb_id(rt), wid[w]))
+        starts.append(len(ids))
+        return np.array(ids, np.int64), np.array(starts, np.int64), {N: np.array(v, np.int64).reshape(-1, 5) for N, v in ex.items()}
+    ids_c, st_c, ex_c = slot_examples(tr)
+    ids_x, st_x, ex_x = slot_examples(pairs_of(extra)) if extra else (np.zeros(0, np.int64), np.zeros(1, np.int64), {N: np.zeros((0, 5), np.int64) for N in levels})
+    # one table of message bags: extra pairs after the corpus's
+    ids_all = np.concatenate([ids_c, ids_x]); st_all = np.concatenate([st_c[:-1], st_x + len(ids_c)])
+    n_c = len(st_c) - 1
+    log(f"{name}: slot words to learn from, by level: " + ", ".join(
+        f"{N:,} literal: {len(ex_c[N]):,} corpus + {len(ex_x[N]):,} extra" for N in levels))
+
+    def logits(f, idx, off, k, lt, rt, allowed):
+        return f(idx, off, k, lt, rt).masked_fill(~(members[k] & allowed[None, :]), -1e9)
+    def bag_batch(p):
+        segs = [ids_all[st_all[i]:st_all[i + 1]] for i in p]
+        off = np.cumsum([0] + [len(s) for s in segs[:-1]])
+        return torch.from_numpy(np.concatenate(segs)), torch.from_numpy(off)
+    def train_filler(N, allowed):
+        ex = np.concatenate([ex_c[N], ex_x[N] + np.array([n_c, 0, 0, 0, 0])])
+        if len(ex) > MAX_EX:
+            ex = ex[np.random.default_rng(SEED).permutation(len(ex))[:MAX_EX]]
         torch.manual_seed(SEED)
-        f = Filler(3000, len(nbs) + 1, KINDS, len(words_all))
-        opt = torch.optim.Adam(f.parameters(), lr=3e-3)
-        for ep in range(4):
+        f = Filler(MSG_V, len(nbs) + 1, KINDS, len(words_all))
+        opt = torch.optim.Adam(f.parameters(), lr=2e-3)
+        bs = 2048
+        for ep in range(EPOCHS):
             perm = np.random.default_rng(ep).permutation(len(ex))
-            for b in range(0, len(perm), 1024):
-                bt = [ex[i] for i in perm[b:b + 1024]]
-                loss = torch.nn.functional.cross_entropy(batch_logits(f, bt, allowed), torch.tensor([wid[j[4]] for j in bt]))
+            for b in range(0, len(perm), bs):
+                e = ex[perm[b:b + bs]]
+                i, o = bag_batch(e[:, 0]); t = torch.from_numpy(e)
+                loss = torch.nn.functional.cross_entropy(logits(f, i, o, t[:, 1], t[:, 2], t[:, 3], allowed), t[:, 4])
                 opt.zero_grad(); loss.backward(); opt.step()
-        return f
-    def picks(f, jobs, allowed):
+        return f, len(ex)
+    def picks(f, jobs, allowed):  # jobs: (message, kind, left, right)
         out = []
         with torch.no_grad():
             for b in range(0, len(jobs), 2048):
-                out += [words_all[x] for x in batch_logits(f, jobs[b:b + 2048], allowed).argmax(1).tolist()]
+                bt = jobs[b:b + 2048]
+                segs = [msg_ids(j[0]) for j in bt]
+                i = torch.tensor([x for s in segs for x in s]); o = torch.tensor(np.cumsum([0] + [len(s) for s in segs[:-1]]))
+                z = logits(f, i, o, torch.tensor([j[1] for j in bt]), torch.tensor([nb_id(j[2]) for j in bt]),
+                           torch.tensor([nb_id(j[3]) for j in bt]), allowed)
+                out += [words_all[x] for x in z.argmax(1).tolist()]
         return out
 
     # the fair closeness test: rarity-weighted bag-of-words cosine, weights from the plain training sentences
@@ -176,16 +195,16 @@ def run(name, convs):
     print(f"\n  {name}: share of held-out replies that can be produced (parts of up to 3 sentences; copy slots from the conversation)")
     print(f"    {'':>28s} {'slots/reply':>11s} {'slot word right':>15s}" +
           "".join(f"{'T ' + format(T, ',') + ': shell':>18s}{'exact':>7s}{'built':>7s}" for T in T_GRID))
-    rows = [("plain (no slots)", None, False, False, None), ("copy slots only", set(vocab[:150]), True, False, None)]
-    rows += [(f"copy + typed, {N:,} literal", set(vocab[:N]), True, True, N) for N in LITERAL_N]
-    for label, literal, copy, typed, N in rows:
+    rows = [("plain (no slots)", None, False), ("copy slots only", 150, False)]
+    rows += [(f"copy + typed, {N:,} literal", N, True) for N in LITERAL_N]
+    for label, n_lit, typed in rows:
         def units(data, test):
             out = []
-            for h, m, r in data:
+            for have, m, r in data:
                 ps = sentences(r)
                 if test and (len(ps) > 3 or not ps):
                     out.append(None); continue
-                out.append([(" ".join(toks(p)), [], []) if literal is None else abstract(p, h, literal, kind, copy, typed) for p in ps])
+                out.append([(" ".join(toks(p)), [], []) if n_lit is None else abstract(toks(p), have, n_lit, rank, kind, typed) for p in ps])
             return out
         u_tr, u_te = units(tr, False), units(te, True)
         keys = collections.Counter(a for us in u_tr for a, _, _ in us)
@@ -193,12 +212,8 @@ def run(name, convs):
         parts = [(i, j) for i, us in enumerate(u_te) if us for j in range(len(us))]
         rk = dict(zip(parts, g.ranks([u_te[i][j][0] for i, j in parts])))
 
-        allowed = torch.tensor([rank[w] >= (N or 0) for w in words_all])
-        f = None
-        if typed:
-            ex = [(m, k, lt, rt, w) for (h, m, r), us in zip(tr, u_tr) for _, ss, _ in us for k, w, lt, rt in ss
-                  if k >= 0 and w in wid and rank[w] >= N]
-            f = train_filler(ex, allowed)
+        allowed = torch.tensor([rank[w] >= (n_lit or 0) for w in words_all])
+        f, n_ex = train_filler(n_lit, allowed) if typed else (None, 0)
         # exact: the reply's own typed slots filled with exactly the person's words
         own = [(i, (te[i][1], k, lt, rt, w)) for i, us in enumerate(u_te) if us for _, ss, _ in us for k, w, lt, rt in ss]
         fillable = [(i, j) for i, j in own if j[1] >= 0 and j[4] in wid]
@@ -207,18 +222,14 @@ def run(name, convs):
         need = collections.Counter(i for i, _ in own)
         exact = np.array([us is not None and right[i] == need[i] for i, us in enumerate(u_te)])
         # built: each part from its template's most common form, slots filled by the filler, copy slots by the real words
-        lead = {}
-        for (i, j), r in rk.items():
-            if r >= 0:
-                lead[i, j] = g.example[r].split()
-        jobs = [((i, j), q, (te[i][1], kind_id(t),
-                             toks_[q - 1] if q else "<s>", toks_[q + 1] if q + 1 < len(toks_) else "</s>"))
-                for (i, j), toks_ in lead.items() for q, t in enumerate(toks_) if t.startswith("xk")]
+        lead = {ij: g.example[r].split() for ij, r in rk.items() if r >= 0}
+        jobs = [((i, j), q, (te[i][1], kind_id(t), tk[q - 1] if q else "<s>", tk[q + 1] if q + 1 < len(tk) else "</s>"))
+                for (i, j), tk in lead.items() for q, t in enumerate(tk) if t.startswith("xk")]
         got_l = dict(zip([(ij, q) for ij, q, _ in jobs], picks(f, [x for _, _, x in jobs], allowed))) if f and jobs else {}
-        part_ok = {}
-        for (i, j), toks_ in lead.items():
+        part_ok, built_txt = {}, {}
+        for (i, j), tk in lead.items():
             built = []
-            for q, t in enumerate(toks_):
+            for q, t in enumerate(tk):
                 if t == COPY:
                     built += u_te[i][j][2]
                 elif t.startswith("xk"):
@@ -226,6 +237,7 @@ def run(name, convs):
                 else:
                     built.append(t)
             part_ok[i, j] = close(built, toks(sentences(te[i][2])[j]))
+            built_txt[i, j] = built
         built_ok = np.array([us is not None and all(part_ok.get((i, j), False) for j in range(len(us))) for i, us in enumerate(u_te)])
         worst = np.array([max(rk[i, j] if rk[i, j] >= 0 else 10 ** 9 for j in range(len(us))) if us else 10 ** 9
                           for i, us in enumerate(u_te)])
@@ -235,27 +247,27 @@ def run(name, convs):
         for T in T_GRID:
             shell = worst < T
             row += f"{shell.mean():18.1%}{(shell & exact).mean():7.1%}{(shell & built_ok).mean():7.1%}"
-        print(row + f"   ({n_groups:,} groups{'' if f is None else f'; filler {f.n_par:,} params, {len(ex):,} slot words'})", flush=True)
-        if N == 300:
+        print(row + f"   ({n_groups:,} groups{'' if f is None else f'; filler {f.n_par:,} params, trained on {n_ex:,} slot words x {EPOCHS}'})", flush=True)
+        if n_lit == 300:
             pretty = lambda x: re.sub(r"xk([a-j]+)x", lambda mm: "{kind " + "".join(str(ord(c) - 97) for c in mm.group(1)) + "}", x).replace(COPY, "{copy}")
             print("      largest templates at 300 literal words: " + " | ".join(pretty(g.example[r]) for r in range(14)))
             shown = 0
-            for (i, j), toks_ in lead.items():
-                if j == 0 and len(u_te[i]) == 1 and any(t.startswith("xk") for t in toks_) and rk[i, j] < 3000 and shown < 8:
-                    built = [u_te[i][j][2][0] if t == COPY and u_te[i][j][2] else got_l.get(((i, j), q), t) for q, t in enumerate(toks_)]
-                    print(f"        {te[i][1][:55]!r} -> template {pretty(' '.join(toks_))!r} -> {' '.join(built)!r}   "
+            for (i, j), tk in lead.items():
+                if j == 0 and len(u_te[i]) == 1 and any(t.startswith("xk") for t in tk) and rk[i, j] < 3000 and shown < 10:
+                    print(f"        {te[i][1][:55]!r} -> {pretty(' '.join(tk))!r} -> {' '.join(built_txt[i, j])!r}   "
                           f"[{'close' if part_ok[i, j] else 'not close'}; real: {te[i][2][:60]!r}]")
                     shown += 1
 
 
 def main():
     torch.set_num_threads(4)
+    extra = word_kinds.extra_convs(EXTRA) if EXTRA else []
     a = sys.argv[1:]
     while a:
         name, path = a[0], a[1]
         max_docs = int(a[2]) if len(a) > 2 and a[2].isdigit() else None
         a = a[3:] if max_docs else a[2:]
-        run(name, load(path, max_docs))
+        run(name, load(path, max_docs), extra)
         print()
 
 
