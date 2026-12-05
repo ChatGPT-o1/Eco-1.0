@@ -32,31 +32,34 @@ button:disabled{opacity:.4;cursor:default}
 .opts label{display:flex;gap:6px;align-items:center}
 .opts input[type=range]{width:90px}
 .reset{background:none;color:var(--mute);padding:0;text-decoration:underline;font-weight:400}
+.tok{border-radius:4px;padding:1px 0}
+.tok.lo{background:#ffe9a8}.tok.vlo{background:#ffc9b8}
+.cands{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.cands span{font:12px/1.4 ui-monospace,Menlo,monospace;background:#f1f1ec;border-radius:6px;padding:2px 6px;white-space:pre}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <h1>Coda 0 Chat</h1>
-  <p id="sub">An n-gram mix, no neural language model. It counts 3 MB of everyday dialogue in your browser, then replies by predicting one character at a time.</p>
+  <p id="sub">An n-gram mix, no neural language model. Like an LLM it predicts the next token, but the probabilities come from counting 5.4 MB of everyday dialogue in your browser. Dialogues: DailyDialog (Li et al., 2017, CC BY-NC-SA 4.0).</p>
 </div></header>
 <div id="log" aria-live="polite"><div class="wrap" id="msgs"><p class="sys" id="status">Loading the dialogues…</p></div></div>
 <form id="f"><div class="wrap">
   <div class="row"><input id="in" type="text" placeholder="Say something…" autocomplete="off" disabled><button id="send" disabled>Send</button></div>
   <div class="opts">
-    <label>Temperature <input id="temp" type="range" min="0" max="1.2" step="0.1" value="0.5"><output id="tv">0.5</output></label>
-    <label><input id="guard" type="checkbox" checked> Repetition guard</label>
-    <label><select id="mode"><option value="coda">Coda 0</option><option value="plain">Plain 6-gram</option></select></label>
+    <label>Temperature <input id="temp" type="range" min="0" max="1.2" step="0.1" value="0.7"><output id="tv">0.7</output></label>
+    <label>Top-p <input id="topp" type="range" min="0.5" max="1" step="0.05" value="0.9"><output id="pv">0.9</output></label>
+    <label><input id="pen" type="checkbox" checked> Repetition penalty</label>
     <button type="button" class="reset" id="reset">New conversation</button>
   </div>
 </div></form>
 <script>
-const $ = (id) => document.getElementById(id), enc = new TextEncoder(), dec = new TextDecoder();
-let worker, transcript = '', seed = 1, busy = false, pending = null;
+const $ = (id) => document.getElementById(id);
+let worker, transcript = '', seed = 1, busy = false, cur = null, reqId = 0;
 
-function add(cls, text, meta) {
+function add(cls, text) {
   const d = document.createElement('div');
   d.className = 'msg ' + cls; d.textContent = text;
-  if (meta) { const s = document.createElement('small'); s.textContent = meta; d.append(s); }
   $('msgs').append(d); $('log').scrollTop = $('log').scrollHeight;
   return d;
 }
@@ -66,41 +69,55 @@ function send(e) {
   const text = $('in').value.trim().replace(/\s+/g, ' ');
   if (!text || busy) return;
   $('in').value = ''; add('you', text);
-  transcript += 'You: ' + text + '\nCoda: ';
+  transcript += 'You: ' + text + '\nCoda:';
   busy = true; $('send').disabled = true;
-  pending = add('coda', '…');
-  // keep the most recent part of the conversation as the prompt; a NUL marks the start of a dialogue
-  const prompt = enc.encode('\0' + transcript.slice(-1500));
-  worker.postMessage({ type: 'generate', id: seed, prompt, n: 300, temp: Number($('temp').value), seed: seed++,
-    mode: $('mode').value, guard: $('guard').checked, stop: 10 });
+  cur = { el: add('coda', ''), text: '', n: 0, logp: 0 };
+  worker.postMessage({ type: 'reply', id: ++reqId, text: transcript.slice(-2000), seed: seed++, max: 60,
+    temp: Number($('temp').value), topP: Number($('topp').value), penalty: $('pen').checked ? 0.7 : 0 });
+}
+
+function onToken(m) {
+  const s = document.createElement('span');
+  s.className = 'tok' + (m.p < 0.01 ? ' vlo' : m.p < 0.1 ? ' lo' : '');
+  s.textContent = cur.text ? m.text : m.text.replace(/^ /, '');
+  s.title = `token ${JSON.stringify(m.text)}: p = ${(m.p * 100).toFixed(1)}%`;
+  cur.el.append(s); cur.text += m.text; cur.n++; cur.logp += Math.log2(m.p);
+  $('log').scrollTop = $('log').scrollHeight;
+}
+
+function onDone(m) {
+  if (!cur.text) cur.el.textContent = '…';
+  transcript += cur.text + '\n';
+  const meta = document.createElement('small');
+  meta.textContent = `${cur.n} tokens in ${m.ms} ms · reading ${m.context} tokens of context · first-token candidates:`;
+  const c = document.createElement('div'); c.className = 'cands';
+  for (const [t, p] of m.first) { const s = document.createElement('span'); s.textContent = `${JSON.stringify(t)} ${(p * 100).toFixed(0)}%`; c.append(s); }
+  meta.append(c); cur.el.append(meta);
+  busy = false; $('send').disabled = false; $('in').focus();
+  $('log').scrollTop = $('log').scrollHeight;
 }
 
 $('f').addEventListener('submit', send);
 $('temp').addEventListener('input', () => { $('tv').textContent = $('temp').value; });
+$('topp').addEventListener('input', () => { $('pv').textContent = $('topp').value; });
 $('reset').addEventListener('click', () => { transcript = ''; $('msgs').replaceChildren(); add('sys', 'New conversation.').className = 'sys'; $('in').focus(); });
 
 (async () => {
   try {
-    const [corpus, gate] = await Promise.all([fetch('corpus.txt').then((r) => r.arrayBuffer()), fetch('gate.json').then((r) => r.json())]);
-    $('sub').textContent = `An n-gram mix, no neural language model. It counts 3 MB of everyday dialogue in your browser, then replies one character at a time. On unseen dialogues it scores ${gate.eval.coda_bits_per_byte.toFixed(2)} bits per character, against ${gate.eval.plain_bits_per_byte.toFixed(2)} for a plain 6-gram. Dialogues: DailyDialog (Li et al., 2017, CC BY-NC-SA 4.0).`;
+    const [ids, tok] = await Promise.all([fetch('tokens.bin').then((r) => r.arrayBuffer()), fetch('tokens.json').then((r) => r.json())]);
     $('status').textContent = 'Counting…';
-    worker = new Worker('worker.js');
+    worker = new Worker('tworker.js');
     worker.onmessage = (e) => {
       const m = e.data;
       if (m.type === 'progress') $('status').textContent = m.text + '…';
       else if (m.type === 'ready') {
-        $('status').textContent = `Ready: ${(m.bytes / 1e6).toFixed(1)} MB counted in ${(m.ms / 1000).toFixed(1)} s. Say hello.`;
+        $('status').textContent = `Ready: ${m.tokens.toLocaleString('en-US')} tokens counted (vocabulary ${m.V.toLocaleString('en-US')}) in ${(m.ms / 1000).toFixed(1)} s. Say hello. Hover a word to see its probability; tinted words were unlikely picks.`;
         $('in').disabled = $('send').disabled = false; $('in').focus();
-      } else if (m.type === 'generate') {
-        const reply = dec.decode(m.gen).trim() || '…';
-        transcript += reply + '\n';
-        pending.textContent = reply;
-        const s = document.createElement('small'); s.textContent = `${m.gen.length} characters in ${m.ms} ms`; pending.append(s);
-        busy = false; $('send').disabled = false; $('in').focus();
-        $('log').scrollTop = $('log').scrollHeight;
-      } else if (m.type === 'error') $('status').textContent = 'Model error: ' + m.text;
+      } else if (m.type === 'token' && m.id === reqId) onToken(m);
+      else if (m.type === 'done' && m.id === reqId) onDone(m);
+      else if (m.type === 'error') $('status').textContent = 'Model error: ' + m.text;
     };
-    worker.postMessage({ type: 'build', bytes: new Uint8Array(corpus), gate }, [corpus]);
+    worker.postMessage({ type: 'build', ids, tok: { vocab: tok.vocab, merges: tok.merges, split: tok.split } }, [ids]);
   } catch (err) { $('status').textContent = 'Could not load the model (' + err.message + '). Reload to try again.'; }
 })();
 </script>
