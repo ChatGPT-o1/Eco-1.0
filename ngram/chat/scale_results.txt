@@ -1,0 +1,134 @@
+# python3 -I chat/scale_templates.py dailydialog chat_docs.txt
+[    0s] dailydialog: 11,118 conversations, 68,502 training pairs, 7,550 held-out pairs; 55,074 different reply forms (85% occur once)
+[    9s] dailydialog: 34,312 groups of replies (templates) found; largest 12:
+         619  thank you
+         433  yes
+         410  #
+         361  thanks
+         258  ok
+         255  no problem
+         238  here you are
+         232  sure
+         229  why
+         197  that's right
+         195  anything else
+         192  of course
+
+  dailydialog: share of held-out replies a template covers, by number of templates
+           30 templates:   8.2%
+          100 templates:  12.8%
+          300 templates:  17.4%
+        1,000 templates:  23.5%
+        3,000 templates:  30.6%
+       10,000 templates:  41.3%
+       34,312 templates:  65.4%   (every group found)
+
+  dailydialog: choosers (message words -> hidden -> template); end to end = coverage x accuracy
+    top 30 templates: 6,055 training pairs, coverage 8.2%; always the most common: 11.5%; a repeated message gets its usual template 92% of the time
+           2,678 params (300 words, 8 hidden): accuracy 11.5%   end to end  0.9%
+          21,214 params (300 words, 64 hidden): accuracy 19.2%   end to end  1.6%
+         194,014 params (3,000 words, 64 hidden): accuracy 21.4%   end to end  1.7%
+       1,551,902 params (3,000 words, 512 hidden): accuracy 35.9%   end to end  2.9%
+    top 300 templates: 14,024 training pairs, coverage 17.4%; always the most common: 5.4%; a repeated message gets its usual template 87% of the time
+           5,108 params (300 words, 8 hidden): accuracy  5.9%   end to end  1.0%
+          38,764 params (300 words, 64 hidden): accuracy 11.4%   end to end  2.0%
+         211,564 params (3,000 words, 64 hidden): accuracy 12.4%   end to end  2.2%
+       1,690,412 params (3,000 words, 512 hidden): accuracy 30.6%   end to end  5.3%
+    top 3,000 templates: 27,707 training pairs, coverage 30.6%; always the most common: 3.1%; a repeated message gets its usual template 86% of the time
+          29,408 params (300 words, 8 hidden): accuracy  2.9%   end to end  0.9%
+         214,264 params (300 words, 64 hidden): accuracy 11.5%   end to end  3.5%
+         387,064 params (3,000 words, 64 hidden): accuracy 13.3%   end to end  4.1%
+       3,075,512 params (3,000 words, 512 hidden): accuracy 33.7%   end to end 10.3%
+
+
+# python3 -I chat/scale_templates.py soda10k soda_docs.txt 10000 soda40k soda_docs.txt 40000
+[    2s] soda10k: 10,000 conversations, 56,486 training pairs, 6,200 held-out pairs; 52,472 different reply forms (98% occur once)
+[    7s] soda10k: 33,051 groups of replies (templates) found; largest 12:
+         404  what's up
+         268  what is it
+         263  thank you
+         222  thank you that means a lot to me
+         202  not much just hanging out what about you
+         198  what do you mean
+         197  why not
+         193  no problem
+         160  i don't know
+         151  #
+         148  so what have you been up to lately
+         145  i'm doing alright thanks for asking how about you
+
+  soda10k: share of held-out replies a template covers, by number of templates
+           30 templates:   7.8%
+          100 templates:  13.5%
+          300 templates:  19.9%
+        1,000 templates:  26.0%
+        3,000 templates:  32.9%
+       10,000 templates:  39.9%
+       33,051 templates:  51.8%   (every group found)
+
+  soda10k: choosers (message words -> hidden -> template); end to end = coverage x accuracy
+    top 30 templates: 4,466 training pairs, coverage 7.8%; always the most common: 9.1%; a repeated message gets its usual template 77% of the time
+           2,678 params (300 words, 8 hidden): accuracy 15.7%   end to end  1.2%
+          21,214 params (300 words, 64 hidden): accuracy 34.0%   end to end  2.6%
+         194,014 params (3,000 words, 64 hidden): accuracy 32.1%   end to end  2.5%
+       1,551,902 params (3,000 words, 512 hidden): accuracy 45.1%   end to end  3.5%
+    top 300 templates: 11,554 training pairs, coverage 19.9%; always the most common: 3.6%; a repeated message gets its usual template 58% of the time
+           5,108 params (300 words, 8 hidden): accuracy  7.1%   end to end  1.4%
+          38,764 params (300 words, 64 hidden): accuracy 16.8%   end to end  3.3%
+         211,564 params (3,000 words, 64 hidden): accuracy 15.9%   end to end  3.2%
+       1,690,412 params (3,000 words, 512 hidden): accuracy 22.0%   end to end  4.4%
+    top 3,000 templates: 22,618 training pairs, coverage 32.9%; always the most common: 2.2%; a repeated message gets its usual template 44% of the time
+          29,408 params (300 words, 8 hidden): accuracy  4.6%   end to end  1.5%
+         214,264 params (300 words, 64 hidden): accuracy 10.2%   end to end  3.4%
+         387,064 params (3,000 words, 64 hidden): accuracy 10.1%   end to end  3.3%
+       3,075,512 params (3,000 words, 512 hidden): accuracy 11.9%   end to end  3.9%
+
+[   38s] soda40k: 40,000 conversations, 240,280 training pairs, 26,656 held-out pairs; 214,532 different reply forms (97% occur once)
+[   80s] soda40k: 108,107 groups of replies (templates) found; largest 12:
+       1,520  what's up
+       1,123  no problem
+       1,016  thank you
+         949  what is it
+         861  not much just hanging out
+         771  i don't know what do you want to do
+         725  i'm doing well thanks for asking how about you
+         651  so what have you been up to lately
+         639  why not
+         602  #
+         594  what do you mean
+         584  thank you so much i really appreciate it
+
+  soda40k: share of held-out replies a template covers, by number of templates
+           30 templates:   7.1%
+          100 templates:  12.1%
+          300 templates:  17.8%
+        1,000 templates:  24.6%
+        3,000 templates:  31.8%
+       10,000 templates:  40.8%
+      108,107 templates:  63.5%   (every group found)
+
+  soda40k: choosers (message words -> hidden -> template); end to end = coverage x accuracy
+    top 30 templates: 18,048 training pairs, coverage 7.1%; always the most common: 8.9%; a repeated message gets its usual template 75% of the time
+           2,678 params (300 words, 8 hidden): accuracy 28.9%   end to end  2.1%
+          21,214 params (300 words, 64 hidden): accuracy 42.3%   end to end  3.0%
+         194,014 params (3,000 words, 64 hidden): accuracy 43.0%   end to end  3.0%
+       1,551,902 params (3,000 words, 512 hidden): accuracy 49.0%   end to end  3.5%
+    top 300 templates: 47,391 training pairs, coverage 17.8%; always the most common: 3.6%; a repeated message gets its usual template 58% of the time
+           5,108 params (300 words, 8 hidden): accuracy 12.7%   end to end  2.3%
+          38,764 params (300 words, 64 hidden): accuracy 23.3%   end to end  4.1%
+         211,564 params (3,000 words, 64 hidden): accuracy 23.0%   end to end  4.1%
+       1,690,412 params (3,000 words, 512 hidden): accuracy 25.8%   end to end  4.6%
+    top 3,000 templates: 87,342 training pairs, coverage 31.8%; always the most common: 2.0%; a repeated message gets its usual template 45% of the time
+          29,408 params (300 words, 8 hidden): accuracy  6.9%   end to end  2.2%
+         214,264 params (300 words, 64 hidden): accuracy 13.3%   end to end  4.2%
+         387,064 params (3,000 words, 64 hidden): accuracy 14.0%   end to end  4.4%
+       3,075,512 params (3,000 words, 512 hidden): accuracy 14.0%   end to end  4.4%
+
+
+# check of the 512-number projection against exact grouping (8,000 DailyDialog replies)
+exact groups 6000  projected groups 5920
+exact largest [75, 58, 52, 48, 36, 34, 29, 29]
+proj  largest [81, 55, 54, 41, 38, 35, 31, 30]
+pairs grouped together by either method: 203, by both: 176 (87%)
+
+[exited with code 0]
