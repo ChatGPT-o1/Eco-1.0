@@ -44,8 +44,11 @@ the order and the amount of training data.
 
 - **Memory-bound.** The whole model is in RAM as Python dicts. Scaling the 32 MB run linearly to the full
   585 MB shard would need on the order of 160 GB, so the full dataset would need a suffix-array or disk-backed index.
-- **No generalization beyond seen contexts.** Modified KN backs off to shorter contexts, so it cannot compose
-  new identifiers the way a neural model can. Greedy generation falls into loops quickly; sample with `--temp`.
+- **Scoring is not generation.** The bits/byte numbers are real, but the generated text is not usable code.
+  Greedy decoding (`--temp 0`) gets stuck in runs of indentation spaces within a few bytes, because a context
+  of spaces is most often followed by more spaces. Sampling (`--temp 0.7`) gives locally plausible identifiers
+  and keywords, but nothing coherent over more than a line or two. Modified KN backs off to shorter contexts,
+  so it cannot compose new structure the way a neural model can.
 - **Not a predictor of working code.** Bits/byte measures surprise, not correctness (the model-surgery README
   makes the same point about HumanEval).
 - These numbers are a baseline for comparison, not a result about LLMs.
