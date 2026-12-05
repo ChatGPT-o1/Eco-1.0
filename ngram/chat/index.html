@@ -36,12 +36,13 @@ button:disabled{opacity:.4;cursor:default}
 .tok.lo{background:#ffe9a8}.tok.vlo{background:#ffc9b8}
 .cands{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .cands span{font:12px/1.4 ui-monospace,Menlo,monospace;background:#f1f1ec;border-radius:6px;padding:2px 6px;white-space:pre}
+details{margin-top:6px;font-size:12px;color:var(--mute)}summary{cursor:pointer}.alt{font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;padding:1px 0}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <h1>Coda 0 Chat</h1>
-  <p id="sub">An n-gram mix, no neural language model. Like an LLM it predicts the next token, but the probabilities come from counting 5.4 MB of everyday dialogue in your browser. Dialogues: DailyDialog (Li et al., 2017, CC BY-NC-SA 4.0).</p>
+  <p id="sub">An n-gram mix, no neural language model. Like an LLM it predicts the next token, but the probabilities come from counting, and a 1,009-parameter reranker only chooses among its sampled replies. The counts come from 5.4 MB of everyday dialogue, done in your browser. Dialogues: DailyDialog (Li et al., 2017, CC BY-NC-SA 4.0).</p>
 </div></header>
 <div id="log" aria-live="polite"><div class="wrap" id="msgs"><p class="sys" id="status">Loading the dialogues…</p></div></div>
 <form id="f"><div class="wrap">
@@ -50,6 +51,7 @@ button:disabled{opacity:.4;cursor:default}
     <label>Temperature <input id="temp" type="range" min="0" max="1.2" step="0.1" value="0.7"><output id="tv">0.7</output></label>
     <label>Top-p <input id="topp" type="range" min="0.5" max="1" step="0.05" value="0.9"><output id="pv">0.9</output></label>
     <label><input id="pen" type="checkbox" checked> Repetition penalty</label>
+    <label><input id="rr" type="checkbox" checked> Reranker (1K params, picks best of 12)</label>
     <button type="button" class="reset" id="reset">New conversation</button>
   </div>
 </div></form>
@@ -73,7 +75,7 @@ function send(e) {
   busy = true; $('send').disabled = true;
   cur = { el: add('coda', ''), text: '', n: 0, logp: 0 };
   worker.postMessage({ type: 'reply', id: ++reqId, text: transcript.slice(-2000), seed: seed++, max: 60,
-    temp: Number($('temp').value), topP: Number($('topp').value), penalty: $('pen').checked ? 0.7 : 0 });
+    temp: Number($('temp').value), topP: Number($('topp').value), penalty: $('pen').checked ? 0.7 : 0, k: $('rr').checked ? 12 : 1 });
 }
 
 function onToken(m) {
@@ -93,6 +95,12 @@ function onDone(m) {
   const c = document.createElement('div'); c.className = 'cands';
   for (const [t, p] of m.first) { const s = document.createElement('span'); s.textContent = `${JSON.stringify(t)} ${(p * 100).toFixed(0)}%`; c.append(s); }
   meta.append(c); cur.el.append(meta);
+  if (m.alts.length > 1) {
+    const d = document.createElement('details'), sm = document.createElement('summary');
+    sm.textContent = `Reranker picked 1 of ${m.alts.length} candidates`; d.append(sm);
+    for (const [t, sc] of m.alts) { const r = document.createElement('div'); r.className = 'alt'; r.textContent = `${sc.toFixed(2)}  ${t}`; d.append(r); }
+    cur.el.append(d);
+  }
   busy = false; $('send').disabled = false; $('in').focus();
   $('log').scrollTop = $('log').scrollHeight;
 }
@@ -104,7 +112,7 @@ $('reset').addEventListener('click', () => { transcript = ''; $('msgs').replaceC
 
 (async () => {
   try {
-    const [ids, tok] = await Promise.all([fetch('tokens.b64.txt').then((r) => r.text()).then((t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0)).buffer), fetch('tokens.json').then((r) => r.json())]);
+    const [ids, tok, rr] = await Promise.all([fetch('tokens.b64.txt').then((r) => r.text()).then((t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0)).buffer), fetch('tokens.json').then((r) => r.json()), fetch('rerank.json').then((r) => r.json())]);
     $('status').textContent = 'Counting…';
     worker = new Worker('tworker.js');
     worker.onmessage = (e) => {
@@ -117,6 +125,7 @@ $('reset').addEventListener('click', () => { transcript = ''; $('msgs').replaceC
       else if (m.type === 'done' && m.id === reqId) onDone(m);
       else if (m.type === 'error') $('status').textContent = 'Model error: ' + m.text;
     };
+    worker.postMessage({ type: 'rerank', weights: rr });
     worker.postMessage({ type: 'build', ids, tok: { vocab: tok.vocab, merges: tok.merges, split: tok.split } }, [ids]);
   } catch (err) { $('status').textContent = 'Could not load the model (' + err.message + '). Reload to try again.'; }
 })();

@@ -138,6 +138,92 @@ function rng(seed) {
   return () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 
+// ---------------------------------------------------------------- sampling and the reranker
+function sampleReply(hist0, cache, rand, m) {
+  const hist = hist0.slice(), nl = tid.get('\n'), used = new Map(), ids = [], ps = [];
+  for (let step = 0; step < (m.max || 60); step++) {
+    const P = predict(hist, cache);
+    P[0] = 0;
+    if (step === 0) P[nl] = 0;
+    const L = new Float64Array(V);  // LLM-style decoding: repetition penalty, temperature, nucleus (top-p)
+    for (let w = 0; w < V; w++) L[w] = P[w] > 0 ? Math.log(P[w]) - (used.get(w) || 0) * m.penalty : -Infinity;
+    let y;
+    if (m.temp <= 0) { y = 0; for (let w = 1; w < V; w++) if (L[w] > L[y]) y = w; }
+    else {
+      let mx = -Infinity; for (let w = 0; w < V; w++) if (L[w] > mx) mx = L[w];
+      const order = [], q = new Float64Array(V); let sum = 0;
+      for (let w = 0; w < V; w++) { q[w] = Math.exp((L[w] - mx) / m.temp); sum += q[w]; }
+      for (let w = 0; w < V; w++) if (q[w] / sum > 1e-5) order.push(w);
+      order.sort((a, b) => q[b] - q[a]);
+      let acc = 0; const keep = [];
+      for (const w of order) { keep.push(w); acc += q[w] / sum; if (acc >= m.topP) break; }
+      let tot = 0; for (const w of keep) tot += q[w];
+      let r = rand() * tot; y = keep[keep.length - 1];
+      for (const w of keep) { r -= q[w]; if (r <= 0) { y = w; break; } }
+    }
+    if (y === nl) break;
+    ids.push(y); ps.push(P[y]); hist.push(y); used.set(y, (used.get(y) || 0) + 1);
+  }
+  return { ids, ps };
+}
+
+// Score a given reply (token ids) under the n-gram, for training the reranker on real and random replies.
+function scoreReply(hist0, cache, ids) {
+  const hist = hist0.slice(), ps = [];
+  for (const y of ids) { ps.push(predict(hist, cache)[y]); hist.push(y); }
+  return { ids, ps };
+}
+
+let idf = new Map(), idfDefault = 8, rr = null;
+const words = (t) => (t.toLowerCase().match(/[a-z0-9']+/g) || []);
+function buildIdf(ids) {
+  const df = new Map(), nl = tid.get('\n');
+  let line = '', n = 0;
+  const flush = () => { if (line) { n++; for (const w of new Set(words(line))) df.set(w, (df.get(w) || 0) + 1); } line = ''; };
+  for (const t of ids) { if (t === nl || t === 0) flush(); else line += vocab[t]; }
+  flush();
+  for (const [w, c] of df) idf.set(w, Math.log(n / c));
+  idfDefault = Math.log(n);
+}
+const wIdf = (w) => idf.get(w) ?? idfDefault;
+
+function convoContext(text) {
+  const lines = text.split('\n').filter((l) => l.trim());
+  const you = lines.filter((l) => l.startsWith('You:')), coda = lines.filter((l) => l.startsWith('Coda:') && l.length > 5);
+  const msg = (you[you.length - 1] || '').slice(4).trim();
+  return { msg, msgW: words(msg), recentW: new Set(words(lines.slice(-7, -1).join(' '))),
+    prevReplies: new Set(coda.map((l) => l.slice(5).trim().toLowerCase())) };
+}
+
+// 16 answer-free features of (conversation, candidate reply). The reranker only sees these.
+function features(c, ctx) {
+  const n = Math.max(c.ps.length, 1), lp = c.ps.map((p) => Math.log2(p));
+  const mean = lp.reduce((a, b) => a + b, 0) / n, min = lp.length ? Math.min(...lp) : -20;
+  const cw = words(c.text), cs = new Set(cw), ms = new Set(ctx.msgW);
+  let shared = 0, cTot = 0, mTot = 0;
+  for (const w of cs) { cTot += wIdf(w); if (ms.has(w)) shared += wIdf(w); }
+  for (const w of ms) mTot += wIdf(w);
+  let recent = 0; for (const w of cs) if (ctx.recentW.has(w) && !ms.has(w)) recent += wIdf(w);
+  const union = new Set([...cs, ...ms]).size || 1;
+  const tri = (a) => { const r = new Set(); for (let i = 0; i + 2 < a.length; i++) r.add(a.slice(i, i + 3).join(' ')); return r; };
+  const mt = tri(ctx.msgW), ct = tri(cw); let par = 0; for (const t of ct) if (mt.has(t)) par++;
+  const t = c.text, q = /\?\s*$/.test(ctx.msg) ? 1 : 0, ans = /^(yes|no|yeah|sure|ok|okay|of course|i|well|sorry|not)\b/i.test(t) ? 1 : 0;
+  return [mean / 10, min / 20, Math.log1p(n) / 4, shared / (cTot + mTot + 1) * 2, (cs.size ? [...cs].filter((w) => ms.has(w)).length / union : 0),
+    recent / (cTot + 1), ct.size ? par / ct.size : 0, q, ans, q * ans, /[.!?]["']?$/.test(t) ? 1 : 0, t.includes('?') ? 1 : 0,
+    cw.length ? 1 - cs.size / cw.length : 0, lp.filter((x) => x < -10).length / n, Math.log1p(ctx.msgW.length) / 4,
+    ctx.prevReplies.has(t.toLowerCase()) ? 1 : 0];
+}
+
+function rrScore(f) {
+  let s = rr.b2;
+  for (let i = 0; i < rr.w1.length; i++) {
+    let h = rr.b1[i]; const row = rr.w1[i];
+    for (let j = 0; j < f.length; j++) h += row[j] * f[j];
+    s += rr.w2[i] * Math.tanh(h);
+  }
+  return s;
+}
+
 const top = (P, k) => Array.from(P, (p, w) => [w, p]).sort((a, b) => b[1] - a[1]).slice(0, k).map(([w, p]) => [vocab[w], p]);
 
 self.onmessage = (e) => {
@@ -148,7 +234,8 @@ self.onmessage = (e) => {
       vocab = m.tok.vocab; V = vocab.length; split = new RegExp(m.tok.split, 'g');
       m.tok.merges.forEach(([a, b], i) => rank.set(a + '\u0000' + b, i));
       vocab.forEach((t, i) => tid.set(t, i));
-      const stats = build(new Uint16Array(m.ids));
+      const idsArr = new Uint16Array(m.ids), stats = build(idsArr);
+      buildIdf(idsArr);
       post({ type: 'ready', stats, tokens: m.ids.byteLength / 2, V, ms: Math.round(performance.now() - t0) });
     } else if (m.type === 'lambda') { LAMBDA = m.v;
     } else if (m.type === 'eval') {  // bits per byte on unseen dialogues, with and without the cache
@@ -161,37 +248,26 @@ self.onmessage = (e) => {
         }
       }
       post({ type: 'eval', kn: kn / m.bytes, coda: mix / m.bytes });
+    } else if (m.type === 'rerank') {
+      rr = m.weights;
     } else if (m.type === 'reply') {
-      // m.text is the whole conversation so far, ending with "Coda:"; the reply is sampled token by token until a newline.
-      const t0 = performance.now(), rand = rng(m.seed), hist = [0], cache = new Cache();
+      // m.text is the whole conversation so far, ending with "Coda:". Sample K candidate replies from the n-gram,
+      // let the 1K-parameter reranker pick one, then stream the winner's tokens.
+      const t0 = performance.now(), hist = [0], cache = new Cache();
       for (const y of encode(m.text)) { cache.add(hist, y); hist.push(y); }
-      const nl = tid.get('\n'), used = new Map(), first = top(predict(hist, cache), 8);
-      for (let step = 0; step < m.max; step++) {
-        let P = predict(hist, cache);
-        P[0] = 0;
-        if (step === 0) P[nl] = 0;
-        // LLM-style decoding: repetition penalty, temperature, then nucleus (top-p) sampling
-        const L = new Float64Array(V);
-        for (let w = 0; w < V; w++) L[w] = P[w] > 0 ? Math.log(P[w]) - (used.get(w) || 0) * m.penalty : -Infinity;
-        let y;
-        if (m.temp <= 0) { y = 0; for (let w = 1; w < V; w++) if (L[w] > L[y]) y = w; }
-        else {
-          let mx = -Infinity; for (let w = 0; w < V; w++) if (L[w] > mx) mx = L[w];
-          const order = [], q = new Float64Array(V); let sum = 0;
-          for (let w = 0; w < V; w++) { q[w] = Math.exp((L[w] - mx) / m.temp); sum += q[w]; }
-          for (let w = 0; w < V; w++) if (q[w] / sum > 1e-5) order.push(w);
-          order.sort((a, b) => q[b] - q[a]);
-          let acc = 0, keep = [];
-          for (const w of order) { keep.push(w); acc += q[w] / sum; if (acc >= m.topP) break; }
-          let tot = 0; for (const w of keep) tot += q[w];
-          let r = rand() * tot; y = keep[keep.length - 1];
-          for (const w of keep) { r -= q[w]; if (r <= 0) { y = w; break; } }
-        }
-        if (y === nl) break;
-        post({ type: 'token', id: m.id, text: vocab[y], p: P[y] });
-        cache.add(hist, y); hist.push(y); used.set(y, (used.get(y) || 0) + 1);
+      const first = top(predict(hist, cache), 8), K = m.k || 1, cands = [], seen = new Set();
+      for (let c = 0; c < K; c++) {
+        const r = sampleReply(hist, cache, rng(m.seed * 1000 + c), m);
+        const key = r.ids.join(',');
+        if (seen.has(key)) continue;
+        seen.add(key); cands.push(r);
       }
-      post({ type: 'done', id: m.id, ms: Math.round(performance.now() - t0), first, context: hist.length });
+      const ctx = convoContext(m.text);
+      for (const c of cands) { c.text = c.ids.map((t) => vocab[t]).join('').trim(); c.score = rr && K > 1 ? rrScore(features(c, ctx)) : 0; }
+      const order = cands.map((c, i) => i).sort((a, b) => cands[b].score - cands[a].score), best = cands[order[0]];
+      for (let i = 0; i < best.ids.length; i++) post({ type: 'token', id: m.id, text: vocab[best.ids[i]], p: best.ps[i] });
+      post({ type: 'done', id: m.id, ms: Math.round(performance.now() - t0), first, context: hist.length,
+        alts: order.map((i) => [cands[i].text, cands[i].score]) });
     }
   } catch (err) {
     post({ type: 'error', text: String(err && err.stack || err) });
