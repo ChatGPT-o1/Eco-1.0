@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Coda 0 Chat, template edition: a tiny model chooses one of a fixed set of reply templates.
+
+1. Every reply in DailyDialog is labelled with an intent by simple rules on the reply's own words (THANKS, BYE,
+   ASK_WHY, ...). Replies that match no rule are left out.
+2. The chooser sees only the incoming message, as features: which of a few cue words it contains (picked by counting, not
+   learned), a question mark, its length and is a softmax over the intents: params = inputs x intents + intents. Smaller budgets use
+   fewer cue words.
+3. Some templates have a {topic} slot, filled at reply time with the rarest word of the message.
+
+Trains several sizes, prints held-out accuracy for each, and writes chat/templates.json (the 1K model) for the page.
+  python3 -I chat/templates.py chat_docs.txt
+"""
+import json, os, re, sys, collections
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+# (intent, rule on the real reply, template). Rules are tried in order; the first match labels the reply.
+INTENTS = [
+    ("GREET", r"^(hi|hello|hey|good (morning|afternoon|evening))\b", "Hi! How are you?"),
+    ("FINE", r"^(i'm|i am) (fine|good|great|ok|okay|well|doing well)|^(fine|not bad|pretty good|very well)\b", "I'm fine, thanks. And you?"),
+    ("THANKS", r"^thank", "Thank you!"),
+    ("WELCOME", r"you're welcome|you are welcome|don't mention it|my pleasure|^not at all", "You're welcome."),
+    ("BYE", r"\b(bye|goodbye|see you)\b", "Bye! See you later."),
+    ("SORRY", r"^(oh, )?(i'm |i am )?sorry", "I'm sorry to hear that."),
+    ("CONGRATS", r"congratulations|good for you|i'm (so )?(glad|happy) (to hear|for you)", "Congratulations! I'm happy for you."),
+    ("GREAT", r"^(that )?(sounds|that's|that is) (good|great|wonderful|terrific|nice|fun)|good idea|great idea", "That sounds great!"),
+    ("WHAT_HAPPENED", r"what happened|what's wrong|what is wrong|what's the matter|what's the problem|what's up", "What's wrong? What happened?"),
+    ("REALLY", r"^really\b|what do you mean|are you serious|are you sure|^you're kidding", "Really? What do you mean?"),
+    ("WHY", r"^why\b|^how come", "Why do you say that?"),
+    ("DONT_KNOW", r"i don't know|no idea|i'm not sure|not sure", "I'm not sure, to be honest."),
+    ("HOPE", r"^i hope so|^i think so|^i guess so", "I think so."),
+    ("HERE", r"^(ok\.? |okay\.? )?here (you are|you go|it is)", "Here you are."),
+    ("LOVE_TO", r"^i'd (love|like) to|^i would (love|like) to|^that would be (nice|great)", "I'd love to."),
+    ("LETS", r"^let's|^why not\b|^how about", "Why not? Let's do it."),
+    ("PRICE", r"how much", "How much does it cost?"),
+    ("WHEN", r"^when\b|what time", "What time works for you?"),
+    ("WHERE", r"^where\b", "Where would you like to go?"),
+    ("HOW", r"^how (do|did|can|is|was|does|long|many)\b", "How did it go?"),
+    ("SURE", r"^(sure|of course|certainly|ok|okay|all right|alright|no problem)\b", "Sure, no problem."),
+    ("YES", r"^(yes|yeah|yep|right|that's right|exactly|i do|it is)\b", "Yes, that's right."),
+    ("NO", r"^(no|nope|not really|i don't think so)\b", "No, I don't think so."),
+    ("OPINION", r"^i think\b|^in my opinion|^i believe", "I think {topic} is a good idea."),
+    ("ASK_TOPIC", None, "What kind of {topic} do you mean?"),   # a question that reuses a word of the message
+    ("TELL_TOPIC", None, "Tell me more about {topic}."),        # a statement that reuses a word of the message
+    ("ASK_OTHER", r"\?$", "What do you think?"),
+]
+RULES = [(n, re.compile(r, re.I) if r else None) for n, r, _ in INTENTS]
+NAMES = [n for n, _, _ in INTENTS]
+WORD = re.compile(r"[a-z']+")
+
+
+def fnv(s):
+    h = 2166136261
+    for b in s.encode():
+        h = ((h ^ b) * 16777619) & 0xFFFFFFFF
+    return h
+
+
+def label(msg, reply, common):
+    r = reply.strip()
+    for name, rule in RULES:
+        if rule is not None:
+            if rule.search(r):
+                return name
+        else:
+            shared = {w for w in WORD.findall(r.lower()) if w not in common} & set(WORD.findall(msg.lower()))
+            if shared and (name == "ASK_TOPIC") == r.endswith("?"):
+                return name
+    return None
+
+
+def featurize(msg, cues):
+    """Input vector: one slot per cue word (present or not, chosen by counting, not learned), '?' flag, length.
+    The same code runs in the page."""
+    ws = set(WORD.findall(msg.lower()))
+    x = np.zeros(len(cues) + 2)
+    for i, c in enumerate(cues):
+        x[i] = 1.0 if c in ws else 0.0
+    x[-2] = 1.0 if msg.strip().endswith("?") else 0.0
+    x[-1] = min(len(ws), 30) / 10
+    return x
+
+
+def pick_cues(data, n):
+    """The n message words that tell the most about the reply's intent (mutual information), found by counting."""
+    K, N = len(NAMES), len(data)
+    py = collections.Counter(l for _, l in data)
+    df, joint = collections.Counter(), collections.Counter()
+    for m, l in data:
+        for w in set(WORD.findall(m.lower())):
+            df[w] += 1; joint[w, l] += 1
+    def mi(w):
+        s = 0.0
+        for l in NAMES:
+            for present in (1, 0):
+                c = joint[w, l] if present else py[l] - joint[w, l]
+                pw = df[w] / N if present else 1 - df[w] / N
+                if c > 0:
+                    s += c / N * np.log((c / N) / (pw * py[l] / N))
+        return s
+    return sorted((w for w in df if df[w] >= 30), key=mi, reverse=True)[:n]
+
+
+def train(X, y, K, epochs=60, lr=0.05, l2=1e-4, seed=0):
+    cw = len(y) / (K * np.maximum(np.bincount(y, minlength=K), 1))  # balance classes: catch-alls must not win by default
+    rng = np.random.default_rng(seed)
+    W, b = np.zeros((X.shape[1], K)), np.zeros(K)
+    mW, vW, mb, vb, t = 0 * W, 0 * W, 0 * b, 0 * b, 0
+    for _ in range(epochs):
+        for idx in np.array_split(rng.permutation(len(X)), max(1, len(X) // 256)):
+            z = X[idx] @ W + b
+            p = np.exp(z - z.max(1, keepdims=True)); p /= p.sum(1, keepdims=True)
+            p[np.arange(len(idx)), y[idx]] -= 1
+            p *= cw[y[idx]][:, None]
+            gW, gb = X[idx].T @ p / len(idx) + l2 * W, p.mean(0)
+            t += 1
+            for g, m, v, P in ((gW, mW, vW, W), (gb, mb, vb, b)):
+                m *= 0.9; m += 0.1 * g; v *= 0.999; v += 0.001 * g * g
+                P -= lr * (m / (1 - 0.9 ** t)) / (np.sqrt(v / (1 - 0.999 ** t)) + 1e-8)
+    return W, b
+
+
+def main():
+    docs = open(sys.argv[1], encoding="utf-8").read().split("\x00")
+    pairs = []
+    for d in docs:
+        lines = [l.split(": ", 1)[1] for l in d.split("\n") if ": " in l]
+        pairs += list(zip(lines, lines[1:]))
+    freq = collections.Counter(w for m, _ in pairs for w in WORD.findall(m.lower()))
+    common_ranked = [w for w, _ in freq.most_common(3000)]
+    common = set(common_ranked[:300])
+    data = [(m, label(m, r, common)) for m, r in pairs]
+    data = [(m, l) for m, l in data if l]
+    counts = collections.Counter(l for _, l in data)
+    print(f"{len(pairs):,} message/reply pairs, {len(data):,} labelled ({len(data) / len(pairs):.0%})")
+    print("  " + ", ".join(f"{n} {counts[n]}" for n in NAMES))
+    rng = np.random.default_rng(0)
+    order = rng.permutation(len(data))
+    cut = int(len(data) * 0.9)
+    y_all = np.array([NAMES.index(l) for _, l in data])
+    K = len(NAMES)
+    majority = np.bincount(y_all[order[:cut]], minlength=K).argmax()
+    te = order[cut:]
+    print(f"\nheld-out {len(te):,} pairs; always answering the most common intent ({NAMES[majority]}) is right "
+          f"{(y_all[te] == majority).mean():.1%}\n")
+    best = None
+    tr_data = [data[i] for i in order[:cut]]
+    for n_cues in (3, 8, 20, 33, 110, 360):
+        cues = pick_cues(tr_data, n_cues)
+        X = np.stack([featurize(m, cues) for m, _ in data])
+        W, b = train(X[order[:cut]], y_all[order[:cut]], K)
+        pred = (X[te] @ W + b)
+        top1 = (pred.argmax(1) == y_all[te]).mean()
+        top3 = (np.argsort(-pred, 1)[:, :3] == y_all[te][:, None]).any(1).mean()
+        bal = np.mean([(pred.argmax(1)[y_all[te] == k] == k).mean() for k in range(K) if (y_all[te] == k).any()])
+        params = W.size + b.size
+        print(f"  {params:6,} params ({n_cues:3d} cue words): top-1 {top1:.1%}, top-3 {top3:.1%}, per-intent average {bal:.1%}")
+        if n_cues == 33:
+            best = (cues, W, b, params, top1, top3, bal)
+    cues, W, b, params, top1, top3, bal = best
+    print("  cue words of the 1K model:", " ".join(cues))
+    out = {"intents": [{"name": n, "template": t} for n, _, t in INTENTS], "cues": cues,
+           "W": np.round(W, 5).tolist(), "b": np.round(b, 5).tolist(), "params": params,
+           "eval": {"top1": round(top1, 4), "top3": round(top3, 4), "balanced": round(float(bal), 4),
+                    "majority": round(float((y_all[te] == majority).mean()), 4), "chance_balanced": round(1 / K, 4)},
+           "common": common_ranked}
+    json.dump(out, open(os.path.join(HERE, "templates.json"), "w"), separators=(",", ":"))
+    print(f"\nwrote chat/templates.json: the {params:,}-parameter chooser")
+
+
+if __name__ == "__main__":
+    main()

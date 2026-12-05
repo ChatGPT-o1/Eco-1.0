@@ -43,104 +43,71 @@ details{margin-top:6px;font-size:12px;color:var(--mute)}summary{cursor:pointer}.
 <body>
 <header><div class="wrap">
   <h1>Coda 0 Chat</h1>
-  <p id="sub">An n-gram mix, no neural language model. Like an LLM it predicts the next token, but the probabilities come from counting, a 1,021-parameter reranker, beam search and a consensus vote only choose among the replies it writes, word classes judge grammar, and retrieval of similar past conversations only nudges topic words (dotted underline); it never quotes them, and may lend at most a 1-2 token opener. The counts come from 5.4 MB of everyday dialogue, done in your browser. Dialogues: DailyDialog (Li et al., 2017, CC BY-NC-SA 4.0).</p>
+  <p id="sub">Templates only. A tiny model reads your message and picks one of 27 reply templates; nothing else writes text.</p>
 </div></header>
-<div id="log" aria-live="polite"><div class="wrap" id="msgs"><p class="sys" id="status">Loading the dialogues…</p></div></div>
+<div id="log" aria-live="polite"><div class="wrap" id="msgs"><p class="sys" id="status">Loading the chooser…</p></div></div>
 <form id="f"><div class="wrap">
   <div class="row"><input id="in" type="text" placeholder="Say something…" autocomplete="off" disabled><button id="send" disabled>Send</button></div>
   <div class="opts">
-    <label>Temperature <input id="temp" type="range" min="0" max="1.2" step="0.1" value="0.7"><output id="tv">0.7</output></label>
-    <label>Top-p <input id="topp" type="range" min="0.5" max="1" step="0.05" value="0.9"><output id="pv">0.9</output></label>
-    <label><input id="pen" type="checkbox" checked> Repetition penalty</label>
-    <label><input id="hints" type="checkbox" checked> Retrieval hints</label>
-    <label><input id="rr" type="checkbox" checked> Reranker (1,021 params)</label>
-    <label><input id="many" type="checkbox" checked> 120 samples + beam + consensus</label>
-    <label><input id="open" type="checkbox" checked> Openers</label>
+    <label>Temperature <input id="temp" type="range" min="0" max="1.5" step="0.1" value="0"><output id="tv">0</output></label>
     <button type="button" class="reset" id="reset">New conversation</button>
   </div>
 </div></form>
 <script>
 const $ = (id) => document.getElementById(id);
-let worker, transcript = '', seed = 1, busy = false, cur = null, reqId = 0;
+let M = null, seed = 1;
+const WORD = /[a-z']+/g;
+
+function features(msg) {  // must match chat/templates.py featurize()
+  const ws = new Set(msg.toLowerCase().match(WORD) || []);
+  const x = M.cues.map((c) => (ws.has(c) ? 1 : 0));
+  x.push(/\?\s*$/.test(msg) ? 1 : 0, Math.min(ws.size, 30) / 10);
+  return x;
+}
+function choose(msg) {
+  const x = features(msg), K = M.b.length, z = M.b.slice();
+  for (let i = 0; i < x.length; i++) if (x[i]) for (let k = 0; k < K; k++) z[k] += x[i] * M.W[i][k];
+  const mx = Math.max(...z), e = z.map((v) => Math.exp(v - mx)), s = e.reduce((a, b) => a + b, 0);
+  return e.map((v) => v / s);
+}
+function topic(msg) {  // the rarest word of the message fills {topic}
+  const rank = (w) => { const i = M.rank.get(w); return i === undefined ? 1e9 : i; };
+  const ws = (msg.toLowerCase().match(WORD) || []).filter((w) => w.length > 2 && rank(w) >= 300);
+  return ws.sort((a, b) => rank(b) - rank(a))[0] || 'that';
+}
+function rand() { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }
 
 function add(cls, text) {
-  const d = document.createElement('div');
-  d.className = 'msg ' + cls; d.textContent = text;
-  $('msgs').append(d); $('log').scrollTop = $('log').scrollHeight;
-  return d;
+  const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text;
+  $('msgs').append(d); $('log').scrollTop = $('log').scrollHeight; return d;
 }
 
-function send(e) {
+$('f').addEventListener('submit', (e) => {
   e.preventDefault();
-  const text = $('in').value.trim().replace(/\s+/g, ' ');
-  if (!text || busy) return;
-  $('in').value = ''; add('you', text);
-  transcript += 'You: ' + text + '\nCoda:';
-  busy = true; $('send').disabled = true;
-  cur = { el: add('coda', ''), text: '', n: 0, logp: 0 };
-  worker.postMessage({ type: 'reply', id: ++reqId, text: transcript.slice(-2000), seed: seed++, max: 60,
-    temp: Number($('temp').value), topP: Number($('topp').value), penalty: $('pen').checked ? 0.7 : 0, k: $('many').checked ? 120 : $('rr').checked ? 12 : 1, rerank: $('rr').checked, hints: $('hints').checked,
-    beam: $('many').checked, mbr: $('many').checked && $('rr').checked, openers: $('open').checked && $('hints').checked });
-}
-
-function onToken(m) {
-  const s = document.createElement('span');
-  s.className = 'tok' + (m.p < 0.01 ? ' vlo' : m.p < 0.1 ? ' lo' : '') + (m.nudged ? ' nudged' : '');
-  s.textContent = cur.text ? m.text : m.text.replace(/^ /, '');
-  s.title = `token ${JSON.stringify(m.text)}: p = ${(m.p * 100).toFixed(1)}%` + (m.nudged ? ' (boosted by a retrieval hint)' : '');
-  cur.el.append(s); cur.text += m.text; cur.n++; cur.logp += Math.log2(m.p);
-  $('log').scrollTop = $('log').scrollHeight;
-}
-
-function onDone(m) {
-  if (!cur.text) cur.el.textContent = '…';
-  transcript += cur.text + '\n';
+  const msg = $('in').value.trim();
+  if (!msg) return;
+  $('in').value = ''; add('you', msg);
+  const P = choose(msg), T = Number($('temp').value);
+  const order = P.map((p, k) => k).sort((a, b) => P[b] - P[a]);
+  let k = order[0];
+  if (T > 0) {
+    const q = P.map((p) => Math.pow(p, 1 / T)), s = q.reduce((a, b) => a + b, 0);
+    let r = rand() * s; for (let i = 0; i < q.length; i++) { r -= q[i]; if (r <= 0) { k = i; break; } }
+  }
+  const el = add('coda', M.intents[k].template.replace('{topic}', topic(msg)));
   const meta = document.createElement('small');
-  meta.textContent = `${cur.n} tokens in ${m.ms} ms · reading ${m.context} tokens of context · first-token candidates:`;
-  const c = document.createElement('div'); c.className = 'cands';
-  for (const [t, p] of m.first) { const s = document.createElement('span'); s.textContent = `${JSON.stringify(t)} ${(p * 100).toFixed(0)}%`; c.append(s); }
-  meta.append(c); cur.el.append(meta);
-  if (m.hint) {
-    const d = document.createElement('details'), sm = document.createElement('summary');
-    sm.textContent = 'Retrieval hints (never quoted)'; d.append(sm);
-    const w = document.createElement('div'); w.className = 'alt'; w.textContent = 'boosted words: ' + (m.hint.words.join(', ') || 'none'); d.append(w);
-    for (const [t, sim] of m.hint.matches) { const r = document.createElement('div'); r.className = 'alt'; r.textContent = `similar past reply (${sim.toFixed(2)}): ${t}`; d.append(r); }
-    cur.el.append(d);
-  }
-  if (m.alts.length > 1) {
-    const d = document.createElement('details'), sm = document.createElement('summary');
-    sm.textContent = `Picked 1 of ${m.n} candidates (top 15 shown)`; d.append(sm);
-    for (const [t, sc, src] of m.alts) { const r = document.createElement('div'); r.className = 'alt'; r.textContent = `${sc.toFixed(2)} ${src.padEnd(6)} ${t}`; d.append(r); }
-    cur.el.append(d);
-  }
-  busy = false; $('send').disabled = false; $('in').focus();
-  $('log').scrollTop = $('log').scrollHeight;
-}
-
-$('f').addEventListener('submit', send);
+  meta.textContent = order.slice(0, 3).map((i) => `${M.intents[i].name} ${(P[i] * 100).toFixed(0)}%`).join(' · ');
+  el.append(meta);
+});
 $('temp').addEventListener('input', () => { $('tv').textContent = $('temp').value; });
-$('topp').addEventListener('input', () => { $('pv').textContent = $('topp').value; });
-$('reset').addEventListener('click', () => { transcript = ''; $('msgs').replaceChildren(); add('sys', 'New conversation.').className = 'sys'; $('in').focus(); });
+$('reset').addEventListener('click', () => { $('msgs').replaceChildren(); add('sys', 'New conversation.').className = 'sys'; $('in').focus(); });
 
-(async () => {
-  try {
-    const [ids, tok, rr] = await Promise.all([fetch('tokens.b64.txt').then((r) => r.text()).then((t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0)).buffer), fetch('tokens.json').then((r) => r.json()), fetch('rerank.json').then((r) => r.json())]);
-    $('status').textContent = 'Counting…';
-    worker = new Worker('tworker.js');
-    worker.onmessage = (e) => {
-      const m = e.data;
-      if (m.type === 'progress') $('status').textContent = m.text + '…';
-      else if (m.type === 'ready') {
-        $('status').textContent = `Ready: ${m.tokens.toLocaleString('en-US')} tokens counted (vocabulary ${m.V.toLocaleString('en-US')}) in ${(m.ms / 1000).toFixed(1)} s. Say hello. Hover a word to see its probability; tinted words were unlikely picks.`;
-        $('in').disabled = $('send').disabled = false; $('in').focus();
-      } else if (m.type === 'token' && m.id === reqId) onToken(m);
-      else if (m.type === 'done' && m.id === reqId) onDone(m);
-      else if (m.type === 'error') $('status').textContent = 'Model error: ' + m.text;
-    };
-    worker.postMessage({ type: 'rerank', weights: rr });
-    worker.postMessage({ type: 'build', ids, tok: { vocab: tok.vocab, merges: tok.merges, split: tok.split, classes: tok.classes } }, [ids]);
-  } catch (err) { $('status').textContent = 'Could not load the model (' + err.message + '). Reload to try again.'; }
-})();
+fetch('templates.json').then((r) => r.json()).then((j) => {
+  M = j; M.rank = new Map(j.common.map((w, i) => [w, i]));
+  $('sub').textContent = `Templates only. A ${j.params}-parameter model reads which of ${j.cues.length} cue words your message contains and picks one of ${j.intents.length} reply templates; nothing else writes text. On held-out conversations it picks the intent the real person used ${(j.eval.balanced * 100).toFixed(0)}% of the time averaged over intents (chance ${(j.eval.chance_balanced * 100).toFixed(0)}%), and has it in its top 3 ${(j.eval.top3 * 100).toFixed(0)}% of the time. Trained on DailyDialog (Li et al., 2017, CC BY-NC-SA 4.0).`;
+  $('status').textContent = 'Ready. Say hello. Under each reply: the model\'s top 3 intents.';
+  $('in').disabled = $('send').disabled = false; $('in').focus();
+}).catch((err) => { $('status').textContent = 'Could not load the model (' + err.message + ').'; });
 </script>
 </body>
 </html>
