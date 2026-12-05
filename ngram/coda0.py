@@ -208,11 +208,12 @@ class Gate(nn.Module):
         self.hid = nn.Linear(CTX * emb + n_feats, hidden)
         self.out = nn.Linear(hidden, n_comp)
 
-    def forward(self, ctx, feats, P, use):
+    def weights(self, ctx, feats, use):
         h = torch.tanh(self.hid(torch.cat([self.emb(ctx).flatten(1), feats], 1)))
-        logits = self.out(h).masked_fill(~use, float("-inf"))
-        w = F.softmax(logits, 1).double()
-        return -torch.log2((w * P).sum(1))
+        return F.softmax(self.out(h).masked_fill(~use, float("-inf")), 1).double()
+
+    def forward(self, ctx, feats, P, use):
+        return -torch.log2((self.weights(ctx, feats, use) * P).sum(1))
 
 
 def train_gate(tr, te, use, epochs, seed=0):
@@ -227,7 +228,8 @@ def train_gate(tr, te, use, epochs, seed=0):
             loss = gate(tr[2][idx], tr[1][idx], tr[0][idx], use).mean()
             opt.zero_grad(); loss.backward(); opt.step()
     with torch.no_grad():
-        return gate(te[2], te[1], te[0], use).mean().item(), sum(p.numel() for p in gate.parameters())
+        bits = gate(te[2], te[1], te[0], use).mean().item() if te is not None else float("nan")
+    return bits, sum(p.numel() for p in gate.parameters()), gate
 
 
 def main():
@@ -290,7 +292,7 @@ def main():
                     ("  + 16/32-byte matches", mask(cache=True, match=idx_match)),
                     ("  + code-aware contexts", mask(cache=True, match=short, code=True)),
                     ("Coda 0: all components", mask(cache=True, match=idx_match, code=True))):
-        bits, params = train_gate(tr, te, m, a.epochs)
+        bits, params, _ = train_gate(tr, te, m, a.epochs)
         rows.append((name, bits, params))
         log(f"{name}: {bits:.4f}")
 
