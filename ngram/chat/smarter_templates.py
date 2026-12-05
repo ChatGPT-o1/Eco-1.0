@@ -17,7 +17,8 @@ sentence parts, each part's template among the top T):
 
 Templates always come from the corpus's own training replies. With EXTRA=<path to SODA text>, the word kinds and the
 filler also learn from ~1.7M turns of extra conversations in a slice of that file no test reads (chat/word_kinds.py).
-  KINDS_FROM=old|new (default new), KINDS (default 200), EPOCHS (default 3), MAX_EX (most slot words per level)
+  KINDS_FROM=old|new (default new), KINDS (default 200), EPOCHS (default 3), MAX_EX (most slot words per level),
+  FINETUNE (passes over the corpus's own slot words after the mixed ones), SKIP_BASE=1, THREADS
   EXTRA=soda_docs.txt python3 -I chat/smarter_templates.py dailydialog chat_docs.txt [soda10k soda_docs.txt 10000]
 """
 import collections, os, re, sys
@@ -33,8 +34,11 @@ T_GRID = (300, 3000, 10000)
 KINDS = int(os.environ.get("KINDS", 200))
 KINDS_FROM = os.environ.get("KINDS_FROM", "new")
 EXTRA = os.environ.get("EXTRA")
-EPOCHS = int(os.environ.get("EPOCHS", 3))
+EPOCHS = int(os.environ.get("EPOCHS", 3))  # passes over corpus + extra slot words
+FINETUNE = int(os.environ.get("FINETUNE", 0))  # then passes over the corpus's own slot words only
 MAX_EX = int(os.environ.get("MAX_EX", 4_000_000))
+SKIP_BASE = os.environ.get("SKIP_BASE") == "1"  # skip the plain and copy-only rows
+THREADS = int(os.environ.get("THREADS", 4))
 SIM = 0.5
 MSG_V = 3000
 COPY, OOV = "xcopyx", "xunknownx"
@@ -162,13 +166,15 @@ def run(name, convs, extra):
         f = Filler(MSG_V, len(nbs) + 1, KINDS, len(words_all))
         opt = torch.optim.Adam(f.parameters(), lr=2e-3)
         bs = 2048
-        for ep in range(EPOCHS):
-            perm = np.random.default_rng(ep).permutation(len(ex))
+        for ep in range(EPOCHS + FINETUNE):
+            data = ex if ep < EPOCHS else ex_c[N]  # finishing passes: the corpus's own replies only
+            perm = np.random.default_rng(ep).permutation(len(data))
             for b in range(0, len(perm), bs):
-                e = ex[perm[b:b + bs]]
+                e = data[perm[b:b + bs]]
                 i, o = bag_batch(e[:, 0]); t = torch.from_numpy(e)
                 loss = torch.nn.functional.cross_entropy(logits(f, i, o, t[:, 1], t[:, 2], t[:, 3], allowed), t[:, 4])
                 opt.zero_grad(); loss.backward(); opt.step()
+            log(f"{name}: filler for {N:,} literal words, pass {ep + 1}/{EPOCHS + FINETUNE} done ({len(data):,} slot words)")
         return f, len(ex)
     def picks(f, jobs, allowed):  # jobs: (message, kind, left, right)
         out = []
@@ -195,7 +201,7 @@ def run(name, convs, extra):
     print(f"\n  {name}: share of held-out replies that can be produced (parts of up to 3 sentences; copy slots from the conversation)")
     print(f"    {'':>28s} {'slots/reply':>11s} {'slot word right':>15s}" +
           "".join(f"{'T ' + format(T, ',') + ': shell':>18s}{'exact':>7s}{'built':>7s}" for T in T_GRID))
-    rows = [("plain (no slots)", None, False), ("copy slots only", 150, False)]
+    rows = [] if SKIP_BASE else [("plain (no slots)", None, False), ("copy slots only", 150, False)]
     rows += [(f"copy + typed, {N:,} literal", N, True) for N in LITERAL_N]
     for label, n_lit, typed in rows:
         def units(data, test):
@@ -247,7 +253,7 @@ def run(name, convs, extra):
         for T in T_GRID:
             shell = worst < T
             row += f"{shell.mean():18.1%}{(shell & exact).mean():7.1%}{(shell & built_ok).mean():7.1%}"
-        print(row + f"   ({n_groups:,} groups{'' if f is None else f'; filler {f.n_par:,} params, trained on {n_ex:,} slot words x {EPOCHS}'})", flush=True)
+        print(row + f"   ({n_groups:,} groups{'' if f is None else f'; filler {f.n_par:,} params, {n_ex:,} slot words x {EPOCHS}' + (f', then corpus only x {FINETUNE}' if FINETUNE else '')})", flush=True)
         if n_lit == 300:
             pretty = lambda x: re.sub(r"xk([a-j]+)x", lambda mm: "{kind " + "".join(str(ord(c) - 97) for c in mm.group(1)) + "}", x).replace(COPY, "{copy}")
             print("      largest templates at 300 literal words: " + " | ".join(pretty(g.example[r]) for r in range(14)))
@@ -260,7 +266,7 @@ def run(name, convs, extra):
 
 
 def main():
-    torch.set_num_threads(4)
+    torch.set_num_threads(THREADS)
     extra = word_kinds.extra_convs(EXTRA) if EXTRA else []
     a = sys.argv[1:]
     while a:
