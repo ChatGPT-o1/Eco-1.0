@@ -119,7 +119,9 @@ const tplText = (t) => t.p.map((p) => typeof p === 'string' ? p : p.c ? '{copied
 
 function reply(msg) {
   const ids = msgIds(msg), z = choose(ids), cw = copyWords();
-  const usable = (t) => (cw.length || !M.templates[t].p.some((p) => p.c)) && !recent.includes(t);
+  // skip: templates needing a copied word when there is none, the last few used, and the few that state a number
+  // (a number is new information the template cannot know, so it would always say the same one)
+  const usable = (t) => (cw.length || !M.templates[t].p.some((p) => p.c)) && !recent.includes(t) && !M.hasNum[t];
   const order = z.map((v, t) => t).filter(usable).sort((a, b) => z[b] - z[a]);
   const mx = z[order[0]], top = order.slice(0, 20), T = Number($('temp').value);
   const p = top.map((t) => Math.exp((z[t] - mx) / Math.max(T, 1e-3)));
@@ -178,8 +180,9 @@ $('f').addEventListener('submit', (e) => {
 $('temp').addEventListener('input', () => { $('tv').textContent = $('temp').value; });
 $('reset').addEventListener('click', () => { turns = []; recent = []; $('msgs').replaceChildren(); add('sys', 'New conversation.').className = 'sys'; $('in').focus(); });
 
-Promise.all([fetch('model.json').then((r) => r.json()), fetch('model.bin').then((r) => r.arrayBuffer())]).then(([j, buf]) => {
+Promise.all([fetch('model.json').then((r) => r.json()), fetch('model.b64.txt').then((r) => r.text()).then((t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0)).buffer)]).then(([j, buf]) => {
   M = j;
+  M.hasNum = j.templates.map((t) => t.p.some((p) => typeof p === 'string' && /\d/.test(p)));
   const scales = new Float32Array(buf, 0, j.n_scales), q8 = new Int8Array(buf, j.n_scales * 4);
   for (const [name, m] of Object.entries(j.mats)) W[name] = mat(buf, scales, q8, m);
   j.vocab.forEach((w, i) => rankOf.set(w, i));
