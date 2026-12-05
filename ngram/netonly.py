@@ -28,10 +28,12 @@ class ETA:
 
     def stage(self, name, total):
         self.name, self.total, self.done, self.rate, self.t0, self.last = name, total, 0, None, time.time(), 0.0
+        self.last_t, self.last_done = self.t0, 0
 
     def pause(self, seconds):
         """Exclude time spent outside the stage's own work (e.g. evaluation) from its rate."""
         self.t0 += seconds
+        self.last_t += seconds
 
     def step(self, n=1):
         self.done += n
@@ -39,8 +41,13 @@ class ETA:
         now = time.time()
         if now - self.last < 2 and self.done < self.total:
             return
-        per = (now - self.t0) / self.done
-        self.rate = per if self.rate is None else 0.7 * self.rate + 0.3 * per
+        # rate from the steps since the last update, so one-off costs (compiling, first batches) fade out
+        if self.rate is None:
+            per = (now - self.t0) / self.done
+        else:
+            per = (now - self.last_t) / max(1, self.done - self.last_done)
+        self.rate = per if self.rate is None else 0.5 * self.rate + 0.5 * per
+        self.last_t, self.last_done = now, self.done
         left = self.rate * (self.total - self.done)
         run_left = self.rate * (self.run_total - self.run_done)
         print(f"\r  {self.name}: {self.done / self.total:6.1%}  {self.rate * 1000:6.2f} ms/step  "
