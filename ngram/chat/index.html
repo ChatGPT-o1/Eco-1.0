@@ -58,9 +58,11 @@ const $ = (id) => document.getElementById(id);
 let M = null, seed = 1;
 const WORD = /[a-z']+/g;
 
-function features(msg) {  // must match chat/templates.py featurize()
-  const ws = new Set(msg.toLowerCase().match(WORD) || []);
-  const x = M.cues.map((c) => (ws.has(c) ? 1 : 0));
+function features(msg) {  // must match chat/templates.py featurize_groups()
+  const ws = new Set(msg.toLowerCase().match(WORD) || []), x = new Array(M.n_groups).fill(0);
+  for (const w of ws) { const g = M.groups[w]; if (g !== undefined) x[g]++; }
+  for (let g = 0; g < M.n_groups; g++) x[g] = Math.min(x[g], 3) / 2;
+  for (const c of M.cues) x.push(ws.has(c) ? 1 : 0);
   x.push(/\?\s*$/.test(msg) ? 1 : 0, Math.min(ws.size, 30) / 10);
   return x;
 }
@@ -104,7 +106,7 @@ $('reset').addEventListener('click', () => { $('msgs').replaceChildren(); add('s
 
 fetch('templates.json').then((r) => r.json()).then((j) => {
   M = j; M.rank = new Map(j.common.map((w, i) => [w, i]));
-  $('sub').textContent = `Templates only. A ${j.params}-parameter model reads which of ${j.cues.length} cue words your message contains and picks one of ${j.intents.length} reply templates; nothing else writes text. On held-out conversations it picks the intent the real person used ${(j.eval.balanced * 100).toFixed(0)}% of the time averaged over intents (chance ${(j.eval.chance_balanced * 100).toFixed(0)}%), and has it in its top 3 ${(j.eval.top3 * 100).toFixed(0)}% of the time. Trained on DailyDialog (Li et al., 2017, CC BY-NC-SA 4.0).`;
+  $('sub').textContent = `Templates only. A ${j.params}-parameter model reads your message through ${j.n_groups} word groups (built by counting which replies follow which words, covering ${Object.keys(j.groups).length.toLocaleString('en-US')} words) and ${j.cues.length} cue words and picks one of ${j.intents.length} reply templates; nothing else writes text. On held-out conversations it picks the intent the real person used ${(j.eval.balanced * 100).toFixed(0)}% of the time averaged over intents (chance ${(j.eval.chance_balanced * 100).toFixed(0)}%), and has it in its top 3 ${(j.eval.top3 * 100).toFixed(0)}% of the time. Trained on DailyDialog (Li et al., 2017, CC BY-NC-SA 4.0).`;
   $('status').textContent = 'Ready. Say hello. Under each reply: the model\'s top 3 intents.';
   $('in').disabled = $('send').disabled = false; $('in').focus();
 }).catch((err) => { $('status').textContent = 'Could not load the model (' + err.message + ').'; });

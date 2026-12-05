@@ -83,6 +83,44 @@ def featurize(msg, cues):
     return x
 
 
+def profile_groups(data, n_groups, min_count=5, seed=0):
+    """Word groups by counting: each word's profile is how much each reply intent becomes more or less likely after
+    a message containing it; k-means groups words with similar profiles. Not learned, so they cost no parameters."""
+    K = len(NAMES)
+    cnt = collections.Counter(w for m, _ in data for w in set(WORD.findall(m.lower())))
+    vocab = [w for w, c in cnt.items() if c >= min_count]
+    vid = {w: i for i, w in enumerate(vocab)}
+    M, prior = np.zeros((len(vocab), K)), np.zeros(K)
+    for m, l in data:
+        k = NAMES.index(l); prior[k] += 1
+        for w in set(WORD.findall(m.lower())):
+            if w in vid: M[vid[w], k] += 1
+    prior /= prior.sum()
+    M = np.log((M + 5 * prior) / (M.sum(1, keepdims=True) + 5) / prior)
+    rng = np.random.default_rng(seed)
+    C = M[rng.choice(len(M), n_groups, replace=False)]
+    for _ in range(40):
+        a = ((M[:, None, :] - C[None]) ** 2).sum(2).argmin(1)
+        for g in range(n_groups):
+            if (a == g).any(): C[g] = M[a == g].mean(0)
+    return {w: int(a[vid[w]]) for w in vocab}
+
+
+def featurize_groups(msg, groups, n_groups, cues):
+    """Input vector: how many message words fall in each group (capped), cue words present, '?' flag, length.
+    The same code runs in the page."""
+    ws = set(WORD.findall(msg.lower()))
+    x = np.zeros(n_groups + len(cues) + 2)
+    for w in ws:
+        if w in groups: x[groups[w]] += 1
+    x[:n_groups] = np.minimum(x[:n_groups], 3) / 2
+    for i, c in enumerate(cues):
+        x[n_groups + i] = 1.0 if c in ws else 0.0
+    x[-2] = 1.0 if msg.strip().endswith("?") else 0.0
+    x[-1] = min(len(ws), 30) / 10
+    return x
+
+
 def pick_cues(data, n):
     """The n message words that tell the most about the reply's intent (mutual information), found by counting."""
     K, N = len(NAMES), len(data)
@@ -160,8 +198,21 @@ def main():
         if n_cues == 33:
             best = (cues, W, b, params, top1, top3, bal)
     cues, W, b, params, top1, top3, bal = best
+    print("\nword groups (counted reply profiles) + cue words:")
+    for n_groups, n_cues in ((17, 16), (108, 0)):
+        groups, gcues = profile_groups(tr_data, n_groups), pick_cues(tr_data, n_cues)
+        X = np.stack([featurize_groups(m, groups, n_groups, gcues) for m, _ in data])
+        Wg, bg = train(X[order[:cut]], y_all[order[:cut]], K)
+        pred = X[te] @ Wg + bg
+        g1 = (pred.argmax(1) == y_all[te]).mean()
+        g3 = (np.argsort(-pred, 1)[:, :3] == y_all[te][:, None]).any(1).mean()
+        gb = np.mean([(pred.argmax(1)[y_all[te] == k] == k).mean() for k in range(K) if (y_all[te] == k).any()])
+        print(f"  {Wg.size + bg.size:6,} params ({n_groups} groups + {n_cues} cue words): top-1 {g1:.1%}, top-3 {g3:.1%}, per-intent average {gb:.1%}")
+        if n_groups == 17:  # the shipped model: same 972-parameter budget as 33 cue words, better on every measure
+            cues, W, b, params, top1, top3, bal = gcues, Wg, bg, Wg.size + bg.size, g1, g3, gb
+            ship_groups, ship_n = groups, n_groups
     print("  cue words of the 1K model:", " ".join(cues))
-    out = {"intents": [{"name": n, "template": t} for n, _, t in INTENTS], "cues": cues,
+    out = {"intents": [{"name": n, "template": t} for n, _, t in INTENTS], "cues": cues, "groups": ship_groups, "n_groups": ship_n,
            "W": np.round(W, 5).tolist(), "b": np.round(b, 5).tolist(), "params": params,
            "eval": {"top1": round(top1, 4), "top3": round(top3, 4), "balanced": round(float(bal), 4),
                     "majority": round(float((y_all[te] == majority).mean()), 4), "chance_balanced": round(1 / K, 4)},
