@@ -177,6 +177,8 @@ def main():
         idx = [j for j in rng.permutation(len(convs)) if convs[j][0] == a]
         held |= set(idx[: max(1, len(idx) * 15 // 100)])
     tr_convs = [c for i, (_, c) in enumerate(convs) if i not in held]
+    frac = float(os.environ.get("TRAIN_FRAC", 1))  # learning curves: the chooser learns from part of the training conversations
+    tr_part = [tr_convs[i] for i in sorted(np.random.default_rng(1).permutation(len(tr_convs))[: int(len(tr_convs) * frac)])]
     te_convs = [c for i, (_, c) in enumerate(convs) if i in held]
     print(f"{raw:,} conversations from {len(agents)} agents, {len(convs):,} after removing exact duplicates; "
           f"{len(tr_convs):,} train, {len(te_convs):,} held out")
@@ -209,7 +211,7 @@ def main():
                 out.append((prev, c[k], y))
                 prev = y if y is not None else "OTHER"
         return out
-    tr_all, te_all = pairs(tr_convs), pairs(te_convs)
+    tr_all, te_all = pairs(tr_part), pairs(te_convs)  # the templates come from all training conversations either way
     train = [p for p in tr_all if p[2] is not None]
     test = [p for p in te_all if p[2] is not None]
     cover_tr, cover_te = len(train) / len(tr_all), len(test) / len(te_all)
@@ -230,6 +232,18 @@ def main():
     ceiling = sum(cnt.most_common(1)[0][1] for cnt in multi) / max(1, sum(sum(cnt.values()) for cnt in multi))
     print(f"ceiling: a message repeated in training (same words, same context) gets its most common template "
           f"{ceiling:.0%} of the time ({sum(sum(c.values()) for c in multi):,} replies)")
+    by_agent = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
+    for i, (a, c) in enumerate(convs):
+        if i not in held:
+            for prev, m, y in pairs([c]):
+                if y is not None:
+                    by_agent[prev, " ".join(sorted(words(m)))][a][y] += 1
+    def agree(groups):
+        groups = [g for g in groups if sum(g.values()) > 1]
+        return sum(g.most_common(1)[0][1] for g in groups) / max(1, sum(sum(g.values()) for g in groups))
+    within = agree(cnt for d in by_agent.values() for cnt in d.values())
+    across = agree(sum(d.values(), collections.Counter()) for d in by_agent.values() if len(d) > 1)
+    print(f"  the same message gets the same template {within:.0%} of the time within one agent, {across:.0%} across agents")
 
     def report(name, pred_scores=None, pred=None, params=""):
         if pred is None:

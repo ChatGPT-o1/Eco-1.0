@@ -89,7 +89,7 @@ def profile_groups(data, n_groups, min_count=5, seed=0, names=None):
     names = names or NAMES
     K = len(names)
     cnt = collections.Counter(w for m, _ in data for w in set(WORD.findall(m.lower())))
-    vocab = [w for w, c in cnt.items() if c >= min_count]
+    vocab = sorted(w for w, c in cnt.items() if c >= min_count)  # sorted: the same groups on every run
     vid = {w: i for i, w in enumerate(vocab)}
     M, prior = np.zeros((len(vocab), K)), np.zeros(K)
     for m, l in data:
@@ -140,7 +140,7 @@ def pick_cues(data, n, names=None, min_df=30):
                 if c > 0:
                     s += c / N * np.log((c / N) / (pw * py[l] / N))
         return s
-    return sorted((w for w in df if df[w] >= min_df), key=mi, reverse=True)[:n]
+    return sorted((w for w in sorted(df) if df[w] >= min_df), key=mi, reverse=True)[:n]
 
 
 def train(X, y, K, epochs=60, lr=0.05, l2=1e-4, seed=0):
