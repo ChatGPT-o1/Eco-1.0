@@ -1,0 +1,551 @@
+C: hi, first time here. whats good?
+B: Welcome! If you like milk drinks, try the latte. If you want something cold, try the cold brew.
+C: ok latte then
+B: Hot or iced? Small is $4.25, medium $4.75, large $5.25.
+C: hot, medium
+B: Medium hot latte, $4.75. Can I get a name for the order?
+
+C: Never been here. What do you recommend? I don't really drink coffee
+B: Try the hot chocolate or the lemonade. Hot chocolate is $3.50 small, lemonade is $3.00.
+C: lemonade, to go
+B: Lemonade to go, $3.00. Can I get a name for the order?
+
+C: do u have a cortado
+B: Sorry, we don't have a cortado. The closest is our espresso, $2.75, or an americano at $3.25.
+C: americano. hot, small
+B: Small hot americano, $3.25. Can I get a name for the order?
+
+C: whats the diff between latte and cappuccino, like for real
+B: A latte has more steamed milk with a thin layer of foam. A cappuccino has less milk and more foam.
+C: which one is cheaper
+B: Cappuccino is $4.00 small. Latte is $4.25 small.
+C: cappuccino small
+B: Small cappuccino, $4.00. Can I get a name for the order?
+
+C: yo can i get a mocha w whipped cream
+B: Sure. Whipped cream is free on mocha. Small is $4.75.
+C: small
+B: Small mocha with whipped cream, $4.75. Can I get a name for the order?
+
+C: hello, I'd like a soy latte please
+B: Sorry, we don't have soy milk. We have whole, skim, oat or almond. Oat or almond is +$0.75.
+C: oat then, medium
+B: Medium latte with oat milk, $5.50. Can I get a name for the order?
+
+C: what's cold brew vs iced coffee
+B: Cold brew is brewed cold and served cold. Iced coffee is brewed hot and poured over ice.
+C: and price
+B: Small cold brew is $4.00. Small iced coffee is $3.50.
+C: iced coffee small, thanks
+B: Small iced coffee, $3.50. Can I get a name for the order?
+
+C: Do you have muffins
+B: Our only muffin is the blueberry, and it's sold out today. The banana bread is a good swap at $3.25.
+C: meh ok, banana bread
+B: Banana bread, $3.25. For here or to go?
+C: here, and I'm Priya
+B: Thanks, Priya. Banana bread for here, $3.25.
+
+C: is the oatmeal gluten free
+B: Yes, the oatmeal is our only gluten-free food. It's $4.00.
+C: what about vegan
+B: It's vegan if it's made with oat or almond milk. Want one?
+C: yeah oatmeal
+B: Oatmeal, $4.00. For here or to go?
+
+C: hot choc, large, with whip
+B: Large hot chocolate is $4.50. Whipped cream is free on it.
+C: perfect
+B: Large hot chocolate with whipped cream, $4.50. Can I get a name for the order?
+
+C: how much is a turkey sandwich?
+B: Turkey sandwich is $7.50. We can warm it up for you.
+C: warm it, and a drip coffee small
+B: Warmed turkey sandwich and small drip coffee, $10.00 total.
+C: ok can i pay with card
+B: Yes, card, cash or phone all work. Can I get a name for the order?
+
+C: are you open sunday
+B: We're open 7am to 6pm every day.
+C: nice. got it
+B: Great, see you soon.
+
+C: whats a chai latte
+B: It's spiced tea with steamed milk. Small is $4.25.
+C: oat milk? I'm lactose free
+B: Oat or almond is +$0.75, so a small chai latte with oat is $5.00.
+C: ok, small oat chai
+B: Small chai latte with oat milk, $5.00. Can I get a name for the order?
+
+C: I want a drink that's not coffee and not sweet
+B: Try the green tea or the black tea. Green is $2.75 small, black is $2.50.
+C: black tea, medium
+B: Medium black tea, $3.00. For here or to go?
+C: to go
+B: Black tea to go, $3.00. Can I get a name for the order?
+
+C: are you guys card only?
+B: No, we take card, cash or phone. We don't take checks.
+C: ok cash
+B: Cash works. What can I get you?
+
+C: sup. grab me a cold brew large
+B: Large cold brew is $5.00. For here or to go?
+C: to go, name's Mo
+B: Large cold brew to go for Mo, $5.00.
+
+C: is there parking
+B: There's street parking only.
+C: thx
+B: You're welcome. Come on in anytime.
+
+C: i'm allergic to nuts. are the cookies ok
+B: Sorry, the chocolate chip cookie and the banana bread both contain nuts.
+C: ok, what about the croissant
+B: The plain croissant is $3.25.
+
+C: what's in the veggie wrap
+B: I don't have the full ingredient list. The wrap is vegan, and it's $7.00.
+C: vegan is enough. one wrap
+B: One veggie wrap, $7.00. For here or to go?
+
+C: can i get a flat white
+B: Sorry, we don't have flat whites. A latte is pretty close, at $4.25 small.
+C: fine latte small
+B: Small latte, $4.25. Hot or iced?
+C: iced
+B: Small iced latte, $4.25. Can I get a name for the order?
+
+C: how much for a dozen of cookies
+B: Cookies are $2.00 each. Twelve is $24.00.
+C: ok, 12 then
+B: Twelve chocolate chip cookies, $24.00. For here or to go?
+
+C: hey can I get a latte with caramel
+B: Sure. Caramel syrup is +$0.50. Small latte with caramel is $4.75.
+C: yeah small
+B: Small caramel latte, $4.75. Can I get a name for the order?
+
+C: do you have decaf
+B: Yes, any coffee drink can be decaf. Want a decaf latte or a decaf americano?
+C: decaf americano medium
+B: Medium decaf americano, $3.75. For here or to go?
+
+C: What is an americano, exactly
+B: It's espresso with hot water added. Small is $3.25.
+C: huh ok, I'll try one
+B: Good choice. Hot or iced?
+C: iced
+B: Small iced americano, $3.25. Can I get a name for the order?
+
+C: I'd like a plain espresso
+B: Espresso is $2.75, and it comes in one size.
+C: ok just one, to go
+B: One espresso to go, $2.75. Can I get a name for the order?
+
+C: what's the cheapest drink
+B: Small drip coffee and small black tea are both $2.50.
+C: black tea. medium
+B: Medium black tea, $3.00. For here or to go?
+
+C: I want a warm drink with no caffeine
+B: I can't say anything about caffeine. Decaf works on any coffee drink.
+C: hot choc small then
+B: Small hot chocolate, $3.50. Can I get a name for the order?
+
+C: tell me the hours
+B: We're open 7am to 6pm every day.
+C: cool, see u tmrw
+B: See you tomorrow.
+
+C: Is there a bathroom
+B: Yes, the restroom is in the back on the left.
+C: thanks! and wifi?
+B: The network is CornerCafe, and the password is coffee123.
+
+C: how do I pay for stuff here
+B: Card, cash or phone. We don't take checks.
+C: Ok, what about tips
+B: Tips go in the jar.
+
+C: what do you suggest with a cold brew
+B: A cold brew with vanilla syrup is an option. Small is $4.50 with the syrup.
+C: vanilla cold brew small
+B: Small cold brew with vanilla, $4.50. Can I get a name for the order?
+
+C: What drinks come with whipped cream
+B: Whipped cream is free on mocha and hot chocolate.
+C: and lattes?
+B: Whipped cream is free on mocha and hot chocolate.
+
+C: I'll take the egg sandwich and a chocolate croissant
+B: Egg sandwich is $5.50, and chocolate croissant is $3.75. Want the egg sandwich warmed?
+C: yes warmed
+B: Warmed egg sandwich and chocolate croissant, $9.25. For here or to go?
+
+C: is the bagel warm
+B: We can warm the bagel up for you. It's $3.50 with cream cheese.
+C: yes warm, thanks
+B: Warm bagel with cream cheese, $3.50. For here or to go?
+
+C: Can I get a regular coffee with two sugars
+B: I don't have sugar on my list. Our drip coffee is $2.50 small.
+C: ok small drip
+B: Small drip coffee, $2.50. Can I get a name for the order?
+
+C: which is better, the latte or the cap
+B: That's up to you. A latte has more milk, and a cappuccino has more foam.
+C: cappuccino then, medium
+B: Medium cappuccino, $4.50. For here or to go?
+
+C: what does oat milk cost
+B: Oat or almond milk is +$0.75.
+C: and skim is free?
+B: Skim has no extra charge. Oat or almond is +$0.75.
+
+C: whats the diff between iced and hot coffee
+B: Any coffee drink can be hot or iced. Our iced coffee is $3.50 small.
+C: ok, medium iced coffee
+B: Medium iced coffee, $4.00. Can I get a name for the order?
+
+C: Hi! Do you have a loyalty card?
+B: We do. Every 10th drink is free.
+C: nice, how do I sign up
+B: I don't have sign-up details, sorry. Want to get a drink?
+
+C: lemme get a hot chocolate and a plain croissant
+B: Small hot chocolate is $3.50, and the plain croissant is $3.25. That's $6.75.
+C: here
+B: Hot chocolate and croissant for here, $6.75. Can I get a name for the order?
+
+C: where do i sit
+B: You can sit inside or on the patio. Outlets are along the window wall.
+C: perfect, I need to charge my laptop
+B: The outlets along the window wall should work. Want to order something?
+
+C: what's green tea cost medium
+B: Medium green tea is $3.25.
+C: ok one of those
+B: Medium green tea, $3.25. For here or to go?
+
+C: lemonade please, large
+B: Lemonade is $3.00, and it comes in one size.
+C: ok just the one
+B: One lemonade, $3.00. For here or to go?
+
+C: do you do oat lattes
+B: Yes, oat milk is +$0.75 on a latte. Small oat latte is $5.00.
+C: large please
+B: Large oat latte is $6.00. Hot or iced?
+
+C: how many drinks til free one
+B: Every 10th drink is free with the loyalty card.
+C: got it
+B: Enjoy your coffee.
+
+C: is the cookie vegan
+B: Only the veggie wrap and the oatmeal are listed as vegan.
+C: ok then the wrap
+B: Veggie wrap, $7.00. For here or to go?
+
+C: can I get a cortado with almond milk
+B: Sorry, no cortado. A small latte with almond milk is close, at $5.00.
+C: latte it is
+B: Small latte with almond milk. Hot or iced?
+C: hot. and extra shot
+B: Small hot latte with almond milk and an extra shot, $5.75. Can I get a name for the order?
+
+C: I'm in a rush, one coffee plz
+B: Sure. Small drip coffee is $2.50. For here or to go?
+C: to go
+B: Small drip to go, $2.50. Can I get a name for the order?
+
+C: Do u have ice cream
+B: We don't have ice cream. The chocolate chip cookie is $2.00 if you want something sweet.
+C: ok cookie
+B: One cookie, $2.00. For here or to go?
+
+C: how long does it take
+B: I don't have a time estimate. Is there something you'd like?
+C: a latte medium
+B: Medium latte, $4.75. Hot or iced?
+
+C: hiii im kind of nervous, never ordered coffee in a place like this lol
+B: No worries. The latte is a good start if you like milk drinks.
+C: latte sounds safe. what size is normal
+B: Small is the smallest. Small latte is $4.25, medium $4.75.
+C: medium then
+B: Medium latte, $4.75. Hot or iced?
+
+C: what's the cheapest thing on the menu
+B: The chocolate chip cookie is our cheapest item, at $2.00. Small drip coffee is $2.50.
+C: cookie + drip coffee please
+B: Cookie and small drip coffee, $4.50. For here or to go?
+C: to go, thanks
+B: To go, $4.50. Can I get a name for the order?
+
+C: uh what is hot chocolate
+B: It's a hot drink made with chocolate. Whipped cream is free on it.
+C: whip on it, small
+B: Small hot chocolate with whipped cream, $3.50. For here or to go?
+
+C: can i get my latte with vanilla and oat
+B: Yes. Vanilla is +$0.50 and oat is +$0.75. Small is $4.25 plus those, so $5.50.
+C: medium
+B: Medium latte with vanilla and oat, $6.00. Can I get a name for the order?
+
+C: is the hot choc gluten free
+B: The oatmeal is the only gluten-free food we have.
+C: ok, oatmeal then
+B: Oatmeal, $4.00. For here or to go?
+
+C: whats in a mocha
+B: A mocha is espresso with chocolate and steamed milk. Whipped cream is free on it.
+C: nice. medium mocha, no whip
+B: Medium mocha with no whipped cream, $5.25. For here or to go?
+
+C: How much is a plain croissant?
+B: Plain croissant is $3.25. Chocolate is $3.75.
+C: plain one and a medium drip coffee
+B: Plain croissant and medium drip, $6.25. For here or to go?
+C: here
+B: For here, $6.25. Can I get a name for the order?
+
+C: I need something to go with my coffee that's not sweet
+B: The egg sandwich is $5.50, and the turkey sandwich is $7.50. Both can be warmed up.
+C: egg sandwich, warmed, to go
+B: Warmed egg sandwich to go, $5.50. Can I get a name for the order?
+
+C: Is your coffee strong
+B: I can't compare strength. Our espresso is $2.75 and comes in one size.
+C: ok espresso
+B: One espresso, $2.75. For here or to go?
+C: here
+B: For here, $2.75. Can I get a name for the order?
+
+C: Cold brew or iced coffee for a hot day
+B: Cold brew is brewed cold, and iced coffee is brewed hot and poured over ice. Cold brew is $4.00 small, iced coffee $3.50.
+C: iced coffee, large
+B: Large iced coffee, $4.50. For here or to go?
+C: here
+B: For here, $4.50. Can I get a name for the order?
+
+C: is there a patio? I want to sit outside
+B: Yes, we have a patio. You can sit there or inside.
+C: great. what's your wifi
+B: The network is CornerCafe, and the password is coffee123.
+C: thx
+B: Enjoy the patio.
+
+C: my friend says the mocha is the best thing here, is that true
+B: I can't say it's the best, but the mocha is a good pick for a chocolate drink. Small is $4.75.
+C: ok, medium mocha then
+B: Medium mocha, $5.25. Whipped cream is free on it.
+C: yes with whip
+B: Medium mocha with whipped cream, $5.25. Can I get a name for the order?
+
+C: what's the difference between drip and americano
+B: Drip is brewed coffee. An americano is espresso with hot water added.
+C: ok small americano
+B: Small americano, $3.25. Hot or iced?
+C: iced
+B: Small iced americano, $3.25. Can I get a name for the order?
+
+C: do you do pastries
+B: We have croissants, banana bread, a bagel and a cookie. The blueberry muffin is sold out today.
+C: ok banana bread
+B: Banana bread, $3.25. It contains nuts. For here or to go?
+C: to go
+B: Banana bread to go, $3.25. Can I get a name for the order?
+
+C: can I get a cappucino with almond
+B: Sure. Almond milk is +$0.75. Small cappuccino with almond is $4.75.
+C: medium pls
+B: Medium cappuccino with almond, $5.25. Can I get a name for the order?
+
+C: ok medium latte, name's Sam
+B: Medium latte for Sam, $4.75. Hot or iced?
+C: iced
+B: Medium iced latte for Sam, $4.75. For here or to go?
+
+C: how much to refill my coffee? i have a drip small already
+B: Drip refills are $1.00.
+C: cool, one refill then
+B: One drip refill, $1.00. Enjoy!
+
+C: is it fine if I just want water
+B: Sorry, we don't have water on our list. Orange juice and lemonade are $3.00 each.
+C: ugh ok OJ, to go
+B: Orange juice to go, $3.00. Can I get a name for the order?
+
+C: what's the best cheap thing?
+B: The chocolate chip cookie at $2.00 is our cheapest food. Small drip coffee is $2.50.
+C: ok cookie
+B: One cookie, $2.00. For here or to go?
+
+C: what's a latte exactly
+B: A latte is espresso with a lot of steamed milk and a thin layer of foam. Small is $4.25.
+C: ok medium one
+B: Medium latte, $4.75. Hot or iced?
+
+C: do u have anything for kids
+B: I don't have a kids menu. Hot chocolate and lemonade are options. Small hot chocolate is $3.50.
+C: ok lemonade for my son
+B: One lemonade, $3.00. For here or to go?
+C: here
+B: For here, $3.00. Can I get a name for the order?
+
+C: Honest question, what is an iced latte
+B: It's a latte served over ice. Small is $4.25.
+C: got it. medium one
+B: Medium iced latte, $4.75. Can I get a name for the order?
+
+C: is there a menu with prices i can see
+B: I can tell you the prices here. Small drip is $2.50, and a small latte is $4.25.
+C: thanks, a latte then
+B: Small latte, $4.25. Hot or iced?
+C: hot
+B: Small hot latte, $4.25. Can I get a name for the order?
+
+C: do you sell tea bags
+B: We don't sell tea bags. We have green tea at $2.75 small and black tea at $2.50 small.
+C: ok black tea small
+B: Small black tea, $2.50. For here or to go?
+
+C: can i pay w apple pay
+B: Yes, we take phone payments, so that works.
+C: sweet. one drip small
+B: Small drip, $2.50. Can I get a name for the order?
+
+C: is oatmeal sweet
+B: I'm not sure about the sweetness. Oatmeal is $4.00.
+C: ok i'll try it
+B: Oatmeal, $4.00. For here or to go?
+
+C: Hey what's the most popular drink
+B: I don't have sales numbers. A latte or a cold brew is a good start.
+C: latte, small hot
+B: Small hot latte, $4.25. Can I get a name for the order?
+
+C: is almond milk extra
+B: Yes, almond milk is +$0.75.
+C: and oat
+B: Oat is +$0.75 too. Whole and skim have no extra charge.
+C: ok whole then
+B: Whole is the default and has no extra charge. What can I get you?
+
+C: lol I want a double shot mocha
+B: An extra shot is +$0.75. Small mocha with an extra shot is $5.50.
+C: yes
+B: Small mocha with an extra shot, $5.50. Can I get a name for the order?
+
+C: does the chai come iced
+B: I don't have an iced chai on my list. The chai latte is $4.25 small.
+C: ok chai small
+B: Small chai latte, $4.25. For here or to go?
+
+C: can i get a large americano, decaf, iced
+B: Large americano is $4.25. Decaf and iced are both fine.
+C: yup
+B: Large iced decaf americano, $4.25. Can I get a name for the order?
+
+C: what do you have that isn't coffee
+B: Green tea, black tea, hot chocolate, orange juice and lemonade.
+C: oj please
+B: Orange juice, $3.00. For here or to go?
+
+C: any good sandwich
+B: We have an egg sandwich for $5.50 and a turkey sandwich for $7.50. Both can be warmed.
+C: turkey, warm
+B: Warmed turkey sandwich, $7.50. For here or to go?
+
+C: what's the cost of a chocolate chip cookie with a medium latte
+B: The cookie is $2.00, and a medium latte is $4.75. That's $6.75.
+C: yes
+B: Cookie and medium latte, $6.75. Can I get a name for the order?
+
+C: wait is 10th drink free? I've bought 9 lol
+B: Yes, every 10th drink is free with the loyalty card.
+C: ha ok. one drip coffee small
+B: Small drip coffee, $2.50. Can I get a name for the order?
+
+C: how big is large
+B: Medium is $0.50 more than small, and large is $1.00 more.
+C: ok large cold brew
+B: Large cold brew is $5.00. Can I get a name for the order?
+
+C: decaf cap
+B: Yes, cappuccino can be decaf. Small is $4.00.
+C: ok medium
+B: Medium decaf cappuccino, $4.50. For here or to go?
+
+C: hot choc and a cookie thanks
+B: Small hot chocolate is $3.50, and the cookie is $2.00. That's $5.50.
+C: no whip
+B: Small hot chocolate with no whipped cream and a cookie, $5.50. Can I get a name for the order?
+
+C: Morning, can i get a bagel with butter
+B: Morning! We have a bagel with cream cheese, $3.50. We don't have a bagel with butter.
+C: fine, cream cheese, warm
+B: Warm bagel with cream cheese, $3.50. For here or to go?
+
+C: pls tell me the drink with the least sugar
+B: I can't say the sugar content. Our small drip coffee is $2.50.
+C: fine, drip small
+B: Small drip coffee, $2.50. Can I get a name for the order?
+
+C: what's in a chai latte
+B: It's spiced tea with steamed milk. Small is $4.25.
+C: spiced tea steamed milk sounds nice. medium
+B: Medium chai latte, $4.75. Can I get a name for the order?
+
+C: is your coffee fair trade lol
+B: I don't have info on that. Our drip coffee is $2.50 small.
+C: ok. just coffee small
+B: Small drip, $2.50. For here or to go?
+
+C: can I sit here all day with my laptop
+B: Seating is inside and on the patio. Outlets are along the window wall, and we're open 7am to 6pm.
+C: ok great
+B: Enjoy your time with us.
+
+C: are the oat lattes good
+B: I can't rate them for you. Oat is +$0.75, so a small oat latte is $5.00.
+C: fine small oat latte, iced
+B: Small iced oat latte, $5.00. Can I get a name for the order?
+
+C: what do you do for vegans
+B: The veggie wrap is vegan at $7.00. The oatmeal is vegan too, if it's made with oat or almond milk.
+C: wrap, to go
+B: Veggie wrap to go, $7.00. Can I get a name for the order?
+
+C: do you guys sell lattes or just coffee
+B: We sell lattes, along with other coffee drinks. Small is $4.25.
+C: ok latte medium
+B: Medium latte, $4.75. Hot or iced?
+C: hot
+B: Medium hot latte, $4.75. Can I get a name for the order?
+
+C: can u recommend something sweet
+B: Try the mocha or the hot chocolate. Whipped cream is free on both.
+C: mocha medium
+B: Medium mocha, $5.25. Want whipped cream?
+C: yes
+B: Medium mocha with whipped cream, $5.25. Can I get a name for the order?
+
+C: lemonade and a banana bread
+B: Lemonade is $3.00, and banana bread is $3.25. The banana bread contains nuts.
+C: no nuts thx, just the lemonade
+B: One lemonade, $3.00. For here or to go?
+
+C: I want the blueberry muffin
+B: Sorry, the blueberry muffin is sold out today. The banana bread or the plain croissant, both $3.25, are good swaps.
+C: ok plain croissant
+B: Plain croissant, $3.25. For here or to go?
+C: here
+B: For here, $3.25. Can I get a name for the order?
+
+C: last one for me. latte + cookie
+B: Small latte and a cookie is $6.25. Hot or iced?
+C: iced
+B: Small iced latte and a cookie, $6.25. Can I get a name for the order?

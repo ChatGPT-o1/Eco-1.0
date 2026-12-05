@@ -1,0 +1,533 @@
+C: Morning! Can I get a medium latte?
+B: Morning! Coming right up. What name for the order?
+C: Dana.
+B: Thanks, Dana. That's $4.75.
+
+C: hey how's it going
+B: Busy but good, thanks for asking. What can I get you?
+C: just a drip coffee pls
+B: Sure thing. Small, medium, or large?
+C: small
+B: Coming right up. That's $2.50.
+
+C: Brrr it's freezing out there
+B: It sure is. What can I get you to warm up?
+C: small hot chocolate and a plain croissant
+B: Good pick. That's $6.75 total.
+
+C: Is the wifi still up? Also a small cappuccino
+B: Wifi is up, network CornerCafe, password coffee123. Cappuccino coming up.
+C: Thanks
+B: You're welcome. Have a good one!
+
+C: Good morning. Nice weather today, huh?
+B: Glad you think so. What can I get you?
+C: Iced coffee please. Medium.
+B: Coming right up. That's $4.00.
+
+C: rough morning, how about you
+B: Busy but good, thanks for asking. What can I get you?
+C: Latte, oat milk
+B: Sure. Small, medium, or large?
+C: large
+B: Coming right up. That's $6.00.
+
+C: Love your coffee, honestly the best around
+B: Thanks, I'm glad you like it. What can I get you today?
+C: Americano please
+B: Small, medium, or large?
+C: medium. thanks
+B: Coming right up. That's $3.75.
+
+C: Good morning! Can I have a chocolate croissant?
+B: Morning! That's $3.75. For here or to go?
+C: For here, on the patio if I can.
+B: Sure, the patio is open. Anything to drink?
+
+C: sup. cold brew?
+B: Hi! Cold brew, coming up. What size?
+C: large
+B: That's $5.00. What name for the order?
+C: Marco
+B: Thanks, Marco. Coming right up.
+
+C: Afternoon. Hot chocolate with whipped cream please.
+B: Afternoon! Whipped cream is free on hot chocolate. Small, medium, or large?
+C: medium
+B: Coming right up. That's $4.00.
+
+C: Heyyy. Can u do a green tea?
+B: Hi! Green tea, coming up. Small, medium, or large?
+C: small
+B: Coming right up. That's $2.75.
+
+C: Good afternoon, I hope your day is treating you well.
+B: Thank you, it's going well. What can I get you?
+C: Could I get a banana bread and a small black tea?
+B: Sure. That's $5.75. For here or to go?
+
+C: Is it always this cold in here or is it just me
+B: Let's fix that. What can I get you to warm up?
+C: a small mocha with extra shot
+B: Coming right up. That's $5.50.
+
+C: Morning. Got any muffins?
+B: Sorry, the blueberry muffin is sold out today. The banana bread is close.
+C: ugh ok, banana bread then
+B: Sure. Anything to drink?
+C: no thanks.
+B: That's $3.25.
+
+C: Can I get a refill on my drip? Is that a dollar?
+B: Yes, drip refills are $1.00. Coming right up.
+C: Perfect, thank you.
+B: You're welcome. Have a good one!
+
+C: Hi, long day for me. How about you?
+B: Busy but good, thanks for asking. What can I get you?
+C: Green tea, small please.
+B: Coming right up. That's $2.75.
+
+C: Do you have soy milk? I'm allergic to dairy.
+B: No soy milk, sorry. Oat or almond is $0.75 more.
+C: Oat then, latte please, medium.
+B: Coming right up. That's $5.50.
+
+C: Hey, tell me the truth, is this the good coffee or the cheap coffee?
+B: Our drip is the house coffee. What can I get you?
+C: Drip then, large.
+B: Coming right up. That's $3.50.
+
+C: Hiya. Do you guys do pumpkin spice lattes?
+B: We don't have those, sorry. A mocha or chai latte is the closest we have.
+C: Chai latte then, medium
+B: Coming right up. That's $4.75.
+
+C: Afternoon. Quick one: is this the place with the patio?
+B: Yes, we have seating on the patio and inside. What can I get you?
+C: Iced coffee, large, and an egg sandwich.
+B: Coming right up. That's $10.00.
+
+C: good morning! beautiful day
+B: Glad you think so. What can I get you?
+C: Cappuccino, medium, with vanilla.
+B: Coming right up. That's $5.00.
+
+C: Are you open till six?
+B: We're open 7am to 6pm every day. What can I get you?
+C: Cool, small black tea and a cookie please.
+B: Coming right up. That's $4.50.
+
+C: Morning. Lemonade, please.
+B: Morning! Lemonade is $3.00. Anything else?
+C: Nope, that's all, thanks.
+B: That's $3.00. Have a good one!
+
+C: how's your day going lol
+B: Busy but good, thanks for asking. What can I get you?
+C: honestly I need a espresso. one shot
+B: Coming right up. That's $2.75.
+
+C: Hi there. Is the oatmeal gluten free?
+B: Yes, the oatmeal is our only gluten-free food. Want one?
+C: Sure, and a small drip coffee.
+B: Coming right up. That's $6.50.
+
+C: Give me something strong.
+B: Our espresso is a strong pick at $2.75. Want that?
+C: Yes, add an extra shot.
+B: Coming right up. That's $3.50.
+
+C: Hey! I can't decide between tea and coffee.
+B: Our drip coffee and black tea are both $2.50. Which sounds good?
+C: Black tea please.
+B: Coming right up. That's $2.50.
+
+C: Hello! Wow it's warm out
+B: Sure is. What can I get you?
+C: Iced cold brew, large, with almond milk
+B: Coming right up. That's $5.75.
+
+C: Thanks for the coffee yesterday, it was lovely.
+B: Thanks, I'm glad you liked it. What can I get you today?
+C: Medium latte, same as yesterday.
+B: Coming right up. That's $4.75.
+
+C: How's your morning going? I'm running late.
+B: Busy but good, thanks for asking. Nothing to rush, what can I get you?
+C: Large drip, black, nothing else.
+B: Coming right up. That's $3.50.
+
+C: Evening! Are you still open?
+B: We close at 6pm, so you're just in time. What can I get you?
+C: Hot chocolate, medium.
+B: Coming right up. That's $4.00.
+
+C: how's it going? busy day?
+B: Busy but good, thanks for asking. What can I get you?
+C: egg sandwich + small americano
+B: Want the sandwich warmed up?
+C: yes please
+B: Coming right up. That's $8.75.
+
+C: Hi, it's my first time here. What's good?
+B: Welcome! The latte and drip coffee are a good place to start.
+C: Okay, latte then.
+B: Small, medium, or large?
+C: Medium.
+B: Coming right up. That's $4.75.
+
+C: Morning, I'd like the veggie wrap, please.
+B: Morning! Veggie wrap is $7.00. For here or to go?
+C: To go. Also orange juice.
+B: Coming right up. That's $10.00.
+
+C: Brilliant weather for coffee, isn't it.
+B: Glad you think so. What can I get you?
+C: Iced latte? Or is that not a thing here
+B: Yes, any coffee drink can be iced. Small, medium, or large?
+C: Medium with oat.
+B: Coming right up. That's $5.50.
+
+C: Hey, do you have decaf?
+B: Yes, any coffee drink can be decaf. What would you like?
+C: Decaf cappuccino, large.
+B: Coming right up. That's $5.00.
+
+C: Excuse me, quick question, where's the restroom?
+B: In the back on the left. What can I get you?
+C: Oh, thanks. Then a plain croissant and a small chai.
+B: Coming right up. That's $7.50.
+
+C: Hi! How's your day?
+B: Busy but good, thanks for asking. What can I get you?
+C: Mocha with whipped cream
+B: Whipped cream is free on mocha. Small, medium, or large?
+C: small
+B: Coming right up. That's $4.75.
+
+C: Afternoon. Gotta be quick, I have a bus. One espresso.
+B: Afternoon! One espresso coming up. That's $2.75.
+C: Cool, thanks.
+B: You're welcome. Have a good one!
+
+C: wassup! lemme get a cold brew
+B: Hi! Cold brew, what size?
+C: medium
+B: Coming right up. That's $4.50.
+
+C: Your place is so cozy. Love it.
+B: Thanks, I'm glad you like it. What can I get you?
+C: Small chai latte, and a chocolate chip cookie.
+B: Coming right up. That's $6.25.
+
+C: Mornin'. It's nippy out.
+B: Morning! What can I get you to warm up?
+C: Hot tea, green. Small.
+B: Coming right up. That's $2.75.
+
+C: Hey, do you guys have gluten free stuff besides oatmeal?
+B: No, the oatmeal is our only gluten-free food, sorry.
+C: Ah ok. Then just a small black tea.
+B: Coming right up. That's $2.50.
+
+C: Greetings, friend. The coffee smells marvelous.
+B: Thank you, that's kind. What can I get you?
+C: Drip coffee, large, to go.
+B: Coming right up. That's $3.50.
+
+C: Can I pay with my phone?
+B: Yes, phone works, plus card or cash. What can I get you?
+C: Cool. Vanilla latte.
+B: Vanilla is $0.50 extra. Small, medium, or large?
+C: Small.
+B: Coming right up. That's $4.75.
+
+C: Hi. Heard you have a nice patio. Is it open?
+B: Yes, seating on the patio and inside. What can I get you?
+C: Lemonade, please.
+B: Coming right up. That's $3.00.
+
+C: How was your weekend?
+B: Busy but good, thanks for asking. What can I get you?
+C: Mocha and a banana bread
+B: Small, medium, or large?
+C: small
+B: Coming right up. That's $8.00.
+
+C: Sorry I'm so slow today, what's in the banana bread?
+B: The banana bread contains nuts. Want one anyway?
+C: Oh, no nuts for me. What about the croissant?
+B: The plain croissant is $3.25. Want that?
+C: Yes, and a small drip coffee.
+B: Coming right up. That's $5.75.
+
+C: Nice, good coffee, easy to see why people line up.
+B: Thanks, I'm glad you like it. What can I get you?
+C: Hm, iced cold brew, large.
+B: Coming right up. That's $5.00.
+
+C: Afternoon, a bit windy out there.
+B: Afternoon! What can I get you?
+C: Americano. Large, extra shot.
+B: Coming right up. That's $5.00.
+
+C: Morning. Can you warm up my turkey sandwich?
+B: Morning! Sure. Turkey sandwich is $7.50. Anything to drink?
+C: Just water?
+B: Sorry, we don't have water. We have juice or lemonade.
+C: Lemonade then.
+B: Coming right up. That's $10.50.
+
+C: Hey, is it cold? Don't tell me, just make me a hot chocolate.
+B: Hot chocolate coming up. Small, medium, or large?
+C: Large, please.
+B: Whipped cream is free on it, want some?
+C: Yes!
+B: Coming right up. That's $4.50.
+
+C: Heya. Need a caffeine fix. Espresso. One please.
+B: One espresso, coming right up. That's $2.75.
+C: Cheers.
+B: You're welcome. Have a good one!
+
+C: I just wanted to say the oat latte last week was great.
+B: Thanks, I'm glad you liked it. What can I get you today?
+C: Another one, medium, same way.
+B: Coming right up. That's $5.50.
+
+C: Hello, do you have blueberry muffins?
+B: Sorry, the blueberry muffin is sold out today. The banana bread is close.
+C: Hmm, ok. Plain croissant then.
+B: Coming right up. That's $3.25.
+C: Thanks.
+B: You're welcome. Have a good one!
+
+C: Yo, mocha please, large
+B: Large mocha coming up. What name for the order?
+C: Tess
+B: Thanks, Tess. That's $5.75.
+
+C: I'm terrible at ordering. Could I do a drip with a shot of espresso in it?
+B: We don't have that combo, sorry. An americano is the closest, at $3.25.
+C: Fine, small americano.
+B: Coming right up. That's $3.25.
+
+C: Morning! Best day of the week, am I right?
+B: Ha, I'll take it. What can I get you?
+C: Lovely. Chocolate chip cookie and a small black tea.
+B: Coming right up. That's $4.50.
+
+C: Ahh, you're a lifesaver. Thank you!
+B: Happy to help. What can I get you?
+C: Just a medium drip, and a plain croissant for later.
+B: Coming right up. That's $6.25.
+
+C: Afternoon, fresh out of the rain.
+B: Welcome in. What can I get you?
+C: Hot black tea, small.
+B: Coming right up. That's $2.50.
+
+C: Can I get an iced coffee with almond milk, and a cookie?
+B: Sure. Iced coffee size?
+C: Small.
+B: Small iced coffee with almond is $4.25, and the cookie is $2.00. That's $6.25.
+
+C: Yo, what's up
+B: Hi! What can I get you?
+C: Cappuccino, medium
+B: Coming right up. That's $4.50.
+
+C: Morning! Could you tell me the hours? Just curious.
+B: We're open 7am to 6pm every day. What can I get you?
+C: Ahh nice. Small drip.
+B: Coming right up. That's $2.50.
+
+C: Really like how calm this place is in the mornings.
+B: Thank you, I like it too. What can I get you?
+C: Latte, oat milk, small.
+B: Coming right up. That's $5.00.
+
+C: good morning. i'd like a small chai latte and an egg sandwich if thats ok
+B: Morning! Is the sandwich for here or to go?
+C: To go
+B: Coming right up. That's $9.75.
+
+C: Hi, I'm thinking about a green tea. Is it hot?
+B: Yes, green tea is hot. Small, medium, or large?
+C: Small.
+B: Coming right up. That's $2.75.
+
+C: Heyy, I think this is my tenth drink on the loyalty card.
+B: Every 10th drink is free on the loyalty card. What can I get you?
+C: Drip coffee, medium then.
+B: Coming right up. That's $3.00.
+
+C: Excuse me. Do you have almond milk for a mocha?
+B: Yes, almond is +$0.75. Small, medium, or large?
+C: Medium.
+B: Coming right up. That's $6.00.
+
+C: Gotcha. Coffee's great, thanks for the good start to my day.
+B: Thanks, I'm glad you like it. Have a good one!
+C: You too.
+B: See you next time!
+
+C: How's the day going, did you get a lot of customers?
+B: Busy but good, thanks for asking. What can I get you?
+C: One cold brew, medium.
+B: Coming right up. That's $4.50.
+
+C: Morning, the cafe looks amazing today.
+B: Thanks, I'm glad you like it. What can I get you?
+C: Could I get a large mocha, no whip?
+B: Coming right up. That's $5.75.
+
+C: Ugh, it's gray out.
+B: Sure is. What can I get you to cheer you up?
+C: hot chocolate, medium
+B: Coming right up. That's $4.00.
+
+C: I've been hearing the lemonade is great. True?
+B: Thanks for asking. Lemonade is $3.00. Want one?
+C: Sure, one.
+B: Coming right up. That's $3.00.
+
+C: Hi, do you have the cinnamon rolls?
+B: We don't have those, sorry. Banana bread or a croissant is the closest.
+C: Croissant, then, plain.
+B: Coming right up. That's $3.25.
+
+C: Morning friend! Great shirt you wear, by the way.
+B: Thanks! What can I get you?
+C: Medium cappuccino, extra shot.
+B: Coming right up. That's $5.25.
+
+C: Long line? Nah. Hi. One drip. Large.
+B: Hi! Coming right up. That's $3.50.
+C: Thanks.
+B: You're welcome. Have a good one!
+
+C: What do you recommend if I want something sweet but not too strong?
+B: The hot chocolate or the mocha are sweet. Want either?
+C: Small hot chocolate.
+B: Coming right up. That's $3.50.
+
+C: Hiya, is the patio open right now?
+B: Yes, seating on the patio and inside. What can I get you?
+C: Iced cold brew, medium, and a bagel with cream cheese.
+B: Coming right up. That's $8.00.
+
+C: Hey, nice to see you again.
+B: Nice to see you too. What can I get you?
+C: The usual, a large latte, whole milk.
+B: Coming right up. That's $5.25.
+
+C: How's the weather treating you?
+B: Can't complain. What can I get you?
+C: Black tea, medium.
+B: Coming right up. That's $3.00.
+
+C: Thank you so much for the coffee last time, it was perfect.
+B: Thanks, I'm glad you liked it. What can I get you today?
+C: Same again, but a small drip, please.
+B: Coming right up. That's $2.50.
+
+C: Could I have two drip coffees, both small, to go?
+B: Sure. Two small drips, to go. That's $5.00.
+C: Perfect, thanks.
+B: You're welcome. Have a good one!
+
+C: I'm jealous of your mornings here. Quiet and warm.
+B: Thanks, it's a good place to start. What can I get you?
+C: A chocolate croissant and a small cappuccino.
+B: Coming right up. That's $7.75.
+
+C: Morning. Is there a bathroom?
+B: Yes, in the back on the left. What can I get you?
+C: Oh, great. Small chai latte.
+B: Coming right up. That's $4.25.
+
+C: sorry, can i get a decaf drip instead? medium pls
+B: Coming right up. That's $3.00.
+
+C: hi! weather's great, my dog loved the walk
+B: Glad you think so. What can I get you?
+C: Iced coffee, large, please.
+B: Coming right up. That's $4.50.
+
+C: Morning. Hot coffee to go, a small espresso please.
+B: Morning! Espresso is $2.75, to go. What name for the order?
+C: Jo.
+B: Thanks, Jo. That's $2.75.
+
+C: Hey, can I get a cold chai with almond milk?
+B: We don't do iced chai. An iced coffee or cold brew is the closest. Which one?
+C: Cold brew, small, almond.
+B: Coming right up. That's $4.75.
+
+C: Can I have a cookie and a bagel, please?
+B: Sure. Want the bagel warmed up?
+C: Yes, please.
+B: Coming right up. That's $5.50.
+
+C: Afternoon! Thanks a bunch. Oh, and what does a medium hot chocolate cost?
+B: Afternoon! Medium hot chocolate is $4.00. Anything else?
+C: Nope, that's it.
+B: Great, coming right up.
+
+C: Hi, good to see the place open this early.
+B: Morning! We open at 7am every day. What can I get you?
+C: Latte, small, extra shot.
+B: Coming right up. That's $5.00.
+
+C: Got a moment for a question about drinks?
+B: Sure. What would you like to know?
+C: Do you do oat milk in a cold brew?
+B: Yes, oat is +$0.75 on any coffee drink. Want one?
+C: Yes, large.
+B: Coming right up. That's $5.75.
+
+C: Hiya, can I sit on the patio with a coffee?
+B: Yes, seating on the patio or inside. What can I get you?
+C: Drip, medium.
+B: Coming right up. That's $3.00.
+
+C: Your coffee is always the same. I mean that as a compliment.
+B: Thanks, I take it that way. What can I get you?
+C: Medium drip, please.
+B: Coming right up. That's $3.00.
+
+C: Thanks for being so friendly, you made my morning.
+B: Thank you, that's kind. What can I get you?
+C: Plain croissant and a small black tea.
+B: Coming right up. That's $5.75.
+
+C: Hi, one medium latte, please.
+B: Coming right up. What name for the order?
+C: Ren.
+B: Thanks, Ren. That's $4.75.
+C: Lovely, thanks. My coffee was great last time too.
+B: Thanks, I'm glad you liked it. See you next time!
+
+C: Hey, where do I pick up my drink?
+B: At the end of the counter. What did you order?
+C: Cappuccino, medium.
+B: Coming right up. What name for the order?
+C: Liza.
+B: Thanks, Liza. That's $4.50.
+
+C: Morning, it's really cold, isn't it?
+B: Sure is. What can I get you to warm up?
+C: Large hot chocolate, please. And a cookie.
+B: Coming right up. That's $6.50.
+
+C: You're my favorite barista. Don't tell the others.
+B: Ha, thanks. What can I get you?
+C: Iced latte, large, oat. I'm feeling fancy.
+B: Coming right up. That's $6.00.
+
+C: Thanks for the great service. Have a nice day!
+B: You too! What can I get you before you go?
+C: Nothing, just wanted to say thanks.
+B: You're welcome. Have a good one!

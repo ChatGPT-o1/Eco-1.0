@@ -1,0 +1,559 @@
+C: morning! 5 lattes and 5 bagels with cream cheese pls
+B: That comes to $38.75. Name for the order?
+C: Ivy
+B: Thanks, Ivy. Pickup is at the end of the counter.
+
+C: six americanos for a meeting, two should be large, rest small
+B: That comes to $21.50. For here or to go?
+C: to go, name is Oren
+B: Thanks, Oren. Pickup is at the end of the counter.
+
+C: I want a dozen cookies for my cousins
+B: A dozen chocolate chip cookies comes to $24.00. Name for the order?
+C: wes
+B: Thanks, Wes. Pickup is at the end of the counter.
+
+C: three iced coffees with vanilla, and one of them with oat milk
+B: That comes to $12.75. Name for the order?
+C: Dara
+B: Thanks, Dara. Pickup is at the end of the counter.
+
+C: hi do you have blueberry muffins? if not, 2 chai lattes and 2 green teas
+B: Sorry, the blueberry muffin is sold out today. Two chai lattes and two green teas comes to $14.00.
+C: ok add a chocolate croissant then
+B: That comes to $17.75. Name for the order?
+C: Jin
+B: Thanks, Jin. Pickup is at the end of the counter.
+
+C: do you have any vegan food
+B: Our veggie wrap is vegan, and the oatmeal is vegan with oat or almond milk.
+C: ok 2 veggie wraps, 1 oatmeal and 1 black tea
+B: That comes to $20.50. Name for the order?
+C: Sunny
+B: Thanks, Sunny. Pickup is at the end of the counter.
+
+C: 3 lemonades, 3 orange juices and 3 cookies
+B: That comes to $24.00. For here or to go?
+C: to go, name is Bex
+B: Thanks, Bex. Pickup is at the end of the counter.
+
+C: is your cold brew strong
+B: Sorry, I don't have that information.
+C: ok 2 cold brews and a black tea then
+B: That comes to $10.50. Name for the order?
+C: Ozzie
+B: Thanks, Ozzie. Pickup is at the end of the counter.
+
+C: four lattes
+B: Four lattes comes to $17.00. Name for the order?
+C: Tim
+B: Thanks, Tim. Pickup is at the end of the counter.
+
+C: 9 drinks: 3 medium hot chocolates, 3 large mochas with whip, and 3 small green teas
+B: That comes to $37.50. Name for the order?
+C: Gabriela
+B: Thanks, Gabriela. Pickup is at the end of the counter.
+
+C: can the turkey sandwiches be warmed up
+B: Yes, sandwiches can be warmed up.
+C: ok 2 turkey sandwiches and 5 cookies
+B: That comes to $25.00. Name for the order?
+C: Tara
+B: Thanks, Tara. Pickup is at the end of the counter.
+
+C: what's the price of a large latte
+B: A large latte is $5.25.
+C: ok 4 large lattes
+B: Four large lattes comes to $21.00. Name?
+C: Kenny
+B: Thanks, Kenny. Pickup is at the end of the counter.
+
+C: I need an egg sandwich, a turkey sandwich and a veggie wrap, all to go
+B: That comes to $20.00. Name for the order?
+C: Vee
+B: Thanks, Vee. Pickup is at the end of the counter.
+
+C: we're six people from the design firm. 6 cappuccinos and a chocolate croissant
+B: That comes to $27.75. Name for the order?
+C: Marisol
+B: Thanks, Marisol. Pickup is at the end of the counter.
+
+C: 2 cold brews with an extra shot each
+B: That comes to $9.50. Name for the order?
+C: Pax
+B: Thanks, Pax. Pickup is at the end of the counter.
+
+C: how much is the oatmeal
+B: Oatmeal is $4.00.
+C: ok 2 oatmeals and 2 lemonades
+B: That comes to $14.00. Name?
+C: Ira
+B: Thanks, Ira. Pickup is at the end of the counter.
+
+C: two iced lattes with oat and one espresso
+B: That comes to $12.75. For here or to go?
+C: here, we're on the patio. name is Lena
+B: Thanks, Lena. Pickup is at the end of the counter.
+
+C: dental office order. 4 mochas, 4 hot chocolates, and 4 cookies
+B: That comes to $41.00. Name for the order?
+C: Sato
+B: Thanks, Sato. Pickup is at the end of the counter.
+
+C: medium cappuccino, small cappuccino, large latte, small latte
+B: That comes to $18.00. Name?
+C: Otis
+B: Thanks, Otis. Pickup is at the end of the counter.
+
+C: do you have iced tea
+B: Sorry, we don't have iced tea. Our black tea is $2.50.
+C: ok 3 black teas and a cookie
+B: That comes to $9.50. Name for the order?
+C: Fran
+B: Thanks, Fran. Pickup is at the end of the counter.
+
+C: 5 banana breads and 2 green teas to go pls
+B: That comes to $21.75. Name for the order?
+C: Dez
+B: Thanks, Dez. Pickup is at the end of the counter.
+
+C: does the banana bread have nuts
+B: Yes, the banana bread contains nuts.
+C: ok, 3 plain croissants and 3 hot chocolates then
+B: That comes to $20.25. Name for the order?
+C: Sherry
+B: Thanks, Sherry. Pickup is at the end of the counter.
+
+C: hey can i get 2 mocas w carmel and 1 hot choclate
+B: Two caramel mochas and one hot chocolate comes to $14.00. Name?
+C: its Abe
+B: Thanks, Abe. Pickup is at the end of the counter.
+
+C: 3 decaf drips and one orange juice
+B: That comes to $10.50. Name?
+C: Lupe
+B: Thanks, Lupe. Pickup is at the end of the counter.
+
+C: okay so we're doing drinks for a potluck. 6 iced coffees, three with vanilla and three with caramel
+B: That comes to $24.00. For here or to go?
+C: to go. name is Rosa
+B: Thanks, Rosa. Pickup is at the end of the counter.
+
+C: 2 small, 2 medium, and 2 large americanos
+B: That comes to $22.50. Name for the order?
+C: Hollis
+B: Thanks, Hollis. Pickup is at the end of the counter.
+
+C: is there a large orange juice
+B: Orange juice is one size, $3.00.
+C: fine, 6 OJs then
+B: Six orange juices comes to $18.00. Name for the order?
+C: Rhea
+B: Thanks, Rhea. Pickup is at the end of the counter.
+
+C: meeting needs 3 chai, 3 black tea, 3 green tea
+B: That comes to $28.50. Name?
+C: Oliver
+B: Thanks, Oliver. Pickup is at the end of the counter.
+
+C: do drip refills cost anything
+B: Drip refills are $1.00.
+C: ok then 5 drips
+B: Five drip coffees comes to $12.50. Name?
+C: Ted
+B: Thanks, Ted. Pickup is at the end of the counter.
+
+C: two lattes, one with oat milk and one with almond
+B: That comes to $10.00. Name for the order?
+C: Ram
+B: Thanks, Ram. Pickup is at the end of the counter.
+
+C: breakfast for 12 is 4 egg sandwiches, 4 bagels with cream cheese, 4 orange juices
+B: That comes to $48.00. Name for the order?
+C: Noor
+B: Thanks, Noor. Pickup is at the end of the counter.
+
+C: do you take checks
+B: No checks. We take card, cash or phone.
+C: ok 2 chai lattes then, card
+B: That comes to $8.50. Name for the order?
+C: Yuki
+B: Thanks, Yuki. Pickup is at the end of the counter.
+
+C: large cold brew, large iced coffee, and a green tea
+B: That comes to $12.25. Name?
+C: Tom
+B: Thanks, Tom. Pickup is at the end of the counter.
+
+C: do you have any other cookies, not chocolate chip
+B: Sorry, our only cookie is the chocolate chip.
+C: fine, 4 of those and 1 banana bread
+B: That comes to $11.25. Name for the order?
+C: Ellis
+B: Thanks, Ellis. Pickup is at the end of the counter.
+
+C: 2 large hot chocolates with whip
+B: Whipped cream is free on hot chocolate. Two large hot chocolates comes to $9.00.
+C: that's it, name Jo
+B: Thanks, Jo. Pickup is at the end of the counter.
+
+C: two egg sandwiches, two turkey sandwiches, two veggie wraps, two cookies. warm the egg and turkey
+B: That comes to $44.00. Name for the order?
+C: Ruby
+B: Thanks, Ruby. Pickup is at the end of the counter.
+
+C: 3 skim chai lattes please
+B: That comes to $12.75. Name for the order?
+C: Mel
+B: Thanks, Mel. Pickup is at the end of the counter.
+
+C: 3 espressos and a medium americano
+B: That comes to $12.00. Name for the order?
+C: Fitz
+B: Thanks, Fitz. Pickup is at the end of the counter.
+
+C: 3 cold brews and 3 chocolate croissants
+B: That comes to $23.25. Name for the order?
+C: Brynn
+B: Thanks, Brynn. Pickup is at the end of the counter.
+
+C: 3 hot chocolates, two with whip and one without
+B: That comes to $10.50. Name for the order?
+C: Hector
+B: Thanks, Hector. Pickup is at the end of the counter.
+
+C: five medium iced coffees
+B: That comes to $20.00. Name?
+C: Gia
+B: Thanks, Gia. Pickup is at the end of the counter.
+
+C: do you have sugar-free syrup
+B: Sorry, we only have vanilla and caramel syrup.
+C: ok 2 vanilla lattes then
+B: Two vanilla lattes comes to $9.50. Name for the order?
+C: Ned
+B: Thanks, Ned. Pickup is at the end of the counter.
+
+C: 5 egg sandwiches and 5 orange juices
+B: That comes to $42.50. Name for the order?
+C: Kamal
+B: Thanks, Kamal. Pickup is at the end of the counter.
+
+C: do you have a loyalty card
+B: Yes, every 10th drink is free with the loyalty card.
+C: ok 3 mochas and 1 cappuccino
+B: That comes to $18.25. Name?
+C: Rafi
+B: Thanks, Rafi. Pickup is at the end of the counter.
+
+C: 3 skim cappuccinos, 2 caramel mochas, 1 oat latte
+B: That comes to $27.50. Name?
+C: Mira
+B: Thanks, Mira. Pickup is at the end of the counter.
+
+C: rush order 3 drips to go
+B: Three drip coffees comes to $7.50. Name for the order?
+C: Kit
+B: Thanks, Kit. Pickup is at the end of the counter.
+
+C: 2 large black teas
+B: That comes to $7.00. Name for the order?
+C: Ming
+B: Thanks, Ming. Pickup is at the end of the counter.
+
+C: two cappuccinos with almond milk and an extra shot each
+B: That comes to $11.00. Name for the order?
+C: Hope
+B: Thanks, Hope. Pickup is at the end of the counter.
+
+C: can you do 6 iced teas
+B: Sorry, we don't have iced tea. Our green tea is $2.75.
+C: ok 6 green teas
+B: Six green teas comes to $16.50. Name for the order?
+C: Anya
+B: Thanks, Anya. Pickup is at the end of the counter.
+
+C: can the bagel be toasted
+B: Our bagel can be warmed up.
+C: ok 2 bagels with cream cheese, warmed
+B: That comes to $7.00. Name for the order?
+C: Ziggy
+B: Thanks, Ziggy. Pickup is at the end of the counter.
+
+C: 2 lemonades, a cold brew, and a medium drip
+B: That comes to $13.00. Name?
+C: Quill
+B: Thanks, Quill. Pickup is at the end of the counter.
+
+C: hot chocolate for 9 kids, whip on all of them
+B: Whipped cream is free on hot chocolate. Nine hot chocolates comes to $31.50.
+C: name is Mrs. Bell
+B: Thanks, Mrs. Bell. Pickup is at the end of the counter.
+
+C: 3 lattes, one skim, one almond, one whole, plus a plain croissant
+B: That comes to $16.75. Name for the order?
+C: Ingrid
+B: Thanks, Ingrid. Pickup is at the end of the counter.
+
+C: 2 mochas, 2 iced coffees, 2 blueberry muffins
+B: Sorry, the blueberry muffins are sold out today. Banana bread is $3.25 if you want a replacement.
+C: fine, 2 banana breads then
+B: That comes to $23.00. Name for the order?
+C: Brandt
+B: Thanks, Brandt. Pickup is at the end of the counter.
+
+C: 2 large iced coffees with oat milk and a small drip
+B: That comes to $13.00. Name?
+C: Jade
+B: Thanks, Jade. Pickup is at the end of the counter.
+
+C: do you sell coffee beans to take home
+B: Sorry, we don't sell beans. Cold brew is $4.00 if you want a drink.
+C: ok 2 cold brews
+B: Two cold brews comes to $8.00. Name for the order?
+C: Ari
+B: Thanks, Ari. Pickup is at the end of the counter.
+
+C: friday lunch: 3 egg sandwiches, 3 bagels with cream cheese, 2 cookies
+B: That comes to $31.00. Name for the order?
+C: Sia
+B: Thanks, Sia. Pickup is at the end of the counter.
+
+C: 4 oatmeals for my roommates
+B: Four oatmeals comes to $16.00. Name?
+C: Lee
+B: Thanks, Lee. Pickup is at the end of the counter.
+
+C: large green tea and a large chai latte
+B: That comes to $9.00. Name for the order?
+C: Dov
+B: Thanks, Dov. Pickup is at the end of the counter.
+
+C: 2 espressos and 2 vanilla cappuccinos
+B: That comes to $14.50. Name for the order?
+C: Vic
+B: Thanks, Vic. Pickup is at the end of the counter.
+
+C: how much is a large mocha
+B: A large mocha is $5.75, and whipped cream is free on it.
+C: ok 2 of them then
+B: Two large mochas comes to $11.50. Name for the order?
+C: Leland
+B: Thanks, Leland. Pickup is at the end of the counter.
+
+C: 3 bagels with cream cheese warmed, 3 cookies, 3 chai lattes
+B: That comes to $29.25. Name for the order?
+C: Hal
+B: Thanks, Hal. Pickup is at the end of the counter.
+
+C: two chai lattes with oat milk and an orange juice
+B: That comes to $13.00. Name?
+C: Zara
+B: Thanks, Zara. Pickup is at the end of the counter.
+
+C: do you do birthday cakes
+B: Sorry, we don't have cakes. Our banana bread is $3.25.
+C: ok 4 banana breads then
+B: Four banana breads comes to $13.00. Name for the order?
+C: Yolanda
+B: Thanks, Yolanda. Pickup is at the end of the counter.
+
+C: 2 hot chocolates, 2 mochas, and a chocolate croissant
+B: That comes to $20.25. Name for the order?
+C: Pablo
+B: Thanks, Pablo. Pickup is at the end of the counter.
+
+C: 2 large cold brews with vanilla and 2 lemonades
+B: That comes to $17.00. Name?
+C: Esme
+B: Thanks, Esme. Pickup is at the end of the counter.
+
+C: any gluten free food besides oatmeal
+B: No, the oatmeal is the only gluten-free food we have.
+C: ok 2 oatmeals and 2 black teas
+B: That comes to $13.00. Name for the order?
+C: Gus
+B: Thanks, Gus. Pickup is at the end of the counter.
+
+C: 3 cafe au laits
+B: Sorry, we don't have cafe au lait. A latte is $4.25.
+C: fine, 3 lattes
+B: Three lattes comes to $12.75. Name for the order?
+C: Nico
+B: Thanks, Nico. Pickup is at the end of the counter.
+
+C: four medium caramel cappuccinos and one banana bread
+B: That comes to $23.25. Name for the order?
+C: Remy
+B: Thanks, Remy. Pickup is at the end of the counter.
+
+C: one each of espresso, americano, green tea, black tea and hot chocolate
+B: That comes to $14.75. Name?
+C: Goldie
+B: Thanks, Goldie. Pickup is at the end of the counter.
+
+C: 3 blueberry muffins for the boss
+B: Sorry, the blueberry muffin is sold out today. Plain croissant is $3.25.
+C: ugh, 3 plain croissants then
+B: That comes to $9.75. Name for the order?
+C: Kwame
+B: Thanks, Kwame. Pickup is at the end of the counter.
+
+C: 2 oat lattes with vanilla
+B: That comes to $11.00. Name?
+C: Lulu
+B: Thanks, Lulu. Pickup is at the end of the counter.
+
+C: 10 drip coffees, five small and five large
+B: That comes to $30.00. For here or to go?
+C: to go, name is Dell
+B: Thanks, Dell. Pickup is at the end of the counter.
+
+C: Hi there! Do you have seating for a group of 8
+B: Yes, we have seating inside and on the patio.
+C: great, we'll take 4 chai lattes and 4 green teas to sit
+B: That comes to $28.00. Name for the order?
+C: Ximena
+B: Thanks, Ximena. Pickup is at the end of the counter.
+
+C: 3 large skim lattes
+B: That comes to $15.75. Name?
+C: Tobi
+B: Thanks, Tobi. Pickup is at the end of the counter.
+
+C: 2 cookies, 2 bagels with cream cheese and 2 drip coffees
+B: That comes to $16.00. Name for the order?
+C: Cass
+B: Thanks, Cass. Pickup is at the end of the counter.
+
+C: one iced mocha and one cold brew
+B: That comes to $8.75. Name?
+C: Piper
+B: Thanks, Piper. Pickup is at the end of the counter.
+
+C: is there a restroom
+B: Yes, it's in the back on the left.
+C: thanks, 6 cookies to go
+B: That comes to $12.00. Name for the order?
+C: Mackenzie
+B: Thanks, Mackenzie. Pickup is at the end of the counter.
+
+C: what's the wifi password
+B: The network is CornerCafe, and the password is coffee123.
+C: thanks, 3 lattes and a green tea to go
+B: That comes to $15.50. Name?
+C: Dash
+B: Thanks, Dash. Pickup is at the end of the counter.
+
+C: do you have a kids menu
+B: Sorry, we don't have a kids menu. Hot chocolate is $3.50.
+C: ok 3 hot chocolates then
+B: Three hot chocolates comes to $10.50. Name for the order?
+C: Lark
+B: Thanks, Lark. Pickup is at the end of the counter.
+
+C: film crew needs 5 turkey sandwiches warmed and 5 cookies
+B: That comes to $47.50. Name for the order?
+C: Reed
+B: Thanks, Reed. Pickup is at the end of the counter.
+
+C: 2 mochas with almond milk and 2 chai lattes
+B: That comes to $19.50. Name?
+C: Tilly
+B: Thanks, Tilly. Pickup is at the end of the counter.
+
+C: bagel with cream cheese and a latte
+B: That comes to $7.75. Name?
+C: Hart
+B: Thanks, Hart. Pickup is at the end of the counter.
+
+C: do you have mint tea
+B: Sorry, we don't have mint tea. Green tea is $2.75, or black tea is $2.50.
+C: ok 4 green teas
+B: Four green teas comes to $11.00. Name for the order?
+C: Nell
+B: Thanks, Nell. Pickup is at the end of the counter.
+
+C: 3 medium americanos and 3 medium lattes
+B: That comes to $25.50. For here or to go?
+C: To go. name is Sander
+B: Thanks, Sander. Pickup is at the end of the counter.
+
+C: 2 OJs, 2 chocolate croissants, 2 plain croissants
+B: That comes to $20.00. Name for the order?
+C: Mari
+B: Thanks, Mari. Pickup is at the end of the counter.
+
+C: all large: cold brew, hot chocolate, chai latte
+B: That comes to $14.75. Name for the order?
+C: Joss
+B: Thanks, Joss. Pickup is at the end of the counter.
+
+C: do you have sandwiches on rye
+B: Sorry, we don't have rye. Our turkey sandwich is $7.50.
+C: ok 4 turkey sandwiches
+B: Four turkey sandwiches comes to $30.00. Name for the order?
+C: Gil
+B: Thanks, Gil. Pickup is at the end of the counter.
+
+C: oatmeal, large hot chocolate, and a drip coffee
+B: That comes to $11.00. Name?
+C: Ulla
+B: Thanks, Ulla. Pickup is at the end of the counter.
+
+C: six egg sandwiches and six orange juices please
+B: That comes to $51.00. Name for the order?
+C: Deb
+B: Thanks, Deb. Pickup is at the end of the counter.
+
+C: 3 medium mochas, paying cash
+B: That comes to $15.75. Name for the order?
+C: Ophelia
+B: Thanks, Ophelia. Pickup is at the end of the counter.
+
+C: 2 green, 2 black, 2 chai, please
+B: That comes to $19.00. Name?
+C: Yaw
+B: Thanks, Yaw. Pickup is at the end of the counter.
+
+C: trivia night team, 2 cold brews and 2 iced coffees with caramel
+B: That comes to $16.00. Name for the order?
+C: under Owen
+B: Thanks, Owen. Pickup is at the end of the counter.
+
+C: hiii my mom turns 60 today, do you have cake? if not 2 mochas w whip and a hot chocolate
+B: Sorry, we don't have cake. Two mochas and a hot chocolate comes to $13.00.
+C: perfect, name is Leni
+B: Thanks, Leni. Pickup is at the end of the counter.
+
+C: small cappuccino with oat and a blueberry muffin
+B: Sorry, the blueberry muffin is sold out today. Plain croissant is $3.25.
+C: ok then a plain croissant
+B: That comes to $8.00. Name for the order?
+C: Vita
+B: Thanks, Vita. Pickup is at the end of the counter.
+
+C: 3 iced lattes with vanilla and 1 with caramel
+B: That comes to $19.00. Name?
+C: Oskar
+B: Thanks, Oskar. Pickup is at the end of the counter.
+
+C: 2 cold brews, 2 cookies
+B: That comes to $12.00. Name for the order?
+C: Mireille
+B: Thanks, Mireille. Pickup is at the end of the counter.
+
+C: 4 iced coffees with oat milk and one banana bread
+B: That comes to $20.25. Name?
+C: Gaston
+B: Thanks, Gaston. Pickup is at the end of the counter.
+
+C: 3 large hot chocolates with whip, and 3 espressos
+B: That comes to $21.75. Name for the order?
+C: Ferdie
+B: Thanks, Ferdie. Pickup is at the end of the counter.
+
+C: could you total up 6 drips, 6 cookies and 3 orange juices?
+B: That comes to $36.00. Name for the order?
+C: Arlo
+B: Thanks, Arlo. Pickup is at the end of the counter.

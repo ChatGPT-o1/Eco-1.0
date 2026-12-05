@@ -1,0 +1,643 @@
+C: latte pls
+B: Small, medium or large?
+C: medium
+B: Medium latte, $4.75. Name?
+C: dan
+B: Thanks, Dan.
+
+C: hey can i get a large cappuccino
+B: Large cappuccino, $5.00. Name?
+C: mo
+B: Coming up, Mo.
+
+C: the usual
+B: What's your usual?
+C: small americano w oat
+B: Small americano with oat milk, $4.00. Name?
+C: ruth
+B: Thanks, Ruth.
+
+C: coffee
+B: Small, medium or large?
+C: large
+B: Large drip, $3.50. Name?
+C: kai
+B: Coming up, Kai.
+
+C: u have soy milk?
+B: No soy. Oat or almond is closest, +$0.75.
+C: oat then, iced mocha
+B: Small, medium or large?
+C: small
+B: Small iced mocha with oat milk, $5.50. Name?
+C: ines
+B: Thanks, Ines.
+
+C: one muffin
+B: Sorry, the blueberry muffin is sold out today.
+C: ok croissant
+B: Plain croissant, $3.25. Anything else?
+C: no thats it
+B: That's $3.25.
+
+C: decaf latte please large
+B: Large decaf latte, $5.25. Name?
+C: sam
+B: Coming up, Sam.
+
+C: morning! can i get a cold brew
+B: Small, medium or large?
+C: medium
+B: Medium cold brew, $4.50. Name?
+C: priya
+B: Thanks, Priya.
+
+C: whats the wifi password
+B: Network CornerCafe, password coffee123.
+C: thx
+B: Enjoy.
+
+C: oatmeal?
+B: It's $4.00. It's our only gluten-free food.
+C: ok one
+B: That's $4.00.
+
+C: chocolate croissant and a black tea
+B: Small, medium or large tea?
+C: small
+B: That's $6.25.
+C: ok
+B: Enjoy.
+
+C: hot choc, large, extra whipped cream
+B: Whipped cream is free on hot chocolate. Large hot chocolate, $4.50. Name?
+C: jen
+B: Thanks, Jen.
+
+C: iced tea
+B: We don't have iced tea. Black tea is closest.
+C: ok black tea small
+B: Small black tea, $2.50. Name?
+C: pim
+B: Thanks, Pim.
+
+C: the usual
+B: What's your usual?
+C: medium mocha whole milk no whip
+B: Medium mocha, no whip, $5.25. Name?
+C: tom
+B: Thanks, Tom.
+
+C: large iced coffee oat
+B: Large iced coffee with oat milk, $5.25. Name?
+C: bea
+B: Coming up, Bea.
+
+C: how much latte with extra shot
+B: Small latte with extra shot is $5.00.
+C: ok small one
+B: Coming up. Name?
+C: its lu
+B: Thanks, Lu.
+
+C: green tea
+B: Small, medium or large?
+C: small
+B: Small green tea, $2.75. Name?
+C: raj
+B: Thanks, Raj.
+
+C: 2 egg sandwiches
+B: Want them warmed?
+C: yes
+B: That's $11.00.
+
+C: bagel w cream cheese warm pls
+B: Bagel with cream cheese, warmed, $3.50. Anything to drink?
+C: no
+B: That's $3.50.
+
+C: whats good today
+B: Only the blueberry muffin is sold out today.
+C: ok ill do a latte
+B: Small, medium or large?
+C: large
+B: Large latte, $5.25. Name?
+C: vi
+B: Coming up, Vi.
+
+C: can i pay w cash
+B: Yes, cash, card or phone.
+C: ok cash. medium chai
+B: Medium chai latte, $4.75. Name?
+C: eli
+B: Thanks, Eli.
+
+C: do u take checks
+B: No checks. Cash, card or phone.
+C: card then. small mocha
+B: Small mocha, $4.75. Name?
+C: nia
+B: Coming up, Nia.
+
+C: whats the closest thing to a scone
+B: We don't have scones. Banana bread or a plain croissant is closest.
+C: banana bread
+B: Banana bread, $3.25. It has nuts.
+C: ok thats it
+B: That's $3.25.
+
+C: the usual please
+B: What's your usual?
+C: iced latte, oat milk, large
+B: Large iced latte with oat milk, $6.00. Name?
+C: jo
+B: Thanks, Jo.
+
+C: hot chocolate and a cookie
+B: Small, medium or large hot chocolate?
+C: medium
+B: Medium hot chocolate and cookie, $6.00. Name?
+C: sol
+B: Thanks, Sol.
+
+C: decaf americano w vanilla syrup
+B: Small, medium or large?
+C: small
+B: Small decaf americano with vanilla, $3.75. Name?
+C: oz
+B: Thanks, Oz.
+
+C: lemonade
+B: Lemonade, $3.00. Name?
+C: maya
+B: Thanks, Maya.
+
+C: do u have a muffin
+B: Sorry, the blueberry muffin is sold out today. Banana bread is $3.25.
+C: ugh fine banana bread
+B: Banana bread, $3.25. It has nuts.
+C: ok
+B: That's $3.25.
+
+C: 1 oat americano hot
+B: Small, medium or large?
+C: medium
+B: Medium americano with oat milk, $4.50. Name?
+C: dev
+B: Coming up, Dev.
+
+C: large cold brew w almond
+B: Large cold brew with almond milk, $5.75. Name?
+C: tia
+B: Thanks, Tia.
+
+C: wheres the bathroom
+B: Back on the left.
+C: thx
+B: Enjoy.
+
+C: can i sit outside
+B: Yes, we have a patio.
+C: cool. one cappuccino small
+B: Small cappuccino, $4.00. Name?
+C: rob
+B: Thanks, Rob.
+
+C: do you have free wifi
+B: Yes, network CornerCafe, password coffee123.
+C: nice. latte
+B: Small, medium or large?
+C: small
+B: Small latte, $4.25. Name?
+C: wen
+B: Coming up, Wen.
+
+C: 3 cookies pls
+B: That's $6.00.
+C: ok thx
+B: Enjoy.
+
+C: grab a turkey sandwich, warm
+B: Warmed turkey sandwich and small iced coffee, $11.00.
+C: sure
+B: Enjoy.
+
+C: veggie wrap?
+B: Yes, $7.00. It's vegan.
+C: ok and a chai latte large
+B: Large chai latte. Total $12.25. Name?
+C: hal
+B: Thanks, Hal.
+
+C: is the oatmeal gf
+B: Yes, it's the only gluten-free food we have.
+C: ok 1 oatmeal and a coffee drip small
+B: That's $6.50.
+C: ty
+B: Enjoy.
+
+C: egg sandwich and a orange juice
+B: Want the sandwich warmed?
+C: yes
+B: Warmed egg sandwich and orange juice, $8.50.
+C: nice
+B: Enjoy.
+
+C: 2 lemonades
+B: That's $6.00.
+C: ok
+B: Enjoy.
+
+C: my usual pls
+B: What's your usual?
+C: mediun chai
+B: Medium chai latte, $4.75. Name?
+C: ann
+B: Coming up, Ann.
+
+C: small mocha iced pls
+B: Small iced mocha, $4.75. Name?
+C: mags
+B: Thanks, Mags.
+
+C: decaf cold brew large oat
+B: Large decaf cold brew with oat milk, $5.75. Name?
+C: ash
+B: Coming up, Ash.
+
+C: Hi, can I get an americano, please? I'm in a hurry.
+B: Small, medium or large?
+C: small
+B: Small americano, $3.25. Name?
+C: Dana
+B: Thanks, Dana.
+
+C: hot chocolate w/ extra whip
+B: Whipped cream is free on hot chocolate. Small, medium or large?
+C: small
+B: Small hot chocolate with whipped cream, $3.50. Name?
+C: rene
+B: Coming up, Rene.
+
+C: what milk do u have
+B: Whole, skim, oat or almond. Oat and almond are +$0.75.
+C: skim then latte small
+B: Small skim latte, $4.25. Name?
+C: sara
+B: Thanks, Sara.
+
+C: 1 bagel
+B: Bagel with cream cheese. Want it warmed?
+C: no
+B: That's $3.50.
+
+C: cookie and a tea
+B: Which tea, green or black?
+C: green
+B: Small, medium or large?
+C: medium
+B: Cookie and medium green tea, $5.25.
+C: ok
+B: Enjoy.
+
+C: Hey. Usual please.
+B: What's your usual?
+C: oat cappuccino medium
+B: Medium cappuccino with oat milk, $5.25. Name?
+C: drew
+B: Thanks, Drew.
+
+C: whats the price of a latte
+B: Small is $4.25, medium $4.75, large $5.25.
+C: ok large then
+B: Large latte, $5.25. Name?
+C: june
+B: Thanks, June.
+
+C: do u have almond milk
+B: Yes, almond is +$0.75.
+C: ok large mocha w almond
+B: Large mocha with almond milk, $6.50. Name?
+C: bo
+B: Coming up, Bo.
+
+C: 2 croissants
+B: Plain or chocolate?
+C: 1 plain 1 chocolate
+B: That's $7.00.
+C: ok
+B: Enjoy.
+
+C: can i get a refill on my drip
+B: Drip refills are $1.00.
+C: ok do it
+B: That's $1.00.
+
+C: latte, soy
+B: No soy. Oat or almond is +$0.75.
+C: oat. small
+B: Small oat latte, $5.00. Name?
+C: pat
+B: Thanks, Pat.
+
+C: I'd like a mocha and a muffin
+B: Sorry, the blueberry muffin is sold out today.
+C: ok plain croissant then. small mocha
+B: Small mocha and plain croissant, $8.00. Name?
+C: sun
+B: Thanks, Sun.
+
+C: 2 iced coffees medium
+B: Two medium iced coffees, $8.00. Name?
+C: rey
+B: Thanks, Rey.
+
+C: I'm a regular, same as last time
+B: What's your usual?
+C: lg cold brew black
+B: Large cold brew, $5.00. Name?
+C: mike
+B: Thanks, Mike.
+
+C: coffee decaf
+B: Small, medium or large?
+C: medium
+B: Medium decaf drip, $3.00. Name?
+C: ted
+B: Coming up, Ted.
+
+C: can i get a oatmeal to go
+B: Here or to go?
+C: to go
+B: Oatmeal, to go, $4.00.
+C: ok
+B: That's $4.00.
+
+C: plain bagel pls
+B: Our bagel only comes with cream cheese. Want it warmed?
+C: yes
+B: Warmed bagel with cream cheese, $3.50.
+C: ty
+B: Enjoy.
+
+C: are u open sunday
+B: Yes, we're open 7am to 6pm every day.
+C: ok great. latte small
+B: Small latte, $4.25. Name?
+C: noor
+B: Thanks, Noor.
+
+C: when do you close
+B: We close at 6pm.
+C: ok one americano medium
+B: Medium americano, $3.75. Name?
+C: flo
+B: Coming up, Flo.
+
+C: do u have tips jar
+B: Yes, tips go in the jar.
+C: ok I'll tip. drip coffee small
+B: Small drip, $2.50. Name?
+C: sy
+B: Thanks, Sy.
+
+C: loyalty card?
+B: Every 10th drink is free.
+C: sweet. latte
+B: Small, medium or large?
+C: lg
+B: Large latte, $5.25. Name?
+C: ian
+B: Coming up, Ian.
+
+C: chai latte oat medium
+B: Medium chai latte with oat milk, $5.50. Name?
+C: pax
+B: Thanks, Pax.
+
+C: orange juice pls
+B: Orange juice, $3.00. Anything else?
+C: no
+B: That's $3.00.
+
+C: cappuccino vanilla large
+B: Large cappuccino with vanilla, $5.50. Name?
+C: dee
+B: Coming up, Dee.
+
+C: a latte, large
+B: Yes, latte. Large is $5.25. Name?
+C: ok ivy
+B: Thanks, Ivy.
+
+C: is the turkey sandwich warm?
+B: Yes, we can warm it up. Want it?
+C: yes
+B: Warmed turkey sandwich, $7.50. Anything to drink?
+C: no
+B: That's $7.50.
+
+C: 2 bagels
+B: Both with cream cheese. Warm them?
+C: no
+B: That's $7.00.
+
+C: the usual please??
+B: What's your usual?
+C: black tea and a chocolate croissant
+B: Small, medium or large tea?
+C: small
+B: Black tea and chocolate croissant, $6.25.
+C: ok
+B: Enjoy.
+
+C: sup, cold brew
+B: Small, medium or large?
+C: large
+B: Large cold brew, $5.00. Name?
+C: nadia
+B: Coming up, Nadia.
+
+C: egg sandwich
+B: Want it warmed?
+C: nah
+B: That's $5.50.
+
+C: hot mocha with whip
+B: Whipped cream is free on mocha. Small, medium or large?
+C: large
+B: Large mocha, $5.75. Name?
+C: ray
+B: Thanks, Ray.
+
+C: do u have anything gluten free
+B: Oatmeal is the only gluten-free food.
+C: ok small drip
+B: Small drip, $2.50. Name?
+C: lisa
+B: Thanks, Lisa.
+
+C: what's a cookie, price?
+B: Chocolate chip cookie is $2.00. It has nuts.
+C: ok 2 of them
+B: That's $4.00.
+C: ty
+B: Enjoy.
+
+C: iced americano
+B: Small, medium or large?
+C: medium
+B: Medium iced americano, $3.75. Name?
+C: anh
+B: Coming up, Anh.
+
+C: caramel latte medium oat
+B: Medium latte with caramel and oat milk, $6.00. Name?
+C: sean
+B: Thanks, Sean.
+
+C: oat milk cappuccino large iced
+B: Large iced cappuccino with oat milk, $5.75. Name?
+C: mel
+B: Coming up, Mel.
+
+C: whats the cheapest drink
+B: Small drip coffee is $2.50, the lowest price.
+C: drip small
+B: Small drip, $2.50. Name?
+C: ren
+B: Thanks, Ren.
+
+C: 1 orange juice and 1 lemonade
+B: That's $6.00.
+C: cool
+B: Enjoy.
+
+C: anything vegan
+B: The veggie wrap is vegan. Oatmeal is vegan with oat or almond milk.
+C: ok oatmeal
+B: That's $4.00.
+
+C: green tea large
+B: Large green tea, $3.75. Name?
+C: eva
+B: Thanks, Eva.
+
+C: hey do u have decaf
+B: Yes, any coffee drink can be decaf.
+C: ok decaf mocha small
+B: Small decaf mocha, $4.75. Name?
+C: lee
+B: Coming up, Lee.
+
+C: latte to go
+B: Small, medium or large?
+C: large
+B: Large latte to go, $5.25. Name?
+C: sal
+B: Coming up, Sal.
+
+C: vanilla americano
+B: Small, medium or large?
+C: small
+B: Small americano with vanilla, $3.75. Name?
+C: abe
+B: Thanks, Abe.
+
+C: 1 turkey sandwich no warm
+B: That's $7.50.
+C: thx
+B: Enjoy.
+
+C: Can I pay w phone?
+B: Yes, card, cash or phone.
+C: ok. oat latte small
+B: Small oat latte, $5.00. Name?
+C: ola
+B: Thanks, Ola.
+
+C: what's the wifi name
+B: CornerCafe. The password is coffee123.
+C: and a bagel warm
+B: Warmed bagel with cream cheese, $3.50.
+C: thx
+B: Enjoy.
+
+C: 2 hot chocolates, large
+B: Two large hot chocolates, $9.00. Name?
+C: pam
+B: Thanks, Pam.
+
+C: a regular latte please, skim
+B: Small, medium or large?
+C: medium
+B: Medium skim latte, $4.75. Name?
+C: ben
+B: Coming up, Ben.
+
+C: I want what I had yesterday
+B: What's your usual?
+C: cold brew, large, almond
+B: Large cold brew with almond milk, $5.75. Name?
+C: yuki
+B: Thanks, Yuki.
+
+C: egg sandwich & oat latte small
+B: Want the sandwich warmed?
+C: yes
+B: Warmed egg sandwich and small oat latte, $10.50.
+C: thx
+B: Enjoy.
+
+C: choc croissant pls
+B: That's $3.75. Anything else?
+C: nope
+B: That's $3.75.
+
+C: 3 medium coffees
+B: Three medium drips, $9.00. Name?
+C: under pete
+B: Thanks, Pete.
+
+C: what do you have?
+B: Coffee, tea, lattes, cold drinks, pastries, sandwiches and oatmeal.
+C: ok latte
+B: Small, medium or large?
+C: small
+B: Small latte, $4.25. Name?
+C: ry
+B: Thanks, Ry.
+
+C: lemonade large
+B: Lemonade is one size, $3.00. Name?
+C: kit
+B: Coming up, Kit.
+
+C: can i do a mocha without chocolate lol
+B: We don't have a mocha without chocolate. A latte is closest.
+C: ok latte small
+B: Small latte, $4.25. Name?
+C: mimi
+B: Thanks, Mimi.
+
+C: is it ok to pay tip in cash
+B: Yes, tips go in the jar.
+C: ok. americano small
+B: Small americano, $3.25. Name?
+C: rio
+B: Coming up, Rio.
+
+C: one espresso w extra shot
+B: Espresso is $2.75. Extra shot is +$0.75.
+C: thats it
+B: That's $3.50.
+C: thx
+B: Enjoy.
+
+C: wifi?
+B: Network CornerCafe, password coffee123.
+C: and can i charge my phone by the window
+B: Yes, outlets are along the window wall.
+C: cool
+B: Enjoy.

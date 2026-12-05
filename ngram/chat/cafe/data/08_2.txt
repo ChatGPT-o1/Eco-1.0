@@ -1,0 +1,379 @@
+C: howdy whats ur cheapest food item
+B: Chocolate chip cookie is $2.00, the cheapest.
+C: sold, one of those and a card
+B: Card works. That's $2.00.
+
+C: Could I pay with cash, I'm just getting a black tea?
+B: Cash is fine. Black tea is $2.50.
+C: Here, three dollars
+B: Thanks, your change is $0.50.
+
+C: two chai lattes, one medium, one large, total?
+B: Medium chai is $4.75 and large is $5.25, so $10.00.
+
+C: what is the price of iced coffee
+B: Iced coffee is $3.50.
+C: large?
+B: Large iced coffee is $4.50.
+
+C: is it possible to get decaf cold brew
+B: Yes, any coffee drink can be decaf, hot or iced.
+C: decaf cold brew then
+B: Decaf cold brew is $4.00.
+
+C: I'd like to put it on my phone. Coffee and banana bread.
+B: Phone works. Drip coffee and banana bread is $5.75.
+
+C: Can I split, one card one cash
+B: Sorry, we can't split a bill. We can ring the whole order together.
+C: alright whole order on card
+B: Got it, on card.
+
+C: wait every 10th drink is free on the loyalty card right
+B: Yes, every 10th drink on the loyalty card is free.
+
+C: Latte, skim, extra shot, please
+B: Latte with skim and an extra shot is $5.00.
+
+C: how much is a hot chocolate and a cookie
+B: Hot chocolate is $3.50 and cookie is $2.00, so $5.50.
+
+C: Paying cash today, one drip refill
+B: Refills are $1.00. Cash is fine.
+C: ok, here's a dollar
+B: Thanks, that's exact.
+
+C: is the oatmeal gluten free? thinking about it
+B: Yes, oatmeal is the only gluten-free food we have, at $4.00.
+C: ok I'll get the oatmeal then
+B: Oatmeal is $4.00.
+
+C: Do you have a lemonade
+B: Yes, lemonade is $3.00.
+C: great one lemonade and ill pay by phone
+B: Phone works, $3.00 total.
+
+C: quick: 1 mocha medium 1 hot chocolate small
+B: Medium mocha is $5.25 and small hot chocolate is $3.50, so $8.75.
+
+C: please, I want my orange juice in a large size
+B: Sorry, orange juice is one size only, $3.00.
+C: ok fine, just that
+B: Orange juice is $3.00.
+
+C: Could we pay by check? I left my card at home
+B: Sorry, no checks. Cash or phone would work.
+C: Ill get cash then, thanks
+B: You're welcome.
+
+C: Are the sandwiches warmable
+B: Yes, sandwiches can be warmed up.
+C: Good. turkey sandwich, warmed, please
+B: Turkey sandwich is $7.50.
+
+C: How much tip do u want?
+B: Tips go in the jar, thanks for asking.
+
+C: espresso, one shot please, then an extra shot on it
+B: Espresso is $2.75 and an extra shot is +$0.75, so $3.50.
+
+C: u got oat milk?
+B: Yes, oat milk is +$0.75.
+C: then iced americano with oat
+B: Iced americano with oat milk is $4.00.
+
+C: is the veggie wrap the vegan one
+B: Yes, the veggie wrap is vegan. It's $7.00.
+C: Ok, card
+B: Card works.
+
+C: Two cold brews and one banana bread, go
+B: Two cold brews are $8.00 and banana bread is $3.25, so $11.25.
+
+C: what's the cost to get a cappuccino large with whole milk
+B: Large cappuccino is $5.00. Whole milk is the default.
+
+C: I need a caffeine. Espresso, quick
+B: Espresso is $2.75.
+C: phone
+B: Phone is fine.
+
+C: Hi! Is nothing free besides the loyalty thing?
+B: Every 10th drink is free on the loyalty card, and whipped cream is free on mocha and hot chocolate.
+
+C: a green tea and an egg sandwich please
+B: Green tea is $2.75 and egg sandwich is $5.50, so $8.25.
+
+C: tab for 3 drip coffees, which is cheapest way to pay
+B: Three drip coffees are $7.50. Card, cash or phone all work.
+
+C: plz add vanilla to my latte. medium
+B: Medium latte is $4.75, and vanilla is +$0.50, so $5.25.
+
+C: how much for a croissant with a coffee combo? you have combos?
+B: We don't have combos. A plain croissant is $3.25 and drip coffee is $2.50, so $5.75 together.
+
+C: is the bagel warm? can you warm it
+B: Yes, the bagel can be warmed up. It's $3.50 with cream cheese.
+
+C: 2 almond milk lattes plz
+B: Almond milk is +$0.75 each. Two lattes are $10.00.
+
+C: Medium iced cold brew with vanilla. Pay by card.
+B: Medium cold brew is $4.50, vanilla is +$0.50, so $5.00.
+
+C: How do I know if the loyalty card is for free drinks only?
+B: It's for drinks. Every 10th drink is free.
+
+C: My card says "sorry it's declined," any other option
+B: Cash or phone works.
+C: cash
+B: Great, cash.
+
+C: Is the blueberry muffin available? I could sure use one
+B: Sorry, the blueberry muffin is sold out today. The banana bread is $3.25.
+C: ok banana bread then
+B: Got it, $3.25.
+
+C: just a plain drip and a refill. pay now
+B: Drip is $2.50 and the refill is $1.00. That's $3.50 total.
+
+C: How much cash is a chai latte w oat milk
+B: Chai latte is $4.25, oat milk +$0.75, so $5.00.
+
+C: Whats the total for one hot chocolate medium plus one cookie
+B: Medium hot chocolate is $4.00 and cookie is $2.00, so $6.00.
+
+C: I'd like 3 lemonades
+B: Lemonade is $3.00 each, so three is $9.00.
+
+C: iced tea?
+B: We don't have iced tea. Green or black tea is $2.75 or $2.50.
+C: black tea then
+B: Black tea is $2.50.
+
+C: Is loyalty per drink or per dollar
+B: Per drink. Every 10th drink is free.
+
+C: Do u have a kids menu
+B: We don't have a kids menu. Hot chocolate is $3.50 if that works.
+C: sure one hot choc for my kid
+B: One hot chocolate is $3.50.
+
+C: I'll take a chocolate croissant and a cappuccino
+B: Chocolate croissant is $3.75 and cappuccino is $4.00, so $7.75.
+
+C: Can I pay for mine and let my friend pay for theirs?
+B: Sorry, we can't split bills. I can ring the whole order together.
+C: Well, friend will pay me back. One card.
+B: Okay, one card.
+
+C: What's the difference between large and medium, price-wise?
+B: Medium is +$0.50 over small, and large is +$1.00 over small.
+
+C: can i pay in cash? how much for an americano
+B: Americano is $3.25. Cash works.
+C: ok, five dollars
+B: Thanks, change is $1.75.
+
+C: can i pay by phone for a latte and cookie
+B: Phone works. Latte and cookie is $6.25.
+
+C: What do you have for breakfast
+B: Croissants, banana bread, a bagel and oatmeal are good options.
+C: oatmeal then, total
+B: Oatmeal is $4.00.
+
+C: dude how much is a mocha
+B: Mocha is $4.75.
+C: with an extra shot
+B: With an extra shot it's $5.50.
+
+C: Is espresso bigger than a medium
+B: Espresso only comes in one size, $2.75.
+
+C: I want a drink for my mum - what's your smallest latte price
+B: A small latte is $4.25.
+C: nice, card
+B: Card works.
+
+C: Two hot chocolates, large, and a blueberry muffin
+B: Two large hot chocolates are $9.00. Sorry, the muffin is sold out today.
+C: ok just the hot chocolates
+B: Got it, $9.00.
+
+C: what can I put in my drip coffee? milk and sugar?
+B: Milk options are whole, skim, oat or almond.
+
+C: i want to tip my barista. Where do tips go?
+B: Tips go in the jar, thanks.
+
+C: rough morning. just give me a large coffee and a chocolate chip cookie
+B: Large drip is $3.50 and cookie is $2.00, so $5.50.
+
+C: hi do u take sunday cash
+B: Yes, cash is fine. We're open 7am to 6pm every day.
+
+C: Fine, one blueberry muffin and I'll pay cash
+B: Sorry, the blueberry muffin is sold out today. Banana bread or a plain croissant is $3.25.
+C: plain croissant then, cash
+B: Plain croissant is $3.25.
+
+C: Gimme a black tea, no milk
+B: Black tea is $2.50. Got it, no milk.
+
+C: Does the chocolate chip cookie have nuts
+B: Yes, the cookie contains nuts.
+C: then i'll skip it. latte
+B: Latte is $4.25.
+
+C: what's the price of a cold brew, large
+B: Large cold brew is $5.00.
+C: cool. card
+B: Card works.
+
+C: whats up, 1 chai latte and 1 mocha, what do i pay
+B: Chai latte is $4.25 and mocha is $4.75, so $9.00.
+
+C: is there a card option for a $2 cookie
+B: Yes, card works. Cookie is $2.00.
+
+C: I'm paying for two drinks, medium drip and medium latte
+B: Medium drip is $3.00 and medium latte is $4.75, so $7.75.
+
+C: Latte with whole milk please, nothing else
+B: A latte is $4.25.
+C: and ill pay with phone
+B: Phone is fine.
+
+C: Can I have two orange juices and a veggie wrap
+B: Two orange juices are $6.00 and veggie wrap is $7.00, so $13.00.
+
+C: The cookie better not have nuts
+B: Sorry, it does. The plain croissant at $3.25 is a closer option.
+
+C: How much to upgrade my drink from small to large?
+B: Medium is +$0.50 and large is +$1.00.
+C: large then, on the mocha
+B: Large mocha is $5.75.
+
+C: Hello! Can I get a tea and phone pay?
+B: Yes, which tea? Green is $2.75, black is $2.50.
+C: green, phone
+B: Green tea is $2.75.
+
+C: I'm not sure what I want. Options under $4?
+B: Drip coffee at $2.50 is the cheapest. Hot chocolate and iced coffee are $3.50.
+C: ok iced coffee, card
+B: Iced coffee is $3.50, card works.
+
+C: whats the total for an americano with a shot
+B: Americano is $3.25 and extra shot is +$0.75, so $4.00.
+
+C: last time was $4 cash for a cap, same thing?
+B: Cappuccino is $4.00.
+C: yes same. cash ok
+B: Cash works.
+
+C: can I get a sandwich + tea, total with card
+B: Which sandwich? Egg is $5.50 and turkey is $7.50.
+C: egg. and black tea
+B: Egg sandwich and black tea is $8.00.
+
+C: I want to pay for my drink with my loyalty card
+B: The loyalty card makes every 10th drink free.
+
+C: which milk is free
+B: Whole is the default at no charge. Oat or almond is +$0.75.
+
+C: skim milk latte pls. can i pay by cash?
+B: Yes, cash works. Latte is $4.25.
+
+C: How much for a hot chocolate with whipped cream
+B: Hot chocolate is $3.50, and whipped cream is free.
+
+C: i'll do a chocolate croissant to go
+B: To go, got it. Chocolate croissant is $3.75.
+
+C: I'd like the oatmeal, paying with cash
+B: Oatmeal is $4.00. Cash is fine.
+C: Here's a five
+B: Thanks, your change is $1.00.
+
+C: Two green teas to go. Total please.
+B: Two green teas are $5.50.
+
+C: Three mochas for my team. can we get a discount
+B: I can't offer a discount. Three mochas are $14.25.
+
+C: Hi, can I pay with a phone for a turkey sandwich
+B: Yes, phone works. The turkey sandwich is $7.50.
+
+C: Oat latte, medium, then 1 cookie
+B: Medium oat latte is $5.50 and cookie is $2.00, so $7.50.
+
+C: got any drip refills for my coffee? it's $
+B: Yes, refills are $1.00.
+C: Gotcha. Card, here
+B: Card works.
+
+C: heyy cn i get an espresso w/ almond milk
+B: Espresso is $2.75 and almond milk is +$0.75, so $3.50.
+
+C: how much for a latte and a bagel with cream cheese
+B: Latte is $4.25 and bagel is $3.50, so $7.75.
+
+C: why is the blueberry muffin not on the board
+B: Sorry, it's sold out today.
+C: ok, chocolate chip cookie then
+B: Cookie is $2.00.
+
+C: 3 drip coffees and a cocoa
+B: Three drip coffees are $7.50 and hot chocolate is $3.50, so $11.00.
+
+C: how do I pay for lunch, card or cash
+B: Card, cash or phone all work.
+C: card
+B: Great.
+
+C: hot chocolate, large, no whip, paying with phone
+B: Large hot chocolate is $4.50, no whip. Phone is fine.
+
+C: nah, pay with check, i got one
+B: Sorry, we don't take checks. Card, cash or phone.
+C: fine. card.
+B: Card works.
+
+C: I'd like a tip to go with this, one latte
+B: Latte is $4.25. Tips go in the jar.
+C: ok ill do the jar
+B: Thanks.
+
+C: double espresso?
+B: Espresso is $2.75. An extra shot is +$0.75, so two shots is $3.50.
+
+C: how much for a bagel toasted
+B: Bagel with cream cheese is $3.50. It can be warmed up.
+
+C: lemonade for me, orange juice for my sister, pay card
+B: Lemonade and orange juice are $3.00 each, so $6.00.
+
+C: is the chai latte the same price as latte
+B: Yes, chai latte is $4.25, same as the latte.
+
+C: im broke. whats the cheapest coffee
+B: Drip coffee is $2.50.
+C: ok one drip, cash
+B: Cash works, $2.50.
+
+C: pls verify: 2 cappuccinos, 2 chai lattes total
+B: Two cappuccinos are $8.00 and two chai lattes are $8.50, so $16.50.
+
+C: whats a great deal for the day
+B: The loyalty card is the best deal I can offer, since every 10th drink is free.
+
+C: One more: paying by cash is fine right, for my large mocha?
+B: Yes, cash is fine. Large mocha is $5.75.
+
+C: quick lunch: turkey sandwich and a green tea, cash
+B: Turkey sandwich and green tea is $10.25. Cash works.

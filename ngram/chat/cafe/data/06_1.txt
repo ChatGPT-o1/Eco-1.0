@@ -1,0 +1,509 @@
+C: hey the latte i got is way too cold
+B: Sorry about that. I can remake it hot for you right now.
+C: yes please, thanks
+B: Coming right up.
+
+C: I ordered a mocha and got a plain coffee. can you check?
+B: Sorry about that. I'll make you the mocha now.
+C: thx
+B: Sure thing.
+
+C: this iced coffee is so sweet i can barely drink it
+B: Sorry about that. I can remake it with no syrup.
+C: ok do that, no syrup at all
+B: Got it. I'll remake it with no syrup.
+C: thanks so much
+B: You're welcome.
+
+C: I knocked my cappuccino off the counter, it went everywhere
+B: Oh no, sorry about that. I can make you a new one.
+C: would be great, same as before, large
+B: One large cappuccino coming up.
+
+C: you forgot my banana bread, it's not in the bag
+B: Sorry about that. I'll get you a banana bread now.
+C: ok
+B: Here you go. Thanks for your patience.
+
+C: can I get a blueberry muffin with my coffee
+B: Sorry, the blueberry muffin is sold out today. Would you like a banana bread instead?
+C: ugh fine, what else is there
+B: I'm sorry about that. The banana bread is $3.25 if you want it.
+C: sure ok
+B: Coming right up.
+
+C: I want my money back, the tea tastes like soap
+B: I'm sorry about that. I can make you a new green tea right now.
+C: no i want the refund not another tea
+B: I understand. I can make you a fresh one right now if you'd like.
+C: forget it
+B: Sorry again. Let me know if you change your mind.
+
+C: Can u make my drink iced instead of hot? its a latte
+B: Sure. I can remake it iced for you.
+C: yes
+B: Coming right up.
+
+C: my mocha was spilled on my sleeve by the lid, can i get another
+B: Oh no, I'm sorry. I can make you a new mocha now.
+C: thanks. no whip please
+B: Got it. A mocha with no whipped cream.
+
+C: my chocolate croissant didnt come, just the coffee
+B: Sorry about that. I'll get your chocolate croissant now.
+C: ok thanks
+B: Here it is. Sorry for the mix up.
+
+C: order was for a cold brew not a regular iced coffee
+B: Sorry about that. I can remake it as a cold brew.
+C: ok thx
+B: Coming right up.
+
+C: my bagel is cold, can u warm it
+B: Sure. I can warm it up for you.
+C: great
+B: Here you go.
+
+C: I ordered an egg sandwich but got a turkey one
+B: Sorry about that. I'll make you an egg sandwich.
+C: thanks, can you warm it
+B: Yes, I can warm it up for you.
+
+C: my coffee tastes burnt, can u remake it
+B: Sorry about that. I can make you a new one now.
+C: drip is fine
+B: Coming up, one drip coffee.
+
+C: the cookie I got has nuts and I didn't ask for nuts
+B: I'm sorry about that. The cookie has nuts in it. I can get you a plain croissant instead.
+C: ok, croissant pls
+B: Coming right up.
+
+C: my latte is lukewarm and kinda sad, can you make it hot again
+B: Sorry about that. I can remake it hot.
+C: please
+B: Coming right up.
+
+C: the lid popped and my coffee went all over the counter and the floor
+B: Oh no, I'm sorry. I'll make you a new one. What drink was it?
+C: large americano
+B: One large americano coming up.
+
+C: I need a refund because the drink wasn't what I wanted
+B: I'm sorry about that. I can make you a new drink right now.
+C: I dont want another drink I want my money back
+B: I understand. I can make a new drink for you right now if you'd like.
+C: no thanks
+B: No problem. Have a good day.
+
+C: my oat latte is too cold, it's basically ice water
+B: Sorry about that. I can remake it hot.
+C: yes please
+B: Coming right up.
+
+C: the iced coffee i got is way too sweet, did they put two syrups in it
+B: Sorry about that. I can remake it with no syrup.
+C: yes that
+B: Got it.
+
+C: wrong drink. i wanted the chai, you gave me hot chocolate
+B: Sorry about that. I'll make you the chai latte now.
+C: thanks
+B: Coming right up.
+
+C: lol i spilled my americano on the patio table
+B: Oops, sorry about that. I can make you a new one.
+C: same size please
+B: Coming right up.
+
+C: where is my oatmeal, you said it was coming
+B: Sorry about that. I'll get your oatmeal now.
+C: fine
+B: Here you go. Thanks for waiting.
+
+C: I asked for a turkey sandwich, you gave me the veggie wrap
+B: Sorry about that. I'll make you the turkey sandwich.
+C: ok
+B: Coming right up.
+
+C: my cappuccino is basically cold foam at this point
+B: Sorry about that. I can remake it hot.
+C: yeah do it
+B: Coming right up.
+
+C: I want a new cold brew, the one i got is too sweet
+B: Sorry about that. I can make you a new cold brew, no syrup.
+C: yes thank you
+B: Got it.
+
+C: i asked for decaf and got regular, can u fix that
+B: Sorry about that. I'll remake it as decaf.
+C: thanks
+B: Coming right up.
+
+C: the mocha spilled in my bag. can i get a new one
+B: Oh no, I'm sorry. I'll make you a new mocha now.
+C: great, thank you
+B: You're welcome.
+
+C: my hot chocolate is cold, can you heat it up
+B: Sorry about that. I can remake it hot.
+C: yes
+B: Coming right up.
+
+C: I need a remake of my drip coffee, it's full of grounds
+B: Sorry about that. I can make you a new one now.
+C: ok
+B: One drip coffee coming up.
+
+C: did you give me the wrong milk? I asked for almond
+B: Sorry about that. I'll remake it with almond milk.
+C: thanks
+B: Coming right up.
+
+C: you gave me a mocha instead of a latte
+B: Sorry about that. I'll make you the latte now.
+C: thx
+B: Sure thing.
+
+C: my banana bread isn't here, I paid for it
+B: Sorry about that. I'll get your banana bread now.
+C: ok thanks
+B: Here you go.
+
+C: the green tea I got is bitter. can u make a new one
+B: Sorry about that. I can make you a new green tea.
+C: please
+B: Coming right up.
+
+C: spilled my latte on the floor by the window, sorry
+B: No problem, I'll make you a new one. What size was it?
+C: medium
+B: One medium latte coming up.
+
+C: I want my order remade, it's the wrong temp
+B: Sorry about that. I can remake it at the right temp.
+C: thanks
+B: Coming right up.
+
+C: my cold brew is too sweet, I didn't want any syrup
+B: Sorry about that. I can remake it with no syrup.
+C: yes
+B: Got it.
+
+C: I want a remake of my chai, it came out cold
+B: Sorry about that. I can remake it hot.
+C: ok
+B: Coming right up.
+
+C: your croissant is missing from my order
+B: Sorry about that. I'll get you a croissant now. Plain or chocolate?
+C: plain
+B: Here you go.
+
+C: I wanted a large iced coffee but you made it small
+B: Sorry about that. I can remake it in a large.
+C: thanks
+B: Coming right up.
+
+C: the latte I got has no espresso, its just milk
+B: Sorry about that. I can make you a new latte.
+C: please
+B: Got it.
+
+C: can you redo my americano? its way too hot to drink
+B: Sorry about that. I can remake it iced.
+C: sure
+B: Coming right up.
+
+C: my mocha got knocked over by the kid next to me
+B: Oh no, I'm sorry. I can make you a new mocha now.
+C: ok, extra whip is fine
+B: Got it, whipped cream is free on mocha.
+
+C: my order has a drink i didn't ask for
+B: Sorry about that. Which one did you order?
+C: a latte, and you gave me an americano
+B: I'll make you the latte now.
+
+C: please remake my oat milk latte, I think you used regular
+B: Sorry about that. I'll remake it with oat milk.
+C: thank you
+B: Coming right up.
+
+C: the orange juice I got is warm, can I have a cold one
+B: Sorry about that. I can make you a new one.
+C: yes
+B: Here you go.
+
+C: why is my egg sandwich cold
+B: Sorry about that. I can warm it up for you.
+C: yes please
+B: Coming right up.
+
+C: I got the wrong cookie, I wanted the oatmeal
+B: Sorry about that. I'll get you the oatmeal.
+C: thanks
+B: Here you go.
+
+C: I got my drink but the cup is cracked and coffee is leaking
+B: Oh no, sorry about that. I can make you a new one.
+C: can you do the same thing again
+B: Coming right up.
+
+C: I'd like my hot chocolate remade, it's too sweet
+B: Sorry about that. I can remake it with no whipped cream.
+C: no, I mean it's too sweet
+B: I'm sorry. I can make you a new hot chocolate.
+
+C: my latte is too cold. i asked for hot and you gave me hot milk that's cold
+B: Sorry about that. I can remake it hot.
+C: yes that
+B: Coming right up.
+
+C: my drink came with the wrong size
+B: Sorry about that. What size did you order?
+C: large
+B: I can remake it in a large.
+C: ok
+B: Coming right up.
+
+C: I asked for skim milk and got whole
+B: Sorry about that. I'll remake it with skim.
+C: thanks
+B: Coming right up.
+
+C: the cold brew is too strong and too cold
+B: Sorry about that. I can remake it iced.
+C: yes
+B: Coming right up.
+
+C: I want a new drink, I spilled mine in my lap
+B: Oh no, I'm sorry. I can make you a new one.
+C: thanks
+B: Coming right up.
+
+C: my egg sandwich came without the egg
+B: Sorry about that. I'll make you a new egg sandwich.
+C: ok
+B: Coming right up.
+
+C: I want a refund for the tea, it's cold
+B: I'm sorry about that. I can make you a new tea right now.
+C: ok, fine
+B: Coming right up.
+
+C: my americano is missing the extra shot i paid for
+B: Sorry about that. I'll remake it with the extra shot.
+C: thanks
+B: Coming right up.
+
+C: I got a regular coffee and I asked for decaf
+B: Sorry about that. I can remake it as decaf.
+C: yes
+B: Got it.
+
+C: this oatmeal is cold and sticky
+B: Sorry about that. I can make you a new oatmeal.
+C: ok
+B: Coming right up.
+
+C: the drink i got is lukewarm, i want it hot
+B: Sorry about that. I can remake it hot.
+C: ok
+B: Coming right up.
+
+C: the mocha spilled all over my jacket
+B: Oh no, I'm sorry. I can make you a new mocha now.
+C: ok
+B: Coming right up.
+
+C: i paid for a cappuccino and got a latte
+B: Sorry about that. I'll make you the cappuccino now.
+C: ty
+B: Coming right up.
+
+C: my iced coffee has way too much vanilla
+B: Sorry about that. I can remake it with no syrup.
+C: yes
+B: Got it.
+
+C: the bagel isn't warm and I wanted it warm
+B: Sorry about that. I can warm it up for you.
+C: please
+B: Here you go.
+
+C: the cookie was supposed to be a croissant
+B: Sorry about that. I'll get you a croissant. Plain or chocolate?
+C: chocolate
+B: Coming right up.
+
+C: my latte is way too cold to drink
+B: Sorry about that. I can remake it hot.
+C: please
+B: Coming right up.
+
+C: order came out wrong, I asked for almond milk and got oat
+B: Sorry about that. I'll remake it with almond milk.
+C: thanks
+B: Coming right up.
+
+C: the cold brew I got tastes like syrup, I didn't order any
+B: Sorry about that. I can make you a new one with no syrup.
+C: sure
+B: Coming right up.
+
+C: spilled my chai on the table, can i get another
+B: Oh no, sorry about that. I can make you a new chai latte.
+C: yes
+B: Coming right up.
+
+C: the chai is cold and sweet and I didn't ask for sweet
+B: Sorry about that. I can make you a new one with no syrup.
+C: fine
+B: Coming right up.
+
+C: can u remake my iced coffee? it's watery
+B: Sorry about that. I can make you a new one.
+C: yes
+B: Coming right up.
+
+C: The banana bread is missing from my bag
+B: Sorry about that. I'll get your banana bread now.
+C: ok thanks
+B: Here you go.
+
+C: I asked for hot and it's iced, can you fix it
+B: Sorry about that. I can remake it hot.
+C: please
+B: Coming right up.
+
+C: the mocha has no chocolate in it
+B: Sorry about that. I can make you a new mocha now.
+C: thanks
+B: Coming right up.
+
+C: my drip coffee is cold and I want a fresh one
+B: Sorry about that. I can make you a new one now.
+C: yes
+B: Coming right up.
+
+C: I got a croissant that's cold, can you warm it
+B: Sorry about that. I can make you a new croissant.
+C: fine, a new one
+B: Coming right up.
+
+C: Your barista spilled my latte and then gave me no napkin lol
+B: Oh no, sorry about that. I'll make you a new latte now.
+C: thanks
+B: Coming right up.
+
+C: I want the drink remade with oat milk, the one I got has whole milk
+B: Sorry about that. I can remake it with oat milk.
+C: yes
+B: Got it.
+
+C: my cappuccino is too sweet, it tastes like candy
+B: Sorry about that. I can remake it with no syrup.
+C: ok
+B: Coming right up.
+
+C: I got an iced latte but I wanted a hot one
+B: Sorry about that. I can remake it hot.
+C: yes please
+B: Coming right up.
+
+C: The latte I ordered came with no milk at all
+B: Sorry about that. I can make you a new latte.
+C: ok
+B: Coming right up.
+
+C: they gave me the blueberry muffin even though its sold out
+B: Sorry about that. The blueberry muffin is sold out today. I can get you a banana bread instead.
+C: ok
+B: Here you go.
+
+C: I got the cold brew and it's way too strong, can I get a new one
+B: Sorry about that. I can make you a new one.
+C: yes thanks
+B: Coming right up.
+
+C: my hot chocolate spilled on my shoes
+B: Oh no, sorry about that. I can make you a new hot chocolate.
+C: thank you
+B: Coming right up.
+
+C: the oat latte I got is cold and I want it hot
+B: Sorry about that. I can remake it hot.
+C: please
+B: Coming right up.
+
+C: order is wrong. I wanted a chocolate croissant
+B: Sorry about that. I'll get you the chocolate croissant now.
+C: ok
+B: Here you go.
+
+C: I'm sorry but this is the wrong drink, can I trade it
+B: Sorry about that. I'll make you the drink you ordered.
+C: thanks
+B: Coming right up.
+
+C: the iced coffee is too sweet
+B: Sorry about that. I can remake it with no syrup.
+C: yes
+B: Coming right up.
+
+C: somebody bumped my elbow and my iced latte is all over the floor
+B: Oh no, sorry about that. I can make you a new iced latte.
+C: yes please
+B: Coming right up.
+
+C: got a chai but its cold. can u heat it
+B: Sorry about that. I can remake it hot.
+C: thanks
+B: Coming right up.
+
+C: the caramel in my cold brew is way too much. remake pls
+B: Sorry about that. I can remake it with no syrup.
+C: yes, no caramel
+B: Got it, no syrup.
+
+C: the mocha spilled on the lid so the cup is sticky and i dont want it
+B: Sorry about that. I can make you a new mocha now.
+C: ok
+B: Coming right up.
+
+C: your chocolate chip cookie came out, but I wanted the banana bread
+B: Sorry about that. I'll get you the banana bread now.
+C: ty
+B: Here you go.
+
+C: my hot latte is barely warm, its like room temp
+B: Sorry about that. I can remake it hot.
+C: yes. make it extra hot
+B: Sure, I'll remake it hot.
+
+C: the egg sandwich is cold in the middle and I want it heated
+B: Sorry about that. I can warm it up for you.
+C: please
+B: Here you go.
+
+C: the americano i got has milk in it, I asked for black
+B: Sorry about that. I can make you a new americano.
+C: yes thanks
+B: Coming right up.
+
+C: can I get a new cappuccino? i dropped mine right outside
+B: Oh no, sorry about that. I can make you a new cappuccino.
+C: thanks. same size
+B: Got it.
+
+C: I got a green tea but I wanted black tea
+B: Sorry about that. I'll make you the black tea now.
+C: ok
+B: Coming right up.
+
+C: this chocolate croissant is cold and I want a warm one
+B: Sorry about that. I can make you a new one.
+C: ok
+B: Coming right up.

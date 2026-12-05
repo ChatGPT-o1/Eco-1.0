@@ -83,16 +83,17 @@ def featurize(msg, cues):
     return x
 
 
-def profile_groups(data, n_groups, min_count=5, seed=0):
+def profile_groups(data, n_groups, min_count=5, seed=0, names=None):
     """Word groups by counting: each word's profile is how much each reply intent becomes more or less likely after
     a message containing it; k-means groups words with similar profiles. Not learned, so they cost no parameters."""
-    K = len(NAMES)
+    names = names or NAMES
+    K = len(names)
     cnt = collections.Counter(w for m, _ in data for w in set(WORD.findall(m.lower())))
     vocab = [w for w, c in cnt.items() if c >= min_count]
     vid = {w: i for i, w in enumerate(vocab)}
     M, prior = np.zeros((len(vocab), K)), np.zeros(K)
     for m, l in data:
-        k = NAMES.index(l); prior[k] += 1
+        k = names.index(l); prior[k] += 1
         for w in set(WORD.findall(m.lower())):
             if w in vid: M[vid[w], k] += 1
     prior = np.maximum(prior / prior.sum(), 1e-6)  # an intent absent from small data must not divide by zero
@@ -121,9 +122,10 @@ def featurize_groups(msg, groups, n_groups, cues):
     return x
 
 
-def pick_cues(data, n):
+def pick_cues(data, n, names=None, min_df=30):
     """The n message words that tell the most about the reply's intent (mutual information), found by counting."""
-    K, N = len(NAMES), len(data)
+    names = names or NAMES
+    K, N = len(names), len(data)
     py = collections.Counter(l for _, l in data)
     df, joint = collections.Counter(), collections.Counter()
     for m, l in data:
@@ -131,14 +133,14 @@ def pick_cues(data, n):
             df[w] += 1; joint[w, l] += 1
     def mi(w):
         s = 0.0
-        for l in NAMES:
+        for l in names:
             for present in (1, 0):
                 c = joint[w, l] if present else py[l] - joint[w, l]
                 pw = df[w] / N if present else 1 - df[w] / N
                 if c > 0:
                     s += c / N * np.log((c / N) / (pw * py[l] / N))
         return s
-    return sorted((w for w in df if df[w] >= 30), key=mi, reverse=True)[:n]
+    return sorted((w for w in df if df[w] >= min_df), key=mi, reverse=True)[:n]
 
 
 def train(X, y, K, epochs=60, lr=0.05, l2=1e-4, seed=0):
@@ -160,14 +162,14 @@ def train(X, y, K, epochs=60, lr=0.05, l2=1e-4, seed=0):
     return W, b
 
 
-def train_mlp(X, y, K, H, epochs=80, lr=0.01, l2=1e-4, seed=0):
+def train_mlp(X, y, K, H, epochs=80, lr=0.01, l2=1e-4, seed=0, balance=True):
     """inputs -> H tanh units -> K intents. The hidden units can combine inputs (how + much = a price question),
     which a single layer cannot. Class-balanced like train()."""
     rng = np.random.default_rng(seed)
     F = X.shape[1]
     P = {"W1": rng.normal(0, 1 / np.sqrt(F), (F, H)), "b1": np.zeros(H), "W2": rng.normal(0, 1 / np.sqrt(H), (H, K)), "b2": np.zeros(K)}
     m = {k: 0 * v for k, v in P.items()}; v = {k: 0 * x for k, x in P.items()}; t = 0
-    cw = len(y) / (K * np.maximum(np.bincount(y, minlength=K), 1))
+    cw = len(y) / (K * np.maximum(np.bincount(y, minlength=K), 1)) if balance else np.ones(K)
     for _ in range(epochs):
         for idx in np.array_split(rng.permutation(len(X)), max(1, len(X) // 256)):
             h = np.tanh(X[idx] @ P["W1"] + P["b1"]); z = h @ P["W2"] + P["b2"]

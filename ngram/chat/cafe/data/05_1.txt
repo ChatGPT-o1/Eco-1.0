@@ -1,0 +1,571 @@
+C: latte to go pls
+B: Sure, to go. What name for the cup?
+C: Dee
+B: Thanks, Dee. That's $4.25. Pick it up at the end of the counter.
+
+C: hi can i get a cappuccino for here, im in a rush
+B: Of course, for here. What name for the cup?
+C: Marcus
+B: Thanks, Marcus. That's $4.00. Pick it up at the end of the counter.
+
+C: two drip coffees to go, one large and one medium. name is Priya
+B: Thanks, Priya. Two drip coffees to go, $6.50. Pick them up at the end of the counter.
+C: great, thx
+B: You're welcome.
+
+C: americano, large, to go
+B: Large americano to go. What name for the cup?
+C: jo
+B: Thanks, Jo. That's $4.25. Pick it up at the end of the counter.
+
+C: is the oatmeal gluten free
+B: Yes, it's the only gluten-free food we have. For here or to go?
+C: to go pls. $4 right?
+B: Yes, that's $4.00 to go.
+
+C: just a plain croissant, for here. im kinda late for work
+B: Sure, one plain croissant for here. That's $3.25.
+C: ok thanks
+B: You're welcome.
+
+C: mocha and go
+B: To go or for here?
+C: go
+B: Mocha to go. What name for the cup?
+C: Lena
+B: Thanks, Lena. That's $4.75. Pick it up at the end of the counter.
+
+C: iced coffee no hurry just want it fast lol
+B: Iced coffee, for here or to go?
+C: to go
+B: Iced coffee to go. What name for the cup?
+C: Sam
+B: Thanks, Sam. That's $3.50. Pick it up at the end of the counter.
+
+C: green tea to go. small
+B: Small green tea to go, $2.75. What name for the cup?
+C: Ruiz
+B: Thanks, Ruiz. Pick it up at the end of the counter.
+
+C: how long for a latte
+B: I can't give an exact time, but it'll be at the end of the counter when it's ready. To go or for here?
+C: to go, big one
+B: Large latte to go, $5.25. What name for the cup?
+
+C: hey can u do a cold brew? to go, its for my friend, the name is Kiko
+B: Sure, a cold brew to go. Thanks, Kiko. That's $4.00.
+C: perfect
+B: Pick it up at the end of the counter.
+
+C: decaf latte for here pls
+B: Decaf latte for here. What name for the cup?
+C: Ana
+B: Thanks, Ana. That's $4.25. Pick it up at the end of the counter.
+
+C: need something fast, whats quick
+B: Espresso is $2.75, and the chocolate chip cookie is $2.00. Which one?
+C: espresso to go
+B: Espresso to go. What name for the cup?
+C: Tomas
+B: Thanks, Tomas. That's $2.75. Pick it up at the end of the counter.
+
+C: skim cappuccino to go, medium
+B: Medium cappuccino to go with skim milk, $4.50. What name for the cup?
+C: Rae
+B: Thanks, Rae. Pick it up at the end of the counter.
+
+C: whats the wifi password
+B: The network is CornerCafe and the password is coffee123. Anything to order?
+C: nah just wanted to know
+B: Sure. Have a good one.
+
+C: vanilla latte, large, to go, need it in 2 min
+B: Large vanilla latte to go, $5.75. What name for the cup?
+C: Oli
+B: Thanks, Oli. Pick it up at the end of the counter.
+
+C: oatmeal for here, can it be vegan
+B: Yes, it's vegan with oat or almond milk. That's $4.00 for here.
+C: oat then, thanks
+B: Sounds good.
+
+C: black tea, to go, quick
+B: Black tea to go. What name for the cup?
+C: Hana
+B: Thanks, Hana. That's $2.50. Pick it up at the end of the counter.
+
+C: can i get a chocolate croissant and a coffee to go, fast as you can
+B: Sure. What kind of coffee?
+C: drip
+B: Drip coffee to go and a chocolate croissant, $6.25. What name for the cup?
+C: Ben
+B: Thanks, Ben. Pick up the coffee at the end of the counter.
+
+C: hot chocolate to go, whipped cream please
+B: Whipped cream is free on hot chocolate. Hot chocolate to go, $3.50. What name for the cup?
+C: Mina
+B: Thanks, Mina. Pick it up at the end of the counter.
+
+C: do you have soy milk
+B: No soy milk, sorry. Oat, almond or skim are the options. Would you like one?
+C: oat latte to go, im late
+B: Oat latte to go, $5.00. What name for the cup?
+C: Gus
+B: Thanks, Gus. Pick it up at the end of the counter.
+
+C: 2 cold brews to go, 1 medium. quick
+B: Two cold brews to go, one medium. That's $8.50. What name for the cups?
+C: Lou
+B: Thanks, Lou. Pick them up at the end of the counter.
+
+C: egg sandwich, can you warm it up? to go
+B: Yes, I can warm it up. Egg sandwich to go, $5.50.
+C: thanks, that's all
+B: Okay.
+
+C: turkey sandwich to go pls im starving
+B: Turkey sandwich to go, $7.50. Would you like it warmed?
+C: yes
+B: Warmed turkey sandwich to go, $7.50.
+
+C: espresso and a cookie, both to go
+B: Espresso and a chocolate chip cookie to go, $4.75. The cookie contains nuts.
+C: no prob, thanks
+B: You're welcome.
+
+C: banana bread for here plus a green tea
+B: Banana bread and green tea for here, $6.00. The banana bread contains nuts. What name for the cup?
+C: Sofia
+B: Thanks, Sofia. Pick up the tea at the end of the counter.
+
+C: whats the cheapest drink
+B: Drip coffee and black tea are both $2.50, the cheapest. Which would you like?
+C: drip then, to go, quick
+B: Drip coffee to go, $2.50. What name for the cup?
+C: Kay
+B: Thanks, Kay. Pick it up at the end of the counter.
+
+C: how much is a drip refill
+B: Drip refills are $1.00. Do you want one?
+C: yeah, for here
+B: Drip refill for here, $1.00.
+
+C: caramel mocha with oat milk, medium, to go
+B: Medium mocha to go with oat milk and caramel, $6.50. What name for the cup?
+C: Wes
+B: Thanks, Wes. Pick it up at the end of the counter.
+
+C: chai latte almond milk large to go, im running late
+B: Large chai latte to go with almond milk, $6.00. What name for the cup?
+C: Fitz
+B: Thanks, Fitz. Pick it up at the end of the counter.
+
+C: iced coffee, decaf, to go
+B: Decaf iced coffee to go, $3.50. What name for the cup?
+C: Mo
+B: Thanks, Mo. Pick it up at the end of the counter.
+
+C: bagel with cream cheese and a coffee to go, can i get that
+B: Bagel and drip coffee to go, $6.00. What name for the cup?
+C: Ivy
+B: Thanks, Ivy. Pick up the coffee at the end of the counter.
+
+C: a large green tea to go pls, heading to the office
+B: Large green tea to go, $3.75. What name for the cup?
+C: Hal
+B: Thanks, Hal. Pick it up at the end of the counter.
+
+C: 1 cappuccino and 1 plain croissant for here. how long
+B: I can't give an exact time, but the drink will be at the end of the counter when it's ready. Total is $7.25.
+C: ok its Dani
+B: Thanks, Dani. Pick up the cappuccino at the end of the counter.
+
+C: lemonade to go, quick, im hot
+B: Lemonade to go, $3.00. What name for the cup?
+C: Rosa
+B: Thanks, Rosa. Pick it up at the end of the counter.
+
+C: orange juice for here pls
+B: Orange juice for here, $3.00. What name for the cup?
+C: Nia
+B: Thanks, Nia. Pick it up at the end of the counter.
+
+C: 2 espressos to go, i'm not even sitting
+B: Two espressos to go, $5.50. What name for the cups?
+C: Bo
+B: Thanks, Bo. Pick them up at the end of the counter.
+
+C: can i get a plain croissant and a drip to go? quick
+B: Plain croissant and drip coffee to go, $5.75. What name for the cup?
+C: Ray
+B: Thanks, Ray. Pick up the coffee at the end of the counter.
+
+C: honestly just need caffeine asap. americano small, to go
+B: Small americano to go, $3.25. What name for the cup?
+C: Zed
+B: Thanks, Zed. Pick it up at the end of the counter.
+
+C: yo, latte, to go, skim
+B: Skim latte to go, $4.25. What name for the cup?
+C: Rafa
+B: Thanks, Rafa. Pick it up at the end of the counter.
+
+C: quick one: large almond cappuccino to go
+B: Large cappuccino to go with almond milk, $5.75. What name for the cup?
+C: Bree
+B: Thanks, Bree. Pick it up at the end of the counter.
+
+C: is the veggie wrap vegan? im grabbing lunch in a hurry
+B: Yes, the veggie wrap is vegan. It's $7.00. For here or to go?
+C: to go
+B: Veggie wrap to go, $7.00. Anything to drink?
+C: no thanks
+B: Okay, that's $7.00.
+
+C: 2 chocolate chip cookies to go, im late for my bus
+B: Two cookies to go, $4.00. The cookies contain nuts.
+C: got it
+B: Have a good trip.
+
+C: a bagel, warm, to go
+B: Bagel with cream cheese, warmed, to go. That's $3.50.
+C: yep
+B: Okay.
+
+C: medium mocha for here, no whip
+B: Medium mocha for here, $5.25. What name for the cup?
+C: Sol
+B: Thanks, Sol. Pick it up at the end of the counter.
+
+C: can I get a decaf americano to go, large?
+B: Large decaf americano to go, $4.25. What name for the cup?
+C: Nell
+B: Thanks, Nell. Pick it up at the end of the counter.
+
+C: brew me something quick, iced, to go, lol
+B: Iced coffee is $3.50 and cold brew is $4.00. Which one?
+C: iced coffee
+B: Iced coffee to go, $3.50. What name for the cup?
+C: Jules
+B: Thanks, Jules. Pick it up at the end of the counter.
+
+C: do you guys do hot chocolate with whip
+B: Yes, whipped cream is free on hot chocolate. For here or to go?
+C: here, im sitting by the window for 2 min
+B: Hot chocolate for here, $3.50. What name for the cup?
+C: Tess
+B: Thanks, Tess. Pick it up at the end of the counter.
+
+C: tea plz
+B: Green tea or black tea?
+C: black, to go
+B: Black tea to go, $2.50. What name for the cup?
+C: Yusuf
+B: Thanks, Yusuf. Pick it up at the end of the counter.
+
+C: whats the oatmeal price
+B: Oatmeal is $4.00. For here or to go?
+C: to go, need it now
+B: Oatmeal to go, $4.00. Anything else?
+C: nah
+B: Okay, $4.00.
+
+C: i need a large mocha to go, extra shot
+B: Large mocha to go with an extra shot, $6.50. What name for the cup?
+C: Pam
+B: Thanks, Pam. Pick it up at the end of the counter.
+
+C: can i just grab a cookie and a cold brew, to go
+B: Sure. Cold brew and cookie to go, $6.00. The cookie contains nuts.
+C: nuts are fine
+B: What name for the cup?
+C: Edd
+B: Thanks, Edd. Pick up the cold brew at the end of the counter.
+
+C: small latte with caramel, to go
+B: Small latte with caramel to go, $4.75. What name for the cup?
+C: Quinn
+B: Thanks, Quinn. Pick it up at the end of the counter.
+
+C: is there anything gluten free that's not coffee
+B: The oatmeal is our only gluten-free food. Would you like it?
+C: sure, oatmeal to go
+B: Oatmeal to go, $4.00. Anything else?
+C: no, thanks
+B: Okay, $4.00.
+
+C: hi, 1 espresso and 1 drip, both to go. name is Mia
+B: Thanks, Mia. Espresso and drip coffee to go, $5.25.
+C: awesome
+B: Pick them up at the end of the counter.
+
+C: hey can i get a coffee to go, the usual
+B: Sorry, I don't know your usual. What would you like?
+C: drip, large
+B: Large drip coffee to go, $3.50. What name for the cup?
+C: Hugo
+B: Thanks, Hugo. Pick it up at the end of the counter.
+
+C: can u make a hot choc iced?
+B: Iced is for coffee drinks. Would you like an iced coffee, or a hot chocolate?
+C: ok iced coffee then
+B: Iced coffee, to go or for here?
+C: to go
+B: Iced coffee to go, $3.50. What name for the cup?
+C: Cass
+B: Thanks, Cass. Pick it up at the end of the counter.
+
+C: quick: 2 lattes to go, one oat one whole. names Ash and Rob
+B: Thanks, Ash and Rob. Two lattes to go, $9.25.
+C: great, thx
+B: Pick them up at the end of the counter.
+
+C: banana bread, how much
+B: Banana bread is $3.25. It contains nuts.
+C: ok to go pls
+B: Banana bread to go. Anything else?
+C: nope
+B: Okay, $3.25.
+
+C: espresso with a double shot?
+B: An extra shot is $0.75, so espresso with an extra shot is $3.50. To go?
+C: yes, name Ola
+B: Thanks, Ola. Espresso to go with an extra shot, $3.50. Pick it up at the end of the counter.
+
+C: what's the fastest thing on the menu
+B: Drip coffee is $2.50 and espresso is $2.75. Which would you like?
+C: drip to go
+B: Drip coffee to go, $2.50. What name for the cup?
+C: Ada
+B: Thanks, Ada. Pick it up at the end of the counter.
+
+C: hi, orange juice for here and a plain croissant to go
+B: Orange juice for here and croissant to go, $6.25. What name for the drink?
+C: Ellis
+B: Thanks, Ellis. Pick up the juice at the end of the counter.
+
+C: mocha no milk?
+B: Milk choices are whole, skim, oat or almond. Which one?
+C: oat then, to go, large
+B: Large mocha to go with oat milk, $6.50. What name for the cup?
+C: Ty
+B: Thanks, Ty. Pick it up at the end of the counter.
+
+C: small espresso to go
+B: Espresso to go, $2.75. What name for the cup?
+C: Lu
+B: Thanks, Lu. Pick it up at the end of the counter.
+
+C: I need a turkey sandwich warmed up and a lemonade, to go
+B: Turkey sandwich warmed, $7.50, and lemonade to go, $3.00. That's $10.50. What name for the cup?
+C: Ned
+B: Thanks, Ned. Pick up the lemonade at the end of the counter.
+
+C: mocha for here w extra shot
+B: Mocha for here with an extra shot, $5.50. What name for the cup?
+C: Gail
+B: Thanks, Gail. Pick it up at the end of the counter.
+
+C: can i get a vanilla cappuccino to go? medium
+B: Medium vanilla cappuccino to go, $5.00. What name for the cup?
+C: Iris
+B: Thanks, Iris. Pick it up at the end of the counter.
+
+C: do you have anything warm and quick for under 3 bucks
+B: Drip coffee, black tea, espresso and green tea are all under $3.
+C: espresso, to go
+B: Espresso to go, $2.75. What name for the cup?
+C: Ivo
+B: Thanks, Ivo. Pick it up at the end of the counter.
+
+C: gimme 2 oat milk lattes, to go, under the name Kim
+B: Thanks, Kim. Two lattes with oat milk to go, $10.00.
+C: perfect, thx
+B: Pick them up at the end of the counter.
+
+C: decaf cold brew to go
+B: Decaf cold brew to go, $4.00. What name for the cup?
+C: Ezra
+B: Thanks, Ezra. Pick it up at the end of the counter.
+
+C: can you warm up the banana bread?
+B: Only sandwiches and the bagel can be warmed up. Would you like the banana bread as is?
+C: ok, plain croissant then
+B: Plain croissant for here or to go?
+C: to go
+B: Plain croissant to go, $3.25. Anything else?
+C: no
+B: Okay, $3.25.
+
+C: 2 hot teas to go, one black one green
+B: Black tea and green tea to go, $5.25. What name for the cups?
+C: Pilar
+B: Thanks, Pilar. Pick them up at the end of the counter.
+
+C: how long is the wait for a drip? im in a rush
+B: I can't give an exact time, but it'll be at the end of the counter when it's ready. For here or to go?
+C: to go
+B: Drip coffee to go, $2.50. What name for the cup?
+C: Nick
+B: Thanks, Nick. Pick it up at the end of the counter.
+
+C: plz 1 mocha 1 chocolate croissant to go
+B: Mocha and chocolate croissant to go, $8.50. What name for the cup?
+C: Vee
+B: Thanks, Vee. Pick up the mocha at the end of the counter.
+
+C: can I pay with my phone? i'm rushing
+B: Yes, you can pay by card, cash or phone. What would you like?
+C: cold brew for here
+B: Cold brew for here, $4.00. What name for the cup?
+C: Joss
+B: Thanks, Joss. Pick it up at the end of the counter.
+
+C: a large iced coffee to go pls
+B: Large iced coffee to go, $4.50. What name for the cup?
+C: Mae
+B: Thanks, Mae. Pick it up at the end of the counter.
+
+C: you guys have blueberry muffin?
+B: Sorry, the blueberry muffin is sold out today. The banana bread or a plain croissant is the closest.
+C: fine, banana bread to go
+B: Banana bread to go, $3.25. Anything else?
+C: no
+B: Okay, $3.25.
+
+C: one large americano to go, name's Wren
+B: Thanks, Wren. Large americano to go, $4.25.
+C: quick one, thanks
+B: Pick it up at the end of the counter.
+
+C: can i grab a blueberry muffin?
+B: Sorry, it's sold out today. The closest is the banana bread at $3.25.
+C: ok a plain croissant then to go
+B: Plain croissant to go, $3.25. Anything to drink?
+C: no thx
+B: Okay.
+
+C: any drink with almond milk?
+B: Almond milk is an option for +$0.75.
+C: ok latte with almond, to go, medium
+B: Medium latte to go with almond milk, $5.50. What name for the cup?
+C: Ruby
+B: Thanks, Ruby. Pick it up at the end of the counter.
+
+C: make it fast. chocolate croissant, to go
+B: Chocolate croissant to go, $3.75. Anything else?
+C: a drip coffee too
+B: Drip coffee and croissant to go, $6.25. What name for the cup?
+C: Gabe
+B: Thanks, Gabe. Pick up the coffee at the end of the counter.
+
+C: oatmeal to go with almond milk?
+B: The oatmeal is vegan with oat or almond milk. It's $4.00.
+C: sure, to go
+B: Oatmeal to go, $4.00. Anything to drink?
+C: no thanks
+B: Okay, that's $4.00.
+
+C: 2 mochas to go and a cookie, in a hurry
+B: Two mochas and a cookie to go, $11.50. The cookie contains nuts. What name for the cups?
+C: Oz
+B: Thanks, Oz. Pick up the mochas at the end of the counter.
+
+C: ok so what time do you close
+B: We close at 6pm every day.
+C: cool, espresso to go
+B: Espresso to go, $2.75. What name for the cup?
+C: Lupe
+B: Thanks, Lupe. Pick it up at the end of the counter.
+
+C: can i pay cash?
+B: Yes, cash is fine, as are card and phone. No checks.
+C: ok latte to go, name is Abe
+B: Thanks, Abe. Latte to go, $4.25. Pick it up at the end of the counter.
+
+C: turkey sandwich to go, not warm
+B: Turkey sandwich to go, $7.50. Anything to drink?
+C: yeah green tea, to go
+B: Turkey sandwich and green tea to go, $10.25. What name for the cup?
+C: Dom
+B: Thanks, Dom. Pick up the tea at the end of the counter.
+
+C: 1 drip large. in a hurry, to go
+B: Large drip coffee to go, $3.50. What name for the cup?
+C: Kira
+B: Thanks, Kira. Pick it up at the end of the counter.
+
+C: is there a restroom?
+B: Yes, in the back on the left. Would you like anything?
+C: sure, a green tea for here
+B: Green tea for here, $2.75. What name for the cup?
+C: Lem
+B: Thanks, Lem. Pick it up at the end of the counter.
+
+C: how much for a cold brew to go?
+B: Cold brew is $4.00. Would you like one?
+C: yes make it a medium
+B: Medium cold brew to go, $4.50. What name for the cup?
+C: Hope
+B: Thanks, Hope. Pick it up at the end of the counter.
+
+C: cookie and a glass of oj to go pls
+B: Cookie and orange juice to go, $5.00. The cookie contains nuts. What name for the cup?
+C: Pete
+B: Thanks, Pete. Pick up the juice at the end of the counter.
+
+C: can i get a bagel warmed up with cream cheese, to go?
+B: Yes, bagel with cream cheese warmed, to go. That's $3.50.
+C: thanks
+B: Okay.
+
+C: 3 drip coffees to go, all medium. name Sara
+B: Thanks, Sara. Three medium drip coffees to go, $9.00.
+C: great
+B: Pick them up at the end of the counter.
+
+C: super hurry, cappuccino to go pls, need it fast
+B: Cappuccino to go, $4.00. What name for the cup?
+C: Mari
+B: Thanks, Mari. Pick it up at the end of the counter.
+
+C: egg sandwich for here, warmed, i gotta eat in 5
+B: Warmed egg sandwich for here, $5.50.
+C: thx
+B: You're welcome.
+
+C: can u do a lemonade and a chocolate chip cookie
+B: Lemonade and cookie, $5.00. The cookie contains nuts. To go or for here?
+C: to go
+B: Lemonade and cookie to go. What name for the cup?
+C: Tia
+B: Thanks, Tia. Pick up the lemonade at the end of the counter.
+
+C: is the bagel gluten free?
+B: No, the oatmeal is the only gluten-free food. Would you like a bagel?
+C: ok then the bagel to go
+B: Bagel with cream cheese to go, $3.50. Anything else?
+C: nah
+B: Okay, $3.50.
+
+C: a medium hot chocolate, whip on top, to go
+B: Medium hot chocolate to go with whipped cream, $4.00. What name for the cup?
+C: Ren
+B: Thanks, Ren. Pick it up at the end of the counter.
+
+C: u got a latte with vanilla and caramel both?
+B: Vanilla or caramel syrup is $0.50, so pick one.
+C: ok caramel latte to go, large
+B: Large latte with caramel to go, $5.75. What name for the cup?
+C: Bex
+B: Thanks, Bex. Pick it up at the end of the counter.
+
+C: what's the total for an americano, mocha and plain croissant? to go
+B: Americano, mocha and plain croissant come to $11.25.
+C: yes to go, name Kit
+B: Thanks, Kit. Pick up the drinks at the end of the counter.
+
+C: small drip to go, late for a meeting, make it quick
+B: Small drip coffee to go, $2.50. What name for the cup?
+C: Lo
+B: Thanks, Lo. Pick it up at the end of the counter.

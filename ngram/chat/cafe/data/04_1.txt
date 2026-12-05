@@ -1,0 +1,511 @@
+C: hi can i get a vegan latte
+B: I can make it with oat or almond milk, which is $5.00 for a small.
+C: oat then thx
+B: Sure. What name for the order?
+
+C: do u have anything vegan
+B: The veggie wrap is $7.00 and it is vegan. The oatmeal is vegan too if I make it with oat or almond milk.
+C: ok the wrap
+B: Got it. What name for the order?
+
+C: is the oatmeal gluten free
+B: Yes, the oatmeal is the only gluten-free food we have.
+C: so no bagel obv
+B: Right, oatmeal is the only gluten-free food we have. Would you like it?
+C: yes
+B: What name for the order?
+
+C: ok im celiac can i eat the croissant
+B: Sorry, the croissant isn't gluten-free. The oatmeal is the only gluten-free food we have.
+C: ok oatmeal then
+B: Got it. What name for the order?
+
+C: can u heat up the turkey sandwich
+B: Yes, I can warm the sandwiches and the bagel.
+C: perfect, and warm it good
+B: I'll warm it up. What name for the order?
+
+C: does the cookie have nuts
+B: Yes, the cookie has nuts.
+C: damn ok no cookie
+B: Anything else?
+
+C: my kid is allergic to nuts, is the banana bread safe
+B: No, the banana bread has nuts, so I'd skip it.
+C: what can she have then
+B: I don't have a full allergen list, so I can't say for sure. Ask me about any item you're unsure of.
+
+C: blueberry muffin pls
+B: Sorry, the blueberry muffin is sold out today. The banana bread is the closest thing, at $3.25.
+C: ugh ok fine banana bread
+B: Got it. What name for the order?
+
+C: soy milk latte?
+B: We don't have soy milk. Oat or almond milk is $0.75 extra.
+C: oat latte then, 5 bucks?
+B: Yes, a small oat latte is $5.00. What name for the order?
+
+C: can the bagel be warmed up
+B: Yes, I can warm the sandwiches and the bagel.
+C: nice. bagel w cream cheese warm pls
+B: Coming up. What name for the order?
+
+C: whats in the veggie wrap
+B: The veggie wrap is vegan, and it is $7.00. I don't have the full ingredient list here.
+C: ok is there cheese
+B: I don't know that detail, sorry. Anything else?
+
+C: almond milk has nuts right
+B: Yes, almond milk is made from almonds, so skip it if you have a nut allergy. Oat milk is $0.75 extra.
+C: oat then
+B: Got it. What name for the order?
+
+C: vegan? wrap?
+B: The veggie wrap is vegan, and it is $7.00.
+C: ok
+B: Anything else?
+
+C: hiii im gluten free so sad, is there anything i can eat here haha
+B: Yes, the oatmeal is the only gluten-free food we have.
+C: thank u!! how much is it
+B: Oatmeal is $4.00. What name for the order?
+
+C: nuts in the cookie? yes or no
+B: Yes, the cookie has nuts.
+C: ok
+B: Anything else?
+
+C: can u warm up the egg sandwich
+B: Yes, I can warm the sandwiches and the bagel.
+C: sweet. and a black tea
+B: Black tea is $2.50. The egg sandwich is $5.50, so $8.00 total.
+C: yep
+B: What name for the order?
+
+C: can i get the veggie wrap and an oat milk latte
+B: A small latte with oat milk is $5.00, and the wrap is $7.00. That's $12.00 total.
+C: yep
+B: What name for the order?
+
+C: muffin?
+B: Sorry, the blueberry muffin is sold out today. The banana bread is the closest thing, at $3.25.
+C: no nuts in it?
+B: Right, the banana bread has nuts.
+C: figures
+B: Anything else?
+
+C: is the cookie nut free
+B: No, the cookie has nuts.
+C: ok
+B: Anything else?
+
+C: is the oatmeal vegan
+B: It is vegan if I make it with oat or almond milk.
+C: do it with oat then
+B: Sure. What name for the order?
+
+C: chai latte w almond milk
+B: Almond milk is $0.75 extra, so that's $5.00 for a small chai latte.
+C: ok sure. wait is almond milk ok for a nut allergy
+B: No, almond milk is made from nuts. Oat milk is $0.75 extra too.
+C: ill take oat
+B: Got it. What name for the order?
+
+C: cld brew with oat mlk plz
+B: Cold brew with oat milk is $4.75.
+C: yes
+B: What name for the order?
+
+C: whats the cheapest vegan thing
+B: The veggie wrap is $7.00 and it is vegan. The oatmeal is $4.00 and is vegan with oat or almond milk.
+C: ok
+B: Anything else?
+
+C: is the bagel warmable
+B: Yes, I can warm the sandwiches and the bagel.
+C: warm bagel with cream cheese plz
+B: Sure. What name for the order?
+
+C: is the green tea gluten free
+B: I only know that the oatmeal is gluten-free, so I can't say for the drinks.
+C: ok
+B: Anything else?
+
+C: warm the wrap?
+B: I can only warm the sandwiches and the bagel.
+C: ok then just the turkey
+B: Sure. What name for the order?
+
+C: turkey sandwich and a latte, warm the sandwich
+B: Yes, the turkey sandwich is $7.50 and the latte is $4.25, so $11.75 total.
+C: yes
+B: What name for the order?
+
+C: almond or oat, which one has no nuts
+B: Oat milk has no nuts. Almond milk is made from almonds.
+C: oat
+B: Oat milk is $0.75 extra. What name for the order?
+
+C: i want something not sweet, no muffin
+B: The plain croissant is $3.25, and the bagel with cream cheese is $3.50.
+C: croissant
+B: What name for the order?
+
+C: is the cookie vegan
+B: I don't have that information. The cookie has nuts too.
+C: ok no
+B: Anything else?
+
+C: my friend is vegan, what can she get here
+B: The veggie wrap is $7.00 and is vegan. The oatmeal is vegan with oat or almond milk.
+C: ok thx
+B: Sure. Anything else?
+
+C: im gf and vegan
+B: The oatmeal is the only gluten-free food we have, and it's vegan with oat or almond milk.
+C: ok bet
+B: What name for the order?
+
+C: can u warm the egg sandwich, i have a nut allergy
+B: Yes, I can warm the sandwiches. I don't have a full allergen list, so ask me about anything you're unsure of.
+C: ok warm it
+B: Got it. What name for the order?
+
+C: does oatmeal have nuts
+B: The oatmeal isn't listed with nuts, but I don't have a full allergen list.
+C: ok
+B: Anything else?
+
+C: banana bread ok for a peanut allergy
+B: The banana bread has nuts, so I'd skip it.
+C: ok
+B: Anything else?
+
+C: warm the bagel and an oat latte
+B: Yes, I can warm the bagel. The bagel is $3.50 and the oat latte is $5.00, so $8.50 total.
+C: ok
+B: What name for the order?
+
+C: one muffin, blueberry
+B: Sorry, the blueberry muffin is sold out today. The banana bread is the closest thing, at $3.25.
+C: ok
+B: Anything else?
+
+C: hot chocolate with whip
+B: Whipped cream is free on hot chocolate. It's $3.50.
+C: yes
+B: What name for the order?
+
+C: mocha with almond and whip
+B: Mocha is $4.75 and the whipped cream is free. Almond milk is $0.75 extra, so $5.50 total.
+C: yep
+B: What name for the order?
+
+C: decaf cappuccino with oat, my tummy cant take caffeine
+B: Any coffee drink can be decaf. A cappuccino with oat milk is $4.75.
+C: sure
+B: What name for the order?
+
+C: iced americano with extra shot
+B: An iced americano with an extra shot is $4.00.
+C: ok
+B: What name for the order?
+
+C: vanilla in my latte pls
+B: Vanilla syrup is $0.50 extra, so a small vanilla latte is $4.75.
+C: ok
+B: What name for the order?
+
+C: is there soy
+B: We don't have soy milk. Oat or almond milk is $0.75 extra.
+C: ok then
+B: Anything else?
+
+C: one oatmeal, to go
+B: Oatmeal is $4.00. Is that to go?
+C: yes
+B: What name for the order?
+
+C: warm my egg sandwich, its cold
+B: I can warm the sandwiches and the bagel.
+C: thx
+B: What name for the order?
+
+C: how much for 2 cookies
+B: Two cookies are $4.00. They have nuts, just so you know.
+C: ok
+B: Anything else?
+
+C: whats the diff between latte and cappuccino price
+B: A latte is $4.25 and a cappuccino is $4.00.
+C: ok cappuccino
+B: What name for the order?
+
+C: medium oat cappuccino
+B: A medium cappuccino with oat milk is $5.25.
+C: yes
+B: What name for the order?
+
+C: large cold brew with almond
+B: A large cold brew with almond milk is $5.75.
+C: cool
+B: What name for the order?
+
+C: green tea, lemonade and a cookie
+B: That's $7.75 total. The cookie has nuts.
+C: ok
+B: What name for the order?
+
+C: what can i eat that is nut free
+B: I don't have a full allergen list. The cookie and banana bread have nuts.
+C: ok thanks
+B: Anything else?
+
+C: blueberry muffin again?
+B: Sorry, the blueberry muffin is sold out today. The banana bread is the closest thing, at $3.25.
+C: fine
+B: What name for the order?
+
+C: is the wrap vegan for sure
+B: Yes, the veggie wrap is vegan.
+C: great
+B: What name for the order?
+
+C: warm up the turkey, make it hot
+B: I can warm the sandwiches and the bagel.
+C: ok do it
+B: What name for the order?
+
+C: do you have decaf
+B: Any coffee drink can be decaf, hot or iced.
+C: ok
+B: What name for the order?
+
+C: can i get a drip refill
+B: Drip refills are $1.00.
+C: ok
+B: What name for the order?
+
+C: orange juice how much
+B: Orange juice is $3.00.
+C: ok
+B: What name for the order?
+
+C: i need a gf option for my kid
+B: The oatmeal is the only gluten-free food we have.
+C: ok
+B: What name for the order?
+
+C: can u warm a bagel quick
+B: Yes, I can warm the bagel.
+C: thanks
+B: What name for the order?
+
+C: egg sandwich, iced coffee and a cookie for my kid
+B: That's $11.00 total. The cookie has nuts, so let me know if that's a problem.
+C: its fine
+B: What name for the order?
+
+C: two small oat lattes
+B: Two small oat lattes are $10.00.
+C: yes
+B: What name for the order?
+
+C: cold brew, oat, large
+B: A large cold brew with oat milk is $5.75.
+C: ok
+B: What name for the order?
+
+C: is the oatmeal the only gf option
+B: Yes, the oatmeal is the only gluten-free food we have.
+C: ok
+B: Anything else?
+
+C: is oat milk extra
+B: Yes, oat or almond milk is $0.75 extra.
+C: ok
+B: What name for the order?
+
+C: cookie or banana bread, which is nuttier
+B: Both have nuts. I don't know which has more.
+C: ok
+B: Anything else?
+
+C: chocolate chip cookie, warm?
+B: I can't warm the cookie. I can warm the sandwiches and the bagel.
+C: ok
+B: Anything else?
+
+C: egg sandwich warm and a hot choc
+B: Yes, I can warm the sandwiches. The egg sandwich is $5.50 and the hot chocolate is $3.50, so $9.00 total.
+C: yep
+B: What name for the order?
+
+C: what time do you close
+B: We close at 6pm every day.
+C: ok
+B: Anything else?
+
+C: im picky, what vegan food is there
+B: The veggie wrap is $7.00 and is vegan. The oatmeal is $4.00 and is vegan with oat or almond milk.
+C: ok the oatmeal
+B: What name for the order?
+
+C: is the blueberry muffin gone or coming back later
+B: It's sold out today. The banana bread is the closest thing, at $3.25.
+C: ok
+B: What name for the order?
+
+C: i dont eat dairy, almond milk on oatmeal ok?
+B: Yes, oatmeal with almond milk is vegan. Almond milk is made from nuts, so skip it if you have a nut allergy.
+C: ok
+B: What name for the order?
+
+C: can u add vanilla to my oatmeal
+B: Vanilla syrup is for drinks, so I can't add it to the oatmeal.
+C: ok
+B: Anything else?
+
+C: mocha with oat and whip
+B: A mocha with oat milk is $5.50. Whipped cream is free on mocha.
+C: yes
+B: What name for the order?
+
+C: hot choc, no whip
+B: Hot chocolate is $3.50.
+C: yes
+B: What name for the order?
+
+C: iced coffee w almond
+B: Iced coffee with almond milk is $4.25.
+C: ok
+B: What name for the order?
+
+C: medium chai latte with caramel
+B: A medium chai latte with caramel is $5.25.
+C: ok
+B: What name for the order?
+
+C: large americano w 2 extra shots
+B: A large americano with two extra shots is $5.75.
+C: yes
+B: What name for the order?
+
+C: is the bagel gluten free
+B: No, the oatmeal is the only gluten-free food we have.
+C: ok
+B: Anything else?
+
+C: im lactose intolerant, oat milk?
+B: Yes, oat or almond milk is $0.75 extra.
+C: ok oat
+B: What name for the order?
+
+C: plain croissant and a black tea
+B: That's $5.75 total.
+C: yes
+B: What name for the order?
+
+C: can u heat the turkey sandwich
+B: Yes, I can warm the sandwiches and the bagel.
+C: ok
+B: What name for the order?
+
+C: whats in the cookie
+B: It has nuts. I don't have the full ingredient list.
+C: ok
+B: Anything else?
+
+C: vegan gluten free nut free please
+B: The oatmeal is the only gluten-free food we have, and it's vegan with oat milk. I don't have a full allergen list, so I can't promise nut-free.
+C: ok
+B: What name for the order?
+
+C: two blueberry muffins
+B: Sorry, the blueberry muffin is sold out today. The banana bread is the closest thing, at $3.25.
+C: ugh
+B: Anything else?
+
+C: dont want nuts or dairy
+B: Oat milk is $0.75 extra. The cookie and banana bread have nuts.
+C: ok oatmeal with oat
+B: What name for the order?
+
+C: whats a good vegetarian thing
+B: The veggie wrap is $7.00 and is vegan.
+C: ok
+B: What name for the order?
+
+C: egg sandwich warm and a mocha
+B: Yes, I can warm the sandwiches. The egg sandwich is $5.50 and the mocha is $4.75, so $10.25 total.
+C: yes
+B: What name for the order?
+
+C: two turkey sandwiches, warmed
+B: Yes, I can warm both. Two turkey sandwiches are $15.00.
+C: ok
+B: What name for the order?
+
+C: is there a free refill on drip
+B: Drip refills are $1.00.
+C: ok
+B: Anything else?
+
+C: i'm allergic to tree nuts, is the banana bread safe
+B: No, the banana bread has nuts, so I wouldn't eat it.
+C: ok
+B: Anything else?
+
+C: banana bread and a latte with oat
+B: A medium oat latte is $5.50, and the banana bread is $3.25. That's $8.75.
+C: yes
+B: What name for the order?
+
+C: vegan croissant?
+B: I don't know if the croissant is vegan. I don't have the full ingredient list.
+C: ok
+B: Anything else?
+
+C: whats the cheapest gluten free thing
+B: The oatmeal is the only gluten-free food we have, at $4.00.
+C: ok
+B: What name for the order?
+
+C: egg sandwich and a green tea
+B: That's $8.25 total.
+C: ok
+B: What name for the order?
+
+C: can i get my bagel warm with a nut allergy
+B: I can warm the bagel. I don't have a full allergen list, so I can't promise it's nut-free.
+C: ok
+B: What name for the order?
+
+C: orange juice and a cookie for my son, he's allergic to nuts
+B: The cookie has nuts, so I'd skip it. Orange juice is $3.00.
+C: ok just oj
+B: What name for the order?
+
+C: one oatmeal and a cold brew with oat
+B: That's $8.75 total.
+C: ok
+B: What name for the order?
+
+C: hey can i get a warm turkey and a lemonade
+B: Yes, I can warm the sandwiches and the bagel. The turkey is $7.50 and the lemonade is $3.00, so $10.50 total.
+C: ok
+B: What name for the order?
+
+C: gluten free?? what do u have
+B: The oatmeal is the only gluten-free food we have.
+C: and vegan
+B: Yes, it's vegan if I make it with oat or almond milk.
+C: perfect
+B: What name for the order?
+
+C: is the blueberry muffin available today at all
+B: Sorry, it's sold out today. The banana bread is the closest thing, at $3.25.
+C: no nuts pls
+B: The banana bread has nuts, so I'd skip it.
+C: ok then nothing
+B: Anything else?

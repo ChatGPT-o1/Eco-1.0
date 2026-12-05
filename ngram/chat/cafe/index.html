@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coda 0 Cafe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf8f3;--ink:#1d1712;--mute:#6b6158;--line:#e8e0d4;--me:#1d1712;--bot:#fff;--acc:#b5652b}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+header{padding:18px 20px 12px;border-bottom:1px solid var(--line);background:#fff}
+.wrap{max-width:760px;margin:0 auto;width:100%}
+h1{margin:0;font-size:24px;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--mute);font-size:14px}
+header details{margin-top:8px;font-size:13px;color:var(--mute)}
+header summary{cursor:pointer;color:var(--acc);font-weight:600}
+header details div{margin-top:6px;line-height:1.55}
+#log{flex:1;overflow-y:auto;padding:20px}
+.msg{max-width:78%;padding:10px 14px;border-radius:16px;margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.you{margin-left:auto;background:var(--me);color:#fff;border-bottom-right-radius:4px}
+.coda{background:var(--bot);border:1px solid var(--line);border-bottom-left-radius:4px}
+.coda small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.sys{color:var(--mute);font-size:14px;text-align:center;margin:8px 0 16px}
+form{border-top:1px solid var(--line);background:#fff;padding:12px 20px}
+.row{display:flex;gap:8px}
+input[type=text]{flex:1;min-width:0;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+input[type=text]:focus{outline:2px solid var(--ink);outline-offset:-1px}
+button{font:inherit;font-weight:600;padding:0 18px;border-radius:12px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.opts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:var(--mute);align-items:center}
+.opts label{display:flex;gap:6px;align-items:center}
+.opts input[type=range]{width:90px}
+.reset{background:none;color:var(--mute);padding:0;text-decoration:underline;font-weight:400}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Coda 0 Cafe</h1>
+  <p id="sub">A narrow world: Coda is the barista at one small cafe. A tiny model reads your message and picks a reply template.</p>
+  <details><summary>What the cafe has</summary><div>
+    <b>Drinks</b> (small; medium +$0.50, large +$1.00): coffee $2.50, espresso $2.75, americano $3.25, latte $4.25, cappuccino $4.00, mocha $4.75, iced coffee $3.50, cold brew $4.00, chai latte $4.25, hot chocolate $3.50, green tea $2.75, black tea $2.50, orange juice $3.00, lemonade $3.00. Oat or almond milk +$0.75 (no soy), extra shot +$0.75, vanilla or caramel +$0.50.<br>
+    <b>Food</b>: plain croissant $3.25, chocolate croissant $3.75, blueberry muffin (sold out today), banana bread $3.25, bagel with cream cheese $3.50, egg sandwich $5.50, turkey sandwich $7.50, veggie wrap $7.00, chocolate chip cookie $2.00, oatmeal $4.00.<br>
+    <b>The shop</b>: open 7am to 6pm; wifi CornerCafe, password coffee123; restroom in the back on the left; card, cash or phone; every 10th drink free.
+  </div></details>
+</div></header>
+<div id="log" aria-live="polite"><div class="wrap" id="msgs"><p class="sys" id="status">Loading the chooser…</p></div></div>
+<form id="f"><div class="wrap">
+  <div class="row"><input id="in" type="text" placeholder="Order something…" autocomplete="off" disabled><button id="send" disabled>Send</button></div>
+  <div class="opts">
+    <label>Temperature <input id="temp" type="range" min="0" max="1.5" step="0.1" value="0"><output id="tv">0</output></label>
+    <button type="button" class="reset" id="reset">New customer</button>
+  </div>
+</div></form>
+<script>
+const $ = (id) => document.getElementById(id);
+let M = null, seed = 1, prev = 'START', order = [];
+const WORD = /[a-z']+/g;
+
+function features(msg, ctx) {  // must match chat/templates.py featurize_groups() + the context one-hot in train_cafe.py
+  const ws = new Set(msg.toLowerCase().match(WORD) || []), x = new Array(M.n_groups).fill(0);
+  for (const w of ws) { const g = M.groups[w]; if (g !== undefined) x[g]++; }
+  for (let g = 0; g < M.n_groups; g++) x[g] = Math.min(x[g], 3) / 2;
+  for (const c of M.cues) x.push(ws.has(c) ? 1 : 0);
+  x.push(/\?\s*$/.test(msg.trim()) ? 1 : 0, Math.min(ws.size, 30) / 10);
+  if (M.n_ctx) {
+    const oh = new Array(M.n_ctx).fill(0), g = M.ctx[String(ctx)] ?? M.ctx.OTHER ?? 0;
+    oh[g] = 1; x.push(...oh);
+  }
+  return x;
+}
+function choose(msg, ctx) {
+  let x = features(msg, ctx);
+  const { W1, b1 } = M.hidden;
+  x = b1.map((bias, j) => { let s = bias; for (let i = 0; i < x.length; i++) if (x[i]) s += x[i] * W1[i][j]; return Math.tanh(s); });
+  const K = M.b.length, z = M.b.slice();
+  for (let i = 0; i < x.length; i++) for (let k = 0; k < K; k++) z[k] += x[i] * M.W[i][k];
+  const mx = Math.max(...z), e = z.map((v) => Math.exp(v - mx)), s = e.reduce((a, b) => a + b, 0);
+  return e.map((v) => v / s);
+}
+function rand() { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }
+
+// The menu, for filling {order} and {price}. Not part of the model: the model only picks the template.
+const MENU = [  // [words to look for, name, price for small, one size?]
+  ['chocolate chip cookie|cookie', 'chocolate chip cookie', 2.00, 1], ['chocolate croissant', 'chocolate croissant', 3.75, 1],
+  ['plain croissant|croissant', 'croissant', 3.25, 1], ['blueberry muffin|muffin', 'blueberry muffin', 3.00, 1],
+  ['banana bread', 'banana bread', 3.25, 1], ['bagel', 'bagel with cream cheese', 3.50, 1],
+  ['egg sandwich', 'egg sandwich', 5.50, 1], ['turkey sandwich', 'turkey sandwich', 7.50, 1], ['veggie wrap|wrap', 'veggie wrap', 7.00, 1],
+  ['oatmeal', 'oatmeal', 4.00, 1], ['hot chocolate|hot cocoa', 'hot chocolate', 3.50, 0], ['chai latte|chai', 'chai latte', 4.25, 0],
+  ['cold brew', 'cold brew', 4.00, 0], ['iced coffee', 'iced coffee', 3.50, 0], ['green tea', 'green tea', 2.75, 0],
+  ['black tea|tea', 'black tea', 2.50, 0], ['orange juice|oj|juice', 'orange juice', 3.00, 1], ['lemonade', 'lemonade', 3.00, 1],
+  ['americano', 'americano', 3.25, 0], ['cappuccino|capuccino|cappucino', 'cappuccino', 4.00, 0], ['mocha', 'mocha', 4.75, 0],
+  ['latte|late', 'latte', 4.25, 0], ['espresso|expresso', 'espresso', 2.75, 1], ['drip coffee|coffee', 'coffee', 2.50, 0],
+];
+const ITEM_RE = new RegExp('\\b(' + MENU.map((m) => m[0].split('|').map((w) => w.replace(/ /g, '\\s+') + 's?').join('|')).join('|') + ')\\b', 'gi');
+const NUM = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+function parseOrder(msg) {  // items in this message, each with the size/milk/syrup words around it
+  const text = msg.toLowerCase(), found = [];
+  for (const m of text.matchAll(ITEM_RE)) {
+    const w = m[1].replace(/\s+/g, ' ');
+    const entry = MENU.find((e) => e[0].split('|').some((n) => w === n || w === n + 's'));
+    if (entry) found.push({ entry, start: m.index, end: m.index + m[0].length });
+  }
+  return found.map((f, i) => {
+    const before = text.slice(i ? found[i - 1].end : 0, f.start).split(/\b(?:and|,)\b/).pop();
+    const after = text.slice(f.end, i + 1 < found.length ? found[i + 1].start : text.length).split(/\band\b/)[0];
+    const near = before + ' ' + after, it = { name: f.entry[1], base: f.entry[2], one: f.entry[3], qty: 1, size: '', milk: '', syrup: '', shot: false };
+    const q = before.match(/\b(a|an|one|two|three|four|five|six|\d+)\s+(?:\w+\s+){0,3}$/); if (q) it.qty = NUM[q[1]] || Number(q[1]) || 1;
+    if (!it.one) { const s = near.match(/\b(small|medium|large)\b/); if (s) it.size = s[1]; }
+    const mk = near.match(/\b(oat|almond|skim|whole)\b/); if (mk && !it.one) it.milk = mk[1];
+    const sy = near.match(/\b(vanilla|caramel)\b/); if (sy && !it.one) it.syrup = sy[1];
+    it.shot = /extra shot/.test(near) && !it.one;
+    return it;
+  });
+}
+const priceOf = (it) => it.qty * (it.base + ({ medium: 0.5, large: 1 }[it.size] || 0) + (/oat|almond/.test(it.milk) ? 0.75 : 0)
+  + (it.syrup ? 0.5 : 0) + (it.shot ? 0.75 : 0));
+const say = (it) => [it.qty > 1 ? ['', '', 'two', 'three', 'four', 'five', 'six'][it.qty] || it.qty : /^[aeiou]/.test(it.size || it.milk || it.syrup || it.name) ? 'an' : 'a',
+  it.size, it.milk, it.syrup, it.name + (it.qty > 1 ? 's' : ''), it.shot ? 'with an extra shot' : ''].filter(Boolean).join(' ');
+function orderText(items, bare) {  // bare: no "a" before a single item, for "the {order}"
+  if (!items.length) return 'that';
+  const p = items.map(say);
+  if (bare) p[0] = p[0].replace(/^an? /, '');
+  return p.length < 2 ? p[0] : p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1];
+}
+function fill(t, items) {
+  const total = items.reduce((s, it) => s + priceOf(it), 0);
+  let s = t.replace(/\b(the|a|an|your|one|any)\s+\{order\}/gi, (m, det) => (items.length ? det + ' ' + orderText(items, true) : 'that'))
+    .replace(/\{order\}/g, orderText(items)).replace(/\{price\}/g, total ? '$' + total.toFixed(2) : 'on the menu above');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+const isQuestion = (m) => /^\s*(does|do|is|are|what|whats|what's|how|which|why|any|got)\b/i.test(m);
+
+function add(cls, text) {
+  const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text;
+  $('msgs').append(d); $('log').scrollTop = $('log').scrollHeight; return d;
+}
+
+$('f').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const msg = $('in').value.trim();
+  if (!msg) return;
+  $('in').value = ''; add('you', msg);
+  const items = parseOrder(msg), asking = isQuestion(msg);
+  if (!asking) order.push(...items);  // asking about an item is not ordering it
+  const P = choose(msg, prev), T = Number($('temp').value);
+  const ranked = P.map((p, k) => k).sort((a, b) => P[b] - P[a]);
+  const focus = asking && items.length ? items : order;
+  const usable = (i) => focus.length || !/\{(order|price)\}/.test(M.templates[i]);  // no total before anything is ordered
+  let k = ranked.find(usable);
+  if (T > 0) {
+    const q = P.map((p) => Math.pow(p, 1 / T)), s = q.reduce((a, b) => a + b, 0);
+    let r = rand() * s; for (let i = 0; i < q.length; i++) { r -= q[i]; if (r <= 0) { k = usable(i) ? i : k; break; } }
+  }
+  const el = add('coda', fill(M.templates[k], focus));
+  const meta = document.createElement('small');
+  const short = (t) => (t.length > 34 ? t.slice(0, 32) + '…' : t);
+  meta.textContent = ranked.slice(0, 3).map((i) => `${short(M.templates[i])} ${(P[i] * 100).toFixed(0)}%`).join(' · ');
+  el.append(meta);
+  prev = k;
+});
+$('temp').addEventListener('input', () => { $('tv').textContent = $('temp').value; });
+$('reset').addEventListener('click', () => {
+  prev = 'START'; order = [];
+  $('msgs').replaceChildren(); add('sys', 'A new customer walks in.').className = 'sys'; $('in').focus();
+});
+
+fetch('cafe.json').then((r) => r.json()).then((j) => {
+  M = j;
+  const pct = (x) => (x * 100).toFixed(0) + '%';
+  $('sub').textContent = `A narrow world: Coda is the barista at one small cafe. A ${j.params}-parameter model reads your message `
+    + `(${j.n_groups} word groups and ${j.cues.length} cue words, both found by counting)${j.n_ctx ? ' and what it said last' : ''}, `
+    + `and picks one of ${j.templates.length} reply templates, which were also found by counting, with no labels. `
+    + `On held-out conversations it picks the reply type the barista really used ${pct(j.eval.all)} of the time, `
+    + `${pct(j.eval.new)} for messages worded unlike any training message (chance ${pct(j.eval.chance)}; `
+    + `copying the most similar training message: ${pct(j.eval.lookup_new)}). Items and prices are filled in from the menu. `
+    + `Trained on ${j.data.conversations.toLocaleString('en-US')} conversations written by Haiku agents.`;
+  $('status').textContent = 'Ready. You are the customer. Under each reply: the model\'s top 3 templates (one that needs an order is skipped until you have ordered something).';
+  $('in').disabled = $('send').disabled = false; $('in').focus();
+}).catch((err) => { $('status').textContent = 'Could not load the model (' + err.message + ').'; });
+</script>
+</body>
+</html>

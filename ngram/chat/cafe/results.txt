@@ -1,0 +1,52 @@
+2,400 conversations from 12 agents, 2,400 after removing exact duplicates; 2,042 train, 358 held out
+27 templates (each used by at least 25 training replies) cover 89% of training replies and 86% of held-out replies; 3,715 training pairs, 638 held-out pairs
+    0  1033  {order} is {price}. Name?
+    1   540  What name for the order?
+    2   363  Coming right up. That's {price}.
+    3   320  Pick them up at the end of the counter.
+    4   284  {order}, {price}. For here or to go?
+    5   144  Thanks.
+    6    99  Sorry about that. I can remake it hot.
+    7    78  Busy but good, thanks for asking. What can I get you?
+    8    77  Anything else?
+    9    63  Small, medium or large?
+   10    63  The network is CornerCafe, and the password is coffee123.
+   11    61  Got it.
+   12    60  Sorry about that. I'll make you the {order} now.
+   13    59  Yes, the {order} contains nuts.
+   14    51  Okay, {price}.
+   15    48  No, oatmeal is the only gluten-free food.
+   16    45  Yes, any coffee drink can be decaf.
+   17    39  Sorry, no checks. We take card, cash or phone.
+   18    38  Whole, skim, oat or almond. Oat and almond are +$0.75.
+   19    38  You're welcome.
+   20    37  Enjoy.
+   21    34  We have an {order}.
+   22    32  Yes, it's vegan if I make it with oat or almond milk.
+   23    31  Every 10th drink is free.
+   24    28  We're open 7am to 6pm every day.
+   25    25  Drip refills are $1.00.
+   26    25  Sure. What size?
+
+held-out messages worded differently from every training message: 69% (442)
+ceiling: a message repeated in training (same words, same context) gets its most common template 74% of the time (799 replies)
+
+baselines:
+  chance                                                 1 in 27 = 3.7%
+  always the most common template                     0  all 30.1%  new wording 36.9%  seen 14.8%  per-template  3.7%
+  most common after what the barista said         table  all 42.2%  new wording 42.5%  seen 41.3%  per-template 11.7%
+  lookup (copy the most similar training message) all data  all 44.8%  new wording 40.5%  seen 54.6%  per-template 43.7%
+
+choosers (mean of 3 training runs):
+  message only                                      972  all 50.0%  new wording 50.9%  seen 48.0%  per-template 35.2%  top-3 81.3%
+                                                         (all, 3 runs: 49.5% to 50.2%)
+  message + what the barista said last              950  all 55.8%  new wording 53.8%  seen 60.2%  per-template 40.8%  top-3 84.0%
+                                                         (all, 3 runs: 53.9% to 56.7%)
+  message + what the barista said last            2,907  all 57.5%  new wording 55.0%  seen 63.3%  per-template 48.5%  top-3 86.4%
+                                                         (all, 3 runs: 56.0% to 58.0%)
+  message + what the barista said last            9,955  all 57.4%  new wording 56.3%  seen 59.7%  per-template 51.9%  top-3 87.1%
+                                                         (all, 3 runs: 57.4% to 58.6%)
+  message + what the barista said last           29,893  all 59.1%  new wording 56.6%  seen 64.8%  per-template 53.3%  top-3 85.7%
+                                                         (all, 3 runs: 57.4% to 59.4%)
+
+wrote chat/cafe/cafe.json: message + what the barista said last, 950 parameters

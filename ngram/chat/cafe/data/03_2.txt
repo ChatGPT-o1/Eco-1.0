@@ -1,0 +1,361 @@
+C: hiya, can i get a small mocha with oat milk
+B: Small mocha with oat milk is $5.50. Name?
+
+C: medium cold brew w/ almond and vanilla
+B: Medium cold brew with almond milk and vanilla is $5.75. Name?
+
+C: no ice, decaf. I just want a hot americano medium
+B: Medium decaf americano is $3.75. Name?
+
+C: is decaf an option on everything
+B: Any coffee drink can be decaf. Which one?
+C: large decaf latte
+B: Large decaf latte is $5.25. Name?
+
+C: large iced mocha, skim
+B: Large iced mocha with skim is $5.75. Name?
+
+C: can i get a hot chocolate with no whip
+B: Sure, no whipped cream. What size?
+C: medium
+B: Medium hot chocolate is $4.00. Name?
+
+C: I'd like a chai, large, with oat milk, please
+B: Large chai latte with oat milk is $6.00. Name?
+
+C: decaf vanilla latte medium iced
+B: Medium iced decaf vanilla latte is $5.25. Name?
+
+C: Soy cappuccino?
+B: Sorry, we don't have soy milk. Oat or almond is the closest, +$0.75.
+C: almond then. small
+B: Small almond cappuccino is $4.75. Name?
+
+C: can you make a cappuccino with caramel and make it large
+B: Large cappuccino with caramel is $5.50. Name?
+
+C: whats a cold brew w oat
+B: Small cold brew with oat milk is $4.75. What size?
+C: medium
+B: Medium cold brew with oat milk is $5.25. Name?
+
+C: plain drip, large, I'll refill later
+B: Large drip is $3.50. Refills are $1.00. Name?
+
+C: I want an americano that's decaf and iced and small
+B: Small iced decaf americano is $3.25. Name?
+
+C: whip cream on mocha small?
+B: Yes, whipped cream is free on mocha. Small mocha with whipped cream is $4.75. Name?
+
+C: can u do an espresso with almond milk? small
+B: Espresso is one size, $2.75. Almond milk is +$0.75, so $3.50. Name?
+
+C: latte medium, skim, vanilla
+B: Medium skim vanilla latte is $5.25. Name?
+
+C: iced caramel latte, large
+B: Large iced caramel latte is $5.75. Name?
+
+C: hi, oat milk makes it cost more right
+B: Yes, oat or almond is +$0.75. Whole is included.
+C: got it. whole, medium cappuccino
+B: Medium cappuccino is $4.50. Name?
+
+C: any drink with extra whip you'd recommend
+B: Whipped cream is free on mocha and hot chocolate. Which size?
+C: mocha large
+B: Large mocha with whipped cream is $5.75. Name?
+
+C: decaf oat mocha, small
+B: Small decaf oat mocha is $5.50. Name?
+
+C: what's the cheapest way to get oat
+B: Oat is +$0.75 over whole. Which drink?
+C: ok small drip with oat
+B: Small drip with oat milk is $3.25. Name?
+
+C: lemonade for here
+B: Lemonade is $3.00, one size. Name?
+
+C: cold brew with extra shot, large
+B: Large cold brew with extra shot is $5.75. Name?
+
+C: a black tea w/ whip?
+B: Whipped cream is only on mocha and hot chocolate. Black tea is $2.50 small. Want one of those?
+C: fine, small black tea
+B: Small black tea is $2.50. Name?
+
+C: what's the difference between small and large
+B: Medium is +$0.50 over small, and large is +$1.00. Which drink?
+C: latte
+B: Small is $4.25, medium $4.75, large $5.25. Which size?
+C: medium
+B: Medium latte is $4.75. Name?
+
+C: decaf cold brew, medium, almond
+B: Medium decaf cold brew with almond milk is $5.25. Name?
+
+C: extra vanilla in my latte
+B: Vanilla is +$0.50. What size?
+C: small latte with vanilla
+B: Small latte with vanilla is $4.75. Name?
+
+C: chocolate croissant and a medium drip
+B: Chocolate croissant is $3.75 and medium drip is $3.00, so $6.75 total. Name?
+
+C: do you do iced tea
+B: No iced tea, sorry. Lemonade is $3.00, or iced coffee is $3.50 small.
+C: lemonade
+B: One lemonade, $3.00. Name?
+
+C: large oat cappuccino
+B: Large oat cappuccino is $5.75. Name?
+
+C: mocha iced with whip large
+B: Large iced mocha with whipped cream is $5.75. Name?
+
+C: is the decaf cold brew cheaper?
+B: Cold brew is $4.00 small, decaf or regular. Which one?
+C: ok regular small
+B: Small cold brew is $4.00. Name?
+
+C: skim latte to go, small
+B: Small skim latte to go is $4.25. Name?
+
+C: Hi there! No syrup on the cappuccino please, medium
+B: Medium cappuccino is $4.50. Name?
+
+C: decaf mocha medium with whipped cream
+B: Medium decaf mocha with whipped cream is $5.25. Name?
+
+C: 1 oat latte and 1 small drip
+B: What size for the latte?
+C: small
+B: Small oat latte and small drip is $7.50 total. Name?
+
+C: green tea and lemonade
+B: What size for the green tea?
+C: small
+B: Small green tea and lemonade is $5.75 total. Name?
+
+C: any chance you have soy
+B: No soy, sorry. Oat or almond is +$0.75.
+C: skim then, latte, medium
+B: Medium skim latte is $4.75. Name?
+
+C: what can I put in a latte
+B: Milk, plus vanilla or caramel for $0.50, and an extra shot for $0.75. What size?
+C: medium, vanilla
+B: Medium vanilla latte is $5.25. Name?
+
+C: decaf iced medium cappuccino
+B: Medium iced decaf cappuccino is $4.50. Name?
+
+C: can I have my hot chocolate iced
+B: Sorry, iced is only for coffee drinks. Want an iced coffee?
+C: sure, iced coffee small
+B: Small iced coffee is $3.50. Name?
+
+C: black coffee, large, drip
+B: Large drip coffee is $3.50. Name?
+
+C: a large americano with almond
+B: Large americano with almond milk is $5.00. Name?
+
+C: iced caramel cold brew, small
+B: Small cold brew with caramel is $4.50. Name?
+
+C: iced cappuccino with oat small
+B: Small iced cappuccino with oat milk is $4.75. Name?
+
+C: a large hot chocolate to go
+B: Large hot chocolate is $4.50, to go. Name?
+
+C: large decaf drip with oat
+B: Large decaf drip with oat milk is $4.25. Name?
+
+C: is there whip on the latte
+B: No, whipped cream is only on mocha and hot chocolate. Want a mocha?
+C: no, latte then, small
+B: Small latte is $4.25. Name?
+
+C: small hot chocolate, no whip
+B: Small hot chocolate is $3.50. Name?
+
+C: large mocha, soy
+B: Sorry, no soy. Oat or almond are +$0.75, and whole is free.
+C: whole
+B: Large mocha is $5.75. Name?
+
+C: quick one - medium iced latte with almond
+B: Medium iced almond latte is $5.50. Name?
+
+C: medium cold brew with skim and caramel
+B: Medium cold brew with skim and caramel is $5.00. Name?
+
+C: iced chai please, large
+B: Sorry, iced is for coffee drinks only. Hot large chai latte is $5.25. Want that?
+C: sure
+B: Large chai latte is $5.25. Name?
+
+C: medium decaf skim latte
+B: Medium decaf skim latte is $4.75. Name?
+
+C: two small americanos, one decaf
+B: Small americano and small decaf americano is $6.50 total. Name?
+
+C: large decaf oat latte with caramel
+B: Large decaf oat latte with caramel is $6.50. Name?
+
+C: medium iced cappuccino
+B: Medium iced cappuccino is $4.50. Name?
+
+C: medium hot choc whip
+B: Medium hot chocolate with whipped cream is $4.00. Name?
+
+C: small cold brew with oat
+B: Small cold brew with oat milk is $4.75. Name?
+
+C: medium mocha with almond and whip
+B: Medium mocha with almond milk and whipped cream is $6.00. Name?
+
+C: Good afternoon. A large iced latte with oat milk, please.
+B: Large iced latte with oat milk is $6.00. Name?
+
+C: flavored latte? vanilla or caramel?
+B: Either is +$0.50. Which size?
+C: small caramel
+B: Small caramel latte is $4.75. Name?
+
+C: what's your cheapest hot coffee
+B: Drip coffee is $2.50 small, and $3.00 medium.
+C: small drip then
+B: Small drip is $2.50. Name?
+
+C: espresso for here
+B: Espresso is $2.75, for here. Name?
+
+C: large decaf oat cappuccino
+B: Large decaf oat cappuccino is $5.75. Name?
+
+C: small iced mocha with skim
+B: Small iced mocha with skim is $4.75. Name?
+
+C: lemonade and a chocolate chip cookie
+B: Lemonade is $3.00 and the cookie is $2.00, so $5.00 total. Name?
+
+C: hot americano large
+B: Large americano is $4.25. Name?
+
+C: can I get a cappuccino with almond milk? medium please
+B: Medium almond cappuccino is $5.25. Name?
+
+C: quick - medium decaf drip with oat
+B: Medium decaf drip with oat milk is $3.75. Name?
+
+C: small iced latte with skim, I'm in a rush
+B: Small iced latte with skim is $4.25. Name?
+
+C: no whipped cream on the mocha, please
+B: No whipped cream, got it. What size?
+C: large
+B: Large mocha is $5.75. Name?
+
+C: small chai, oat
+B: Small chai latte with oat milk is $5.00. Name?
+
+C: I'll have a black tea large and a banana bread
+B: Large black tea is $3.50, and banana bread is $3.25, so $6.75 total. Name?
+
+C: what size does the espresso come in
+B: Espresso is one size, $2.75.
+C: ok the one size
+B: One espresso is $2.75. Name?
+
+C: can you do a mocha without chocolate?
+B: Sorry, we don't have that. A small latte is $4.25, the closest option.
+C: fine, small latte
+B: Small latte is $4.25. Name?
+
+C: I'd like a medium decaf latte with vanilla
+B: Medium decaf vanilla latte is $5.25. Name?
+
+C: cold brew, medium, oat, vanilla
+B: Medium cold brew with oat milk and vanilla is $5.75. Name?
+
+C: can I get a large cold brew with almond
+B: Large cold brew with almond milk is $5.75. Name?
+
+C: small hot choc and small drip
+B: Small hot chocolate and small drip is $6.00. Name?
+
+C: medium mocha, no whip
+B: Medium mocha with no whipped cream is $5.25. Name?
+
+C: medium decaf cappuccino with oat
+B: Medium decaf oat cappuccino is $5.25. Name?
+
+C: Large oat milk latte with extra shot please
+B: Large oat latte with extra shot is $6.75. Name?
+
+C: any soy-free milk options
+B: Whole, skim, oat and almond. Oat and almond are +$0.75.
+C: skim then, small drip
+B: Small drip with skim is $2.50. Name?
+
+C: iced drip, large?
+B: Large iced coffee is $4.50. Name?
+
+C: a plain cold brew
+B: Small, medium or large?
+C: medium
+B: Medium cold brew is $4.50. Name?
+
+C: I'll take a vanilla latte, hot, large
+B: Large vanilla latte is $5.75. Name?
+
+C: small decaf oat caramel cappuccino
+B: Small decaf oat caramel cappuccino is $5.25. Name?
+
+C: do you have whipped cream for iced mocha
+B: Whipped cream is free on mocha. What size?
+C: large
+B: Large iced mocha with whipped cream is $5.75. Name?
+
+C: a large iced coffee w/ almond
+B: Large iced coffee with almond milk is $5.25. Name?
+
+C: can i have a small americano with skim
+B: Small americano with skim is $3.25. Name?
+
+C: my name is Priya, latte medium oat
+B: Got it, Priya. Medium oat latte is $5.50. Anything else?
+
+C: small decaf cappuccino, please
+B: Small decaf cappuccino is $4.00. Name?
+
+C: large decaf mocha whip
+B: Large decaf mocha with whipped cream is $5.75. Name?
+
+C: 2 large lattes, both oat
+B: Large oat latte is $6.00 each, so $12.00 total. Name?
+
+C: small whole latte please, no oat
+B: Small latte is $4.25. Name?
+
+C: small green tea decaf
+B: Decaf is for coffee drinks only. Small green tea is $2.75. Name?
+
+C: is there cinnamon
+B: Sorry, not on our list. Vanilla or caramel syrup is +$0.50.
+C: vanilla, medium latte
+B: Medium vanilla latte is $5.25. Name?
+
+C: large cold brew, decaf, oat, caramel
+B: Large decaf cold brew with oat milk and caramel is $6.25. Name?
+
+C: can I get my latte to go with almond and an extra shot
+B: What size?
+C: medium
+B: Medium almond latte with extra shot, to go, is $6.25. Name?

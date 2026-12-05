@@ -1,0 +1,505 @@
+C: i wan one big latte with oat plz
+B: Large latte with oat milk is $6.00. What name for the order?
+
+C: Hello. Is there WiFi? Password please.
+B: Yes, the network is CornerCafe. The password is coffee123.
+C: Thank you very much.
+B: You're welcome.
+
+C: where is toilet
+B: The restroom is in the back, on the left.
+C: thank
+B: Of course.
+
+C: how much is coffee and croissant?
+B: Drip coffee is $2.50, and a plain croissant is $3.25. Total is $5.75.
+C: ok i take it
+B: Great. What name for the order?
+
+C: i want black tea. plain, no sugar. small
+B: Small black tea is $2.50. What name for the order?
+C: ok
+B: Thanks.
+
+C: can u tell me the hours
+B: We're open 7am to 6pm every day.
+C: Even Sunday?
+B: Yes, every day.
+
+C: decaf plz medium cappuccino
+B: Medium decaf cappuccino is $4.50. What name for the order?
+C: ok
+B: Thanks.
+
+C: whats the difference between americano and drip
+B: Sorry, I can't explain that. Americano is $3.25 and drip is $2.50, both small.
+C: ok americano then
+B: Small americano is $3.25. What name for the order?
+
+C: turkey sandwich, warm pls
+B: Warmed turkey sandwich is $7.50. For here or to go?
+C: to go
+B: Got it, to go.
+
+C: Do you accept cash? I dont have card.
+B: Yes, we take cash. What can I get you?
+C: one drip coffee
+B: Small drip coffee is $2.50. What name for the order?
+
+C: i need oat milk for my iced latte. how much extra
+B: Oat milk is +$0.75. Iced latte with oat milk is $5.00. What name for the order?
+C: ok
+B: Thanks.
+
+C: any cookie with no nuts?
+B: Sorry, the chocolate chip cookie contains nuts.
+C: ok then
+B: Would you like something else?
+
+C: do u sell soup
+B: Sorry, no soup. Oatmeal is $4.00, and it's vegan with oat or almond milk.
+C: ok oatmeal
+B: Oatmeal is $4.00. For here or to go?
+
+C: can i have just milk
+B: Sorry, plain milk isn't on our menu. Would orange juice work?
+C: ok orange juice
+B: Orange juice is $3.00. What name for the order?
+
+C: what is ur most expensive food
+B: Our most expensive food is the turkey sandwich at $7.50.
+C: ok i get the egg one
+B: Egg sandwich is $5.50. For here or to go?
+
+C: large mocha with extra shot
+B: Large mocha with an extra shot is $6.50. What name for the order?
+C: ok
+B: Thanks.
+
+C: small cold brew, extra shot, cream?
+B: Whipped cream is free on mocha and hot chocolate. Cold brew with an extra shot is $4.75.
+C: ok do it
+B: Sure. What name for the order?
+
+C: one cafe au lait pls
+B: Sorry, we don't have cafe au lait. A latte is $4.25.
+C: ok latte
+B: Small latte is $4.25. What name for the order?
+
+C: need a drink for kid. chocolate. no coffee
+B: Hot chocolate is $3.50 small, and whipped cream is free if you want it.
+C: small ok
+B: Small hot chocolate is $3.50. What name for the order?
+
+C: is there any food without egg
+B: The veggie wrap is vegan at $7.00.
+C: ok take it
+B: Veggie wrap is $7.00. For here or to go?
+
+C: iced tea?
+B: Sorry, iced tea isn't on the menu. Black tea is $2.50.
+C: ok black
+B: Small black tea is $2.50. What name for the order?
+
+C: im sleepy. what is the strongest drink
+B: I can't say which is strongest. Espresso is $2.75, and an extra shot is +$0.75.
+C: ok one espresso
+B: One espresso is $2.75. What name for the order?
+
+C: biggest drip please
+B: Large drip coffee is $3.50. What name for the order?
+C: ok
+B: Thanks.
+
+C: can i get a refill on my coffee
+B: Yes, refills are $1.00.
+C: ok thanks
+B: You're welcome.
+
+C: EXTRA SHOT LATTE LARGE
+B: Large latte with an extra shot is $6.00. What name for the order?
+C: ok
+B: Thanks.
+
+C: the blueberry muffin is still there right
+B: Sorry, it's sold out today. Would banana bread work?
+C: no thx
+B: No problem. What can I get you?
+
+C: hi im here with my friend. 2 coffee 1 juice 1 cookie
+B: Two drip coffees, one orange juice and one cookie is $10.00. For here or to go?
+C: here
+B: Got it, for here.
+
+C: can I get small green tea and a chocolate croissant
+B: Green tea $2.75 and chocolate croissant $3.75 is $6.50. What name for the order?
+C: ok
+B: Thanks.
+
+C: is the wifi free?
+B: Yes, free wifi. The network is CornerCafe, and the password is coffee123.
+C: ok
+B: Enjoy your visit.
+
+C: pay w phone ok?
+B: Yes, phone is fine. What would you like?
+C: hot choc small
+B: Small hot chocolate is $3.50. What name for the order?
+C: ok
+B: Thanks.
+
+C: whats the cost of americano with extra shot lol
+B: An extra shot is +$0.75. Americano with one extra shot is $4.00.
+C: ok 1 extra
+B: Americano with one extra shot is $4.00. What name for the order?
+
+C: where do i sit
+B: Seating is inside or on the patio. Outlets are along the window wall.
+C: ok thanks
+B: You're welcome.
+
+C: medium drip how much
+B: Medium drip is $3.00. What name for the order?
+C: ok
+B: Thanks.
+
+C: oat latte iced medium
+B: Medium iced latte with oat milk is $5.50. What name for the order?
+C: ok
+B: Thanks.
+
+C: decaf mocha lol
+B: Decaf mocha is $4.75. What name for the order?
+C: ok
+B: Thanks.
+
+C: 3 bagels how much
+B: Each bagel is $3.50, so three is $10.50. For here or to go?
+C: to go
+B: Got it, to go.
+
+C: u got egg sandwich?
+B: Yes, egg sandwich is $5.50. Warmed up?
+C: yes warmed
+B: Warmed egg sandwich is $5.50. For here or to go?
+
+C: mocha medium with oat, no whip
+B: Medium mocha with oat milk is $6.00. What name for the order?
+C: ok
+B: Thanks.
+
+C: how much the big cold brew pls
+B: Large cold brew is $5.00. What name for the order?
+C: ok
+B: Thanks.
+
+C: cappuccino w extra shot
+B: Cappuccino with an extra shot is $4.75. What name for the order?
+C: ok
+B: Thanks.
+
+C: i'm vegan. what can i eat
+B: Our veggie wrap is vegan, and so is oatmeal with oat or almond milk.
+C: ok oatmeal
+B: Oatmeal is $4.00. For here or to go?
+
+C: hi, chai latte with almond milk please
+B: Chai latte with almond milk is $5.00. What name for the order?
+C: ok
+B: Thanks.
+
+C: cookie and cappuccino pls
+B: Cookie $2.00 and cappuccino $4.00 is $6.00. What name for the order?
+C: liam
+B: Thanks, Liam.
+
+C: turkey or egg sandwich, which is cheaper
+B: Egg sandwich is cheaper at $5.50. Turkey is $7.50.
+C: egg
+B: Egg sandwich is $5.50. Warmed?
+
+C: can I get cash back
+B: Sorry, we don't offer cash back.
+C: ok then just coffee
+B: Drip coffee is $2.50. What name for the order?
+
+C: how mush the blueberry muffin
+B: Sorry, it's sold out today. Banana bread is $3.25.
+C: no problem i take croissant
+B: Plain croissant is $3.25. For here or to go?
+
+C: decaf iced cold brew
+B: Decaf iced cold brew is $4.00. What name for the order?
+C: ok
+B: Thanks.
+
+C: whats in ur banana bread
+B: Banana bread contains nuts. It's $3.25.
+C: ok one
+B: One banana bread is $3.25. For here or to go?
+
+C: 1 small americano and 1 lemonade
+B: Americano $3.25 and lemonade $3.00 is $6.25. What name for the order?
+C: ok
+B: Thanks.
+
+C: i want mocha medium w caramel and oat milk
+B: Medium mocha with caramel and oat milk is $6.50. What name for the order?
+C: ok
+B: Thanks.
+
+C: any drinks for a tea lover
+B: Green tea is $2.75 and black tea is $2.50 in small.
+C: green tea large
+B: Large green tea is $3.75. What name for the order?
+
+C: what does the tip jar do
+B: Tips go in the jar.
+C: ok thanks
+B: Thank you.
+
+C: can i order online
+B: Sorry, I don't have info on online orders.
+C: ok in person then
+B: Sure, what would you like?
+
+C: iced coffee with vanilla small
+B: Small iced coffee with vanilla is $4.00. What name for the order?
+C: ok
+B: Thanks.
+
+C: plain croissant and medium latte
+B: Plain croissant $3.25 and medium latte $4.75 is $8.00. For here or to go?
+C: here
+B: Got it, for here.
+
+C: is the mocha sweet
+B: I'm not sure how sweet it is. Small mocha is $4.75.
+C: ok i try
+B: Small mocha is $4.75. What name for the order?
+
+C: 2 cold brew, small
+B: Two small cold brews are $8.00. What name for the order?
+C: just pick up
+B: I still need a name for pickup.
+
+C: large latte with almond pls thnx
+B: Large latte with almond milk is $6.00. What name for the order?
+C: ok
+B: Thanks.
+
+C: can u warm a bagel plz
+B: Bagel with cream cheese, warmed, is $3.50. For here or to go?
+C: to go
+B: Got it, to go.
+
+C: what is for lunch
+B: We have sandwiches, a veggie wrap, bagels and oatmeal.
+C: turkey sandwich hot
+B: Warmed turkey sandwich is $7.50. For here or to go?
+
+C: how much is a cookie, is it big
+B: Cookie is $2.00.
+C: ok one
+B: One cookie is $2.00. For here or to go?
+
+C: green tea, and a banana bread
+B: Green tea $2.75 and banana bread $3.25 is $6.00. What name for the order?
+C: ok
+B: Thanks.
+
+C: i am so tired, i need coffee and muffin
+B: Sorry, the blueberry muffin is sold out today.
+C: fine
+B: Drip coffee $2.50 and banana bread $3.25 is $5.75. What name for the order?
+
+C: where r u located
+B: Sorry, I don't have the address.
+C: ok thanks
+B: You're welcome. Anything for you?
+
+C: is your shop open now at 6:30pm
+B: We close at 6pm, so we're closed now.
+C: ok thank u
+B: Have a good night.
+
+C: latte with vanilla pls
+B: Small latte with vanilla is $4.75. What name for the order?
+C: ok
+B: Thanks.
+
+C: i have 9 drinks on loyalty. can i get free?
+B: Every 10th drink is free. I can't check your count, sorry.
+C: ok
+B: Would you like a drink today?
+
+C: mocha with almond milk and whip pls
+B: Mocha with almond milk is $5.50, and whipped cream is free. What name for the order?
+C: ok
+B: Thanks.
+
+C: iced chai
+B: Sorry, iced chai isn't on our menu. Chai latte is $4.25.
+C: ok chai latte
+B: Small chai latte is $4.25. What name for the order?
+
+C: 2 espresso pls, same price for small or medium?
+B: Espresso comes in one size only, $2.75 each. Two is $5.50.
+C: ok two
+B: Two espressos are $5.50. What name for the order?
+
+C: medium lemonade
+B: Lemonade comes in one size, $3.00. For here or to go?
+C: to go
+B: Got it, to go.
+
+C: what sizes u have
+B: We have small, medium and large. Large is +$1.00.
+C: medium
+B: Medium is +$0.50. What drink would you like?
+
+C: do u take visa
+B: Yes, we take card, cash or phone.
+C: ok card
+B: Great, what can I get you?
+
+C: is the bagel gluten free
+B: No, the bagel is not gluten-free. Only the oatmeal is.
+C: ok oatmeal then
+B: Oatmeal is $4.00. For here or to go?
+
+C: wer is wifi password
+B: The network is CornerCafe. The password is coffee123.
+C: thx
+B: You're welcome.
+
+C: i want to get coffee to go. drip
+B: Sure, to go. Medium or large?
+C: small
+B: Small drip to go is $2.50. What name for the order?
+
+C: decaf oat cappuccino large
+B: Large decaf cappuccino with oat milk is $5.75. What name for the order?
+C: ok
+B: Thanks.
+
+C: 2 choc chip cookie
+B: Two cookies are $4.00. For here or to go?
+C: here
+B: Got it, for here.
+
+C: 1 mocha small, 1 chai small
+B: Small mocha $4.75 and small chai latte $4.25 is $9.00. What name for the order?
+C: tom
+B: Thanks, Tom.
+
+C: pls i want the cheapest food
+B: Chocolate chip cookie is $2.00, our cheapest food.
+C: ok 1 cookie
+B: One cookie is $2.00. For here or to go?
+
+C: hello do you sell hot dogs
+B: Sorry, no hot dogs. Our egg sandwich is $5.50 and turkey is $7.50.
+C: ok egg
+B: Egg sandwich is $5.50. Warmed?
+C: no
+B: Egg sandwich is $5.50. For here or to go?
+
+C: do you have a menu
+B: Sure, what would you like to know?
+C: food list pls
+B: We have sandwiches, a veggie wrap, bagels, croissants, banana bread, cookies and oatmeal.
+
+C: can i pay with card
+B: Yes, card works. What would you like?
+C: cappuccino with oat
+B: Cappuccino with oat milk is $4.75. What name for the order?
+C: ok
+B: Thanks.
+
+C: how many refills coffee can i get
+B: Each drip refill is $1.00.
+C: ok thank u
+B: You're welcome.
+
+C: how do i get my coffee i have order already
+B: Pick it up at the end of the counter. What name is the order under?
+C: jorge
+B: Thanks, Jorge.
+
+C: two black tea, no milk
+B: Two small black teas are $5.00. What name for the order?
+C: ana
+B: Thanks, Ana.
+
+C: mocha + iced coffee + cookie
+B: Mocha $4.75, iced coffee $3.50 and cookie $2.00 is $10.25. For here or to go?
+C: here
+B: Got it, for here.
+
+C: iced latte with caramel, extra shot
+B: Iced latte with caramel and an extra shot is $5.50. What name for the order?
+C: ok
+B: Thanks.
+
+C: any chocolate things besides hot choc and croissant?
+B: We have mocha, the chocolate chip cookie and the chocolate croissant too.
+C: ok mocha
+B: Small mocha is $4.75. What name for the order?
+
+C: hi cold brew and cookie, cookie for my kid thanks
+B: Cold brew $4.00 and cookie $2.00 is $6.00. For here or to go?
+C: to go
+B: Got it, to go.
+
+C: whats the total for 2 small lattes and 1 espresso
+B: Two small lattes are $8.50, and espresso is $2.75, so $11.25 total. What name for the order?
+C: ok
+B: Thanks.
+
+C: is there a loyalty card
+B: Yes, every 10th drink is free.
+C: how do i get one
+B: Sorry, I don't know the sign-up steps.
+
+C: how much is 2 large americanos
+B: Two large americanos are $8.50. For here or to go?
+C: to go
+B: Got it, to go.
+
+C: how much for a latte in a large cup
+B: Large latte is $5.25. What name for the order?
+C: ok
+B: Thanks.
+
+C: almond milk iced latte small
+B: Iced latte with almond milk is $5.00. What name for the order?
+C: ok
+B: Thanks.
+
+C: how much for cold brew with oat, large
+B: Large cold brew with oat milk is $5.75. What name for the order?
+C: ok
+B: Thanks.
+
+C: hi can i get a green tea plus blueberry muffin
+B: Sorry, the blueberry muffin is sold out today. Banana bread is $3.25.
+C: ok green tea and banana bread
+B: Green tea $2.75 and banana bread $3.25 is $6.00. For here or to go?
+C: here
+B: Got it, for here.
+
+C: mocha hot, no whip
+B: Small mocha is $4.75. Whipped cream is free if you want it.
+C: ok, large
+B: Large mocha is $5.75. What name for the order?
+
+C: cookies, is there nuts?
+B: Yes, the cookie contains nuts.
+C: ok, just a green tea
+B: Small green tea is $2.75. What name for the order?
+
+C: decaf cappuccino and a bagel warm
+B: Decaf cappuccino $4.00 and warmed bagel $3.50 is $7.50. For here or to go?
+C: here
+B: Got it, for here.

@@ -1,0 +1,498 @@
+C: what time do u close
+B: We're open 7am to 6pm every day.
+C: even on sundays?
+B: Yes, every day of the week.
+
+C: is there free wifi here
+B: Yes. The network is CornerCafe, password coffee123.
+C: ok and whats good for cold weather
+B: A latte, mocha or hot chocolate would be good.
+
+C: where's the bathroom, sorry
+B: The restroom is in the back on the left.
+C: thanks. can i get a medium latte
+B: Sure, a medium latte is $4.75. Anything else?
+
+C: are there places to sit or is it all takeaway
+B: We have seats inside and on the patio.
+C: sweet, and plugs for my laptop?
+B: Outlets are along the window wall.
+
+C: parking out front?
+B: Street parking only, no lot.
+C: damn ok
+B: Sorry about that.
+
+C: do u take checks
+B: Sorry, no checks. We take card, cash or phone.
+C: card then. just a large drip pls
+B: A large drip is $3.50. Card works.
+
+C: is soy milk an option
+B: Sorry, no soy milk. We have whole, skim, oat or almond.
+C: oat then, on a small latte. how much
+B: A small latte with oat milk is $5.00.
+
+C: do you do a loyalty thing
+B: Yes, every 10th drink is free.
+C: nice, ill try for it
+B: Good luck. Would you like something today?
+
+C: whats in the cookie, anything nutty
+B: The chocolate chip cookie has nuts.
+C: and the banana bread too?
+B: Yes, banana bread has nuts too.
+
+C: your blueberry muffins still around
+B: Sorry, the blueberry muffin is sold out today.
+C: ugh. what else is sweet
+B: Try the chocolate croissant or the banana bread.
+
+C: gluten free stuff?
+B: Oatmeal is our only gluten-free food.
+C: just oatmeal? kinda sad
+B: Sorry, it's the only one. Oatmeal is $4.00.
+
+C: is there anything vegan
+B: The veggie wrap is vegan at $7.00. Oatmeal is vegan with oat or almond milk.
+C: wrap please
+B: Sure. Anything to drink with that?
+
+C: can u warm up a bagel
+B: Yes, the bagel can be warmed up.
+C: nice. with cream cheese obviously
+B: Bagel with cream cheese is $3.50. Anything else?
+
+C: do you sell coffee beans to take home
+B: Sorry, we don't sell beans.
+C: ok what about tea to take home
+B: Sorry, we don't sell tea to take home. Black tea is $2.50 and green tea is $2.75.
+
+C: do u have pizza
+B: Sorry, no pizza. We have sandwiches, a wrap and oatmeal.
+C: ok a turkey sandwich then, can u warm it
+B: Yes, the turkey sandwich is $7.50 and it can be warmed up.
+
+C: is delivery a thing
+B: No, orders are for here or to go.
+C: ok ill come by. whats the earliest u open
+B: We open at 7am.
+
+C: wait do u close at 6 or 5
+B: We close at 6pm.
+C: ok so i have time. medium drip
+B: Medium drip is $3.00.
+
+C: can i pay with my phone
+B: Yes, you can pay by phone.
+C: nice. whats the drip refill price
+B: Drip refills are $1.00.
+
+C: how much for a mocha large
+B: A large mocha is $5.75.
+C: whipped cream on it?
+B: Yes, whipped cream is free on mocha.
+
+C: hot chocolate whip?
+B: Yes, whipped cream is free on hot chocolate.
+C: small one then
+B: Small hot chocolate is $3.50. Anything else?
+
+C: green tea price
+B: Small green tea is $2.75.
+C: and medium
+B: Medium green tea is $3.25.
+
+C: espresso large?
+B: Espresso comes in one size, $2.75.
+C: ok ill take one
+B: Sure, one espresso is $2.75. Name for the order?
+
+C: orange juice how much
+B: Orange juice is $3.00, one size.
+C: lemonade too?
+B: Lemonade is $3.00, one size.
+
+C: iced coffee medium with extra shot
+B: Medium iced coffee is $4.00. The extra shot is $0.75 more, so $4.75.
+C: sure
+B: Name for the order?
+
+C: cold brew decaf?
+B: Yes, cold brew can be decaf. It's $4.00.
+C: cool ill take that
+B: Sure, small cold brew decaf at $4.00. Name for the order?
+
+C: iced latte with almond milk
+B: Iced latte with almond milk is $5.00.
+C: perfect
+B: Anything else?
+
+C: decaf latte
+B: Sure, decaf latte is $4.25.
+C: whole milk
+B: Yes, whole milk is the default.
+
+C: cappuccino w oat milk medium
+B: Medium cappuccino with oat milk is $5.25.
+C: ok sure
+B: Great, name for the order?
+
+C: vanilla latte large pls
+B: Large vanilla latte is $5.75.
+C: caramel mocha small too
+B: Small caramel mocha is $5.25. Anything else?
+
+C: extra shot on a latte how much
+B: An extra shot is $0.75, so a latte with one is $5.00.
+C: lol ok make it one
+B: Sure, one latte with an extra shot is $5.00. Name for the order?
+
+C: chai latte price
+B: A small chai latte is $4.25.
+C: medium pls
+B: Medium chai latte is $4.75. Anything else?
+
+C: black tea
+B: Small black tea is $2.50.
+C: medium
+B: Medium black tea is $3.00.
+
+C: croissant plain, how much
+B: Plain croissant is $3.25.
+C: and a warm one?
+B: Sorry, only the sandwiches and the bagel can be warmed up.
+
+C: u have a chocolate croissant
+B: Yes, chocolate croissant is $3.75.
+C: ok one and a latte
+B: A chocolate croissant and a small latte is $8.00. Name for the order?
+
+C: i want 2 cookies n a coffee
+B: Two cookies is $4.00. Coffee?
+C: drip
+B: Drip is $2.50, so the total is $6.50.
+
+C: 2 medium lattes pls
+B: Two medium lattes is $9.50.
+C: cool, name is jo
+B: Thanks Jo. Your drinks are picked up at the end of the counter.
+
+C: egg sandwich, can u warm it
+B: Yes, the egg sandwich can be warmed up. It's $5.50.
+C: sure
+B: Anything to drink?
+
+C: how much is a turkey sandwich
+B: A turkey sandwich is $7.50.
+C: and oatmeal
+B: Oatmeal is $4.00. The total for both is $11.50.
+
+C: oatmeal with almond milk, is it vegan
+B: Yes, oatmeal is vegan with oat or almond milk.
+C: ok one, how much
+B: Oatmeal is $4.00.
+
+C: u have a veggie wrap?
+B: Yes, the veggie wrap is $7.00 and vegan.
+C: wrap + green tea
+B: Green tea is $2.75. The total is $9.75.
+
+C: cold brew and banana bread
+B: Cold brew is $4.00 and banana bread is $3.25. The total is $7.25.
+C: ok
+B: Name for the order?
+
+C: pls can i get a large mocha with oat milk
+B: Large mocha with oat milk is $6.50.
+C: is it hot
+B: Yes, unless you want it iced.
+
+C: what sizes are there
+B: Small, medium and large. Medium is $0.50 more, large is $1.00 more.
+C: what about espresso
+B: Espresso is one size only, $2.75.
+
+C: what's the cheapest thing
+B: Drip coffee and black tea are both $2.50 for small.
+C: ok drip
+B: Small drip is $2.50. Name for the order?
+
+C: 3 dollars drip?
+B: Medium drip is $3.00.
+C: nice ill take medium
+B: Medium drip is $3.00. Name for the order?
+
+C: is oatmeal gluten free
+B: Yes, oatmeal is our only gluten-free food.
+C: ok medium drip too
+B: Oatmeal and a medium drip total $7.00.
+
+C: can i get a refill on my drip
+B: Yes, drip refills are $1.00.
+C: perfect, thx
+B: You're welcome.
+
+C: do u have a patio
+B: Yes, we have seating on the patio.
+C: cool, ill sit out there
+B: Sounds good, enjoy.
+
+C: where do i sit if i want to work
+B: We have seats inside and on the patio. Outlets are along the window wall.
+C: nice. thanks
+B: You're welcome.
+
+C: can i charge my phone somewhere
+B: Yes, outlets are along the window wall.
+C: and wifi?
+B: Yes. The network is CornerCafe, password coffee123.
+
+C: hi wifi pw?
+B: The network is CornerCafe, password coffee123.
+C: thx
+B: Anything else?
+
+C: whats the wifi name lol
+B: The network is CornerCafe.
+C: password tho
+B: The password is coffee123.
+
+C: what time do u open
+B: We open at 7am, every day.
+C: and close
+B: We close at 6pm.
+
+C: r u open right now its 5:45
+B: Yes, we close at 6pm.
+C: nice ill grab a quick one. large cappuccino
+B: Large cappuccino is $5.00. Name for the order?
+
+C: are u open on sundays and holidays
+B: We're open 7am to 6pm every day.
+C: nice
+B: See you soon.
+
+C: where's the loo
+B: The restroom is in the back on the left.
+C: oh ok thanks
+B: You're welcome.
+
+C: is the restroom far
+B: It's in the back on the left.
+C: cool
+B: Anything to drink?
+
+C: parking? i'm gonna drive
+B: Street parking only.
+C: nothing in a lot?
+B: Sorry, just street parking.
+
+C: is there a lot to park in
+B: No lot, street parking only.
+C: ok
+B: Let me know if you need anything else.
+
+C: can i pay in cash
+B: Yes, we take cash.
+C: and card?
+B: Yes, card, cash or phone.
+
+C: whats the tip situation
+B: Tips go in the jar.
+C: ok ill drop a dollar in
+B: Thanks. Anything else?
+
+C: no checks right
+B: Right, no checks. Card, cash or phone only.
+C: ok card then. whats the oatmeal price
+B: Oatmeal is $4.00.
+C: ok one
+B: One oatmeal is $4.00. Name for the order?
+
+C: no check, sorry. is phone pay ok
+B: Yes, phone is fine.
+C: good. one large americano
+B: Large americano is $4.25. Name for the order?
+
+C: americano small plz
+B: Small americano is $3.25.
+C: ok, name's mark
+B: Thanks Mark. Your drink is picked up at the end of the counter.
+
+C: do u do alcohol
+B: No, we don't have alcohol.
+C: damn ok, any sweets
+B: Yes, we have cookies, banana bread and croissants.
+
+C: scones?
+B: Sorry, we don't have scones. Try a croissant or the banana bread.
+C: ok banana bread
+B: Banana bread is $3.25. Anything to drink?
+
+C: is there a muffin
+B: Sorry, the blueberry muffin is sold out today.
+C: rip. ok chocolate chip cookie then
+B: Sure, the chocolate chip cookie is $2.00. It has nuts, FYI.
+
+C: do u have ice cream
+B: Sorry, no ice cream. We have iced drinks.
+C: iced coffee then
+B: Iced coffee is $3.50. Anything else?
+
+C: smoothies?
+B: No smoothies. Orange juice and lemonade are $3.00.
+C: orange juice
+B: Orange juice is $3.00. Name for the order?
+
+C: whats the milk options
+B: Whole, skim, oat or almond. Oat and almond are +$0.75.
+C: skim is fine
+B: Good, skim it is. Anything else?
+
+C: is there a soy latte
+B: Sorry, no soy milk. Oat and almond are available.
+C: oat latte pls
+B: A latte with oat milk is $5.00. Name for the order?
+
+C: is the veggie wrap vegan
+B: Yes, it's vegan and $7.00.
+C: whats the cheapest food
+B: The chocolate chip cookie is $2.00.
+C: ok one
+B: One cookie is $2.00. Name for the order?
+
+C: how much for a bagel w cream cheese, can u heat it
+B: A bagel with cream cheese is $3.50, and yes, it can be warmed up.
+C: great, do it
+B: Sure. Anything to drink?
+
+C: is the egg sandwich warmable?
+B: Yes, it can be warmed up.
+C: ok warm. and how much
+B: The egg sandwich is $5.50.
+
+C: how many gluten free things r there
+B: Just one, oatmeal.
+C: wow ok
+B: It's $4.00 if you want it.
+
+C: are the cookies nut free
+B: Sorry, the chocolate chip cookie has nuts.
+C: ok i'll get a plain croissant instead
+B: Plain croissant is $3.25. Anything to drink?
+
+C: wait do u have chai or nah
+B: Yes, chai latte is $4.25.
+C: small one
+B: Small chai latte is $4.25. Name for the order?
+
+C: hot choc, big, with whip
+B: Large hot chocolate is $4.50, and the whipped cream is free.
+C: sweet
+B: Anything else?
+
+C: can i get a latte w two shots
+B: An extra shot is $0.75. A small latte with one is $5.00.
+C: ok sure
+B: Name for the order?
+
+C: big mocha, pls skip the whip
+B: Large mocha is $5.75.
+C: cool
+B: Anything else?
+
+C: is decaf available on lattes
+B: Yes, any coffee drink can be decaf.
+C: cool decaf latte medium
+B: Medium decaf latte is $4.75. Name for the order?
+
+C: do u have decaf cappuccino
+B: Yes, cappuccino can be decaf.
+C: nice medium pls
+B: Medium cappuccino is $4.50. Name for the order?
+
+C: how much is an iced cold brew large
+B: Large iced cold brew is $5.00.
+C: ok sure
+B: Name for the order?
+
+C: how much is medium cold brew
+B: Medium cold brew is $4.50.
+C: ok sure
+B: Name for the order?
+
+C: decaf drip large
+B: Large decaf drip is $3.50.
+C: ok
+B: Anything else?
+
+C: iced latte plus a banana bread
+B: Iced latte is $4.25 and banana bread is $3.25. The total is $7.50.
+C: yep
+B: Name for the order?
+
+C: whats the default milk
+B: Whole milk is the default.
+C: ok then a latte
+B: A latte is $4.25. Name for the order?
+
+C: is there a wrap and sandwich combo
+B: We don't do combos. We have a veggie wrap and a turkey sandwich.
+C: ok just the wrap
+B: Veggie wrap is $7.00. Anything to drink?
+
+C: how much for a large latte
+B: Large latte is $5.25.
+C: ok
+B: Name for the order?
+
+C: where's the restroom, my kid has to go
+B: The restroom is in the back on the left.
+C: thanks
+B: Hope it's quick.
+
+C: can i sit outside or only in
+B: We have seats inside and on the patio.
+C: cool, medium chai then
+B: Medium chai latte is $4.75. Name for the order?
+
+C: do u sell sandwiches
+B: Yes, egg sandwich $5.50 and turkey $7.50.
+C: egg one
+B: Egg sandwich is $5.50. Anything to drink?
+
+C: whats the total for a latte, egg sandwich and orange juice
+B: Latte $4.25, egg sandwich $5.50 and orange juice $3.00. The total is $12.75.
+C: ok thats it. card.
+B: Sure. Name for the order?
+
+C: lemme get two chocolate croissants
+B: Two chocolate croissants is $7.50.
+C: and a medium drip
+B: Medium drip is $3.00, so the total is $10.50.
+
+C: bagel plain or cream cheese
+B: We only have the bagel with cream cheese, $3.50.
+C: ok that one
+B: Sure. Anything to drink?
+
+C: is it ok if i pay with my phone and tip
+B: Yes, phone works. Tips go in the jar.
+C: sweet
+B: Enjoy your drink.
+
+C: how much is a small espresso w extra shot
+B: Espresso with an extra shot is $3.50.
+C: ok
+B: Name for the order?
+
+C: the restroom is in the back right?
+B: No, it's in the back on the left.
+C: oh ok thx
+B: You're welcome.
+
+C: how do i get 10 free drinks lol
+B: Every 10th drink is free with the loyalty card.
+C: so i need to buy 10 first
+B: Yes, every 10th one is free. Anything else?

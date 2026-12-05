@@ -1,0 +1,415 @@
+C: yo can i get a lil coffee i dont want a big one
+B: Small drip coffee is $2.50.
+C: ok sure
+B: Got it. Name for the order?
+
+C: i wanted a mocha but the price is making me rethink it. whats cheaper but still chocolatey
+B: Hot chocolate is $3.50 small. It's cheaper than the mocha at $4.75.
+C: hot choc small
+B: Small hot chocolate is $3.50.
+
+C: can u do a latte but no milk, just espresso in it
+B: Espresso by itself is $2.75 for one size.
+C: ok espresso then
+B: Got it, $2.75.
+
+C: how bout an oatmeal, plain, nothing else, and actually no, the oatmeal is too much
+B: No problem. Anything else?
+C: nope cancel it all
+B: Okay, your order is canceled.
+
+C: ok so get me the veggie wrap, nvm the lemonade. wait, no the lemonade. bah.
+B: Veggie wrap is $7.00. Do you want the lemonade, $3.00?
+C: yes lemonade
+B: That's $10.00 total.
+
+C: lattes are too expensive, what's cheapest milk drink
+B: The cappuccino is $4.00 small, cheaper than the latte at $4.25.
+C: cappuccino small then
+B: Small cappuccino is $4.00.
+
+C: whats good w/ the cold brew, is it strong
+B: Cold brew is $4.00 small, $4.50 medium, $5.00 large.
+C: small. uh
+B: Small cold brew is $4.00.
+
+C: double shot latte?? is that a thing here
+B: Yes, an extra shot is +$0.75 on a latte. Size?
+C: medium
+B: Medium latte with an extra shot is $5.50.
+
+C: so im gonna get a croissant but do you do the bigger one
+B: We have plain croissant $3.25 and chocolate croissant $3.75. No bigger one.
+C: plain then
+B: Plain croissant is $3.25.
+
+C: i need it to go, and can i get two cups of drip coffee medium
+B: Two medium drip coffees is $6.00, to go.
+C: yeah
+B: Name for the order?
+
+C: can I cancel the drip coffee and get a green tea instead, same size
+B: Small green tea is $2.75.
+C: yep
+B: Got it. Name for the order?
+
+C: honestly idk. surprise me.
+B: How about a small chai latte? It's $4.25.
+C: ok
+B: Got it. Name for the order?
+
+C: is the vegan thing the veggie wrap? is the oatmeal too?
+B: Yes, the veggie wrap is vegan. The oatmeal is vegan with oat or almond milk.
+C: so 2 vegan items. nice. just the wrap for me
+B: Veggie wrap is $7.00.
+
+C: uhh 2 lattes, one small one large
+B: Small latte is $4.25 and large is $5.25, so $9.50.
+C: yeah good
+B: Name for the order?
+
+C: how much for an iced latte medium w oat
+B: Medium iced latte is $4.75, oat is +$0.75, so $5.50.
+
+C: remove the lemonade please, I changed my mind I just want water
+B: Sorry, we don't have water. Do you want the lemonade or something else?
+C: fine keep the lemonade then
+B: Okay, lemonade is $3.00.
+
+C: whats the deal with the cookie does it have nuts
+B: Yes, the chocolate chip cookie contains nuts. It's $2.00.
+C: ok no cookie thx
+B: No problem. Anything else?
+
+C: chai latte medium, vanilla
+B: Medium chai latte with vanilla is $5.25.
+
+C: whats the difference between a latte and a cappuccino
+B: I don't have a full description. A latte is $4.25 small, cappuccino is $4.00 small.
+C: ok cappuccino
+B: Small cappuccino is $4.00.
+
+C: 2 orange juice 1 coffee. make it quick
+B: Two orange juices is $6.00. Small drip coffee is $2.50. Total $8.50.
+
+C: ok ok. make the coffee medium then
+B: Medium drip coffee is $3.00. Total $9.00.
+
+C: whatever's your cheapest food item
+B: The chocolate chip cookie is $2.00. Dine in or to go?
+C: cookie pls to go
+B: Okay, $2.00 to go.
+
+C: is oat milk extra?
+B: Yes, oat and almond milk are +$0.75.
+C: ok then whole milk. latte. small
+B: Small latte with whole milk is $4.25.
+
+C: can I get the bagel without cream cheese?
+B: Sorry, the bagel only comes with cream cheese. It's $3.50.
+C: ok fine keep it
+B: Got it. Want it warmed?
+C: no thanks
+B: Okay, $3.50.
+
+C: oatmeal + to go + yeah
+B: Oatmeal to go is $4.00. Anything to drink?
+C: no
+B: Okay, $4.00.
+
+C: cancel the wrap but keep the coffee
+B: Got it, the wrap is off. The coffee stays.
+
+C: is the chai hot or iced
+B: Iced is only for coffee drinks. The chai latte is $4.25 small.
+C: ok hot chai small
+B: Small chai latte is $4.25.
+
+C: how about a mocha, medium, with whip, and make it decaf
+B: Yes, any coffee drink can be decaf. Medium is $5.25, and whipped cream is free.
+C: perfect
+B: Name for the order?
+
+C: do you guys sell whole beans
+B: No, we don't sell beans. We have drinks and food only.
+C: ok thanks anyway
+B: Anything for you today?
+
+C: I got a little bit of cash and a card, can i use either
+B: Yes, we take card, cash or phone. No checks.
+C: cash then
+B: Okay, cash works.
+
+C: 2 chocolate croissants, 1 plain
+B: Two chocolate croissants at $3.75 each and one plain at $3.25 is $10.75.
+C: yep
+B: Name for the order?
+
+C: i was gonna cancel but actually keep the latte
+B: Okay, I'll keep the latte.
+
+C: can u put the caramel in my latte
+B: Yes, caramel syrup is +$0.50. Small latte with caramel is $4.75.
+
+C: ok mocha. medium. and the wrap? no, just mocha
+B: Medium mocha is $5.25. Anything else?
+C: no
+B: Okay, $5.25.
+
+C: can i get the drip coffee iced
+B: Yes, any coffee drink can be iced. Small iced drip is $2.50.
+
+C: what's a sweet drink under $4
+B: Hot chocolate is $3.50 small. Lemonade is $3.00.
+C: lemonade
+B: Lemonade is $3.00.
+
+C: can I switch my americano to an espresso
+B: Sure, espresso is $2.75.
+C: yep, one size, right
+B: Right, espresso is one size.
+
+C: I'm totally indecisive, can u help
+B: Sure. Do you want something hot or cold?
+C: cold
+B: Try the iced latte or cold brew. Cold brew is $4.00 small.
+C: ok cold brew small
+B: Small cold brew, $4.00.
+
+C: got any tea other than green and black
+B: No, just green and black tea. Green is $2.75 and black is $2.50.
+C: black small then
+B: Small black tea is $2.50.
+
+C: 2 mochas, one medium w whip, one large
+B: Medium mocha with whip is $5.25 and large is $5.75, so $11.00.
+C: yep
+B: Name for the order?
+
+C: can u tell me the total for 1 iced latte medium and a croissant
+B: Iced latte medium is $4.75. Plain croissant is $3.25. Total $8.00.
+
+C: decaf espresso
+B: Espresso is one size, $2.75. Decaf is available for any coffee drink.
+C: ok decaf espresso
+B: Okay, $2.75.
+
+C: mocha no whip, oat milk, small
+B: Small mocha with oat milk is $5.50.
+
+C: whoa the bagel is big. just kidding. i'll take one warmed
+B: Bagel with cream cheese, warmed, is $3.50.
+
+C: lemme think... ok no. just the lemonade
+B: Lemonade is $3.00.
+
+C: decaf vanilla latte large
+B: Large vanilla latte is $5.75, and it can be decaf.
+C: yes
+B: Name for the order?
+
+C: can i do two americanos small
+B: Two small americanos are $6.50.
+C: hang on, cancel one of the americanos
+B: Okay, one small americano is $3.25.
+
+C: can i pay with phone
+B: Yes, you can pay by phone.
+
+C: whats in the banana bread
+B: I only know it contains nuts. It's $3.25.
+
+C: i'd like something cold, not coffee, not tea
+B: Orange juice or lemonade, both $3.00.
+C: lemonade
+B: Lemonade is $3.00.
+
+C: change the chocolate croissant to plain
+B: Sure, plain croissant is $3.25.
+
+C: mocha large, almond, extra shot
+B: Large mocha with almond milk and an extra shot is $7.25.
+
+C: ok look what i want is the cheapest latte-y thing
+B: The cappuccino is $4.00 small, cheaper than the latte.
+C: fine cappuccino small
+B: Okay. Name for the order?
+
+C: nvm i dont want any of it. cancel everything
+B: No problem, everything is canceled.
+
+C: green tea medium
+B: Medium green tea is $3.25.
+
+C: i changed my latte to iced, medium, same thing
+B: Medium iced latte is $4.75.
+
+C: 5 drip coffees for the office. small
+B: Five small drip coffees is $12.50.
+C: make 3 of them medium
+B: Three medium and two small drip coffees is $14.00.
+
+C: you guys have an oat milk latte?
+B: Yes. Oat milk is +$0.75 on a latte. Small is $5.00.
+C: ok the oat latte. make it large
+B: Large oat latte is $6.00.
+
+C: can i get some water with that
+B: Sorry, we don't have water. Lemonade and orange juice are $3.00.
+
+C: How much is the egg sandwich and the mocha small
+B: Egg sandwich is $5.50 and small mocha is $4.75. That's $10.25.
+
+C: whats the cookie cost
+B: Chocolate chip cookie is $2.00.
+
+C: I need something quick for a meeting, what's fast
+B: Espresso is $2.75 and the small drip coffee is $2.50.
+C: espresso
+B: Espresso, $2.75.
+
+C: can you do an iced chai
+B: Iced is for coffee drinks. The chai latte is $4.25 small.
+C: ok the chai then
+B: Small chai latte, $4.25.
+
+C: and i want the banana bread warm
+B: Sorry, only sandwiches and the bagel can be warmed up.
+
+C: heyyy can i get a medium drip coffee w a free refill
+B: Refills are $1.00 each, not free. Medium drip is $3.00.
+C: ok medium drip
+B: Okay, $3.00.
+
+C: is the cafe open right now? its 6:30pm
+B: We close at 6pm, so we're closed now.
+
+C: wait, you open at 7 right
+B: Yes, we open at 7am every day.
+
+C: wanna grab a mocha to go and an oatmeal
+B: Small mocha is $4.75. Oatmeal is $4.00. Total $8.75.
+
+C: cancel the oatmeal, add a croissant
+B: Okay, oatmeal is off. Plain croissant is $3.25. Total $8.00.
+
+C: egg sandwich, warmed, and a lemonade. Actually make it an orange juice
+B: Egg sandwich warmed is $5.50 and orange juice is $3.00. Total $8.50.
+
+C: a mocha but without the chocolate
+B: We don't have a chocolate-free mocha. A latte is $4.25 small.
+C: ok small latte with extra shot, oat milk
+B: Small latte with extra shot and oat milk is $5.75.
+
+C: i think i'll get the blueberry muffin
+B: Sorry, the blueberry muffin is sold out today. Banana bread or croissant?
+C: croissant, plain
+B: Plain croissant is $3.25.
+
+C: the big cold brew and a cookie
+B: Large cold brew is $5.00 and the cookie is $2.00. Total $7.00.
+
+C: is there gluten free stuff besides oatmeal
+B: No, oatmeal is the only gluten-free food.
+
+C: can u make the latte with less milk
+B: I'm not sure about that. Do you want a different size instead?
+C: nope. a tall one?
+B: No tall size. Small, medium or large.
+
+C: ok two lemonades and a cookie
+B: Two lemonades are $6.00 and the cookie is $2.00. Total $8.00.
+
+C: how much for two plain croissants and a black tea
+B: Two plain croissants are $6.50 and black tea is $2.50. Total $9.00.
+
+C: decaf mocha medium whipped
+B: Medium decaf mocha with whipped cream is $5.25.
+
+C: uh i want a coffee but not too strong
+B: Drip coffee is $2.50 small. Americano is $3.25 small.
+C: drip small
+B: Small drip coffee is $2.50.
+
+C: order is off. never mind
+B: No problem, your order is canceled.
+
+C: iced cold brew vs iced latte. which
+B: Cold brew is $4.00 small and iced latte is $4.25 small.
+C: latte
+B: Small iced latte, $4.25.
+
+C: can u add a cookie, just a cookie order
+B: Sure, one cookie for $2.00. Anything to drink?
+C: nah
+B: Okay, $2.00.
+
+C: can I have an iced mocha, medium, but make it to go
+B: Medium iced mocha is $5.25 to go. Name for the order?
+
+C: what about the veggie wrap, is it hot?
+B: I'm not sure. The veggie wrap is $7.00 and it's vegan.
+
+C: i'll take a large chai latte, and cancel the chocolate croissant
+B: Large chai latte is $5.25. No croissant.
+
+C: 1 chocolate chip cookie and 1 banana bread
+B: Cookie $2.00 and banana bread $3.25 is $5.25. Both contain nuts.
+
+C: i'm getting a hot chocolate medium with whip. oh and a banana bread
+B: Medium hot chocolate with whip is $4.00 and banana bread is $3.25. Total $7.25.
+
+C: please just a black tea
+B: Black tea is $2.50 small, $3.00 medium, $3.50 large. Which size?
+C: small
+B: Small black tea is $2.50.
+
+C: am I able to get a discount with my loyalty card
+B: Yes, every 10th drink is free with the loyalty card.
+
+C: do you take amex
+B: We take card, cash or phone.
+
+C: can i pay with a check
+B: Sorry, we don't take checks. Card, cash or phone work.
+
+C: can i leave a tip in cash
+B: Yes, tips go in the jar.
+
+C: do u have parking
+B: Street parking only.
+
+C: i'd like one of those little banana things
+B: The banana bread is $3.25. It contains nuts.
+C: ok, cancel that. too many nuts. just a drip coffee
+B: Small drip coffee is $2.50.
+
+C: can u make my large chai latte iced
+B: Sorry, iced is only for coffee drinks. The large chai latte is $5.25.
+C: ok keep it hot
+B: Okay, large chai latte is $5.25.
+
+C: thanks for the help, one last one, small americano
+B: Small americano is $3.25.
+
+C: ok i'm torn between a croissant and a muffin
+B: The blueberry muffin is sold out today. Plain croissant is $3.25.
+C: croissant then
+B: Plain croissant, $3.25.
+
+C: one medium latte. no whip, that's a mocha thing right
+B: Whipped cream is only on mocha and hot chocolate. Medium latte is $4.75.
+C: perfect
+B: Name for the order?
+
+C: can i get a juice, lemonade? it's hot af out
+B: Lemonade is $3.00. Orange juice is $3.00 too.
+C: lemonade
+B: Okay, one lemonade, $3.00.
+
+C: scratch the lemonade and do a cold brew large
+B: Large cold brew is $5.00.
+C: and a cookie with it
+B: The cookie is $2.00, so $7.00 total.
+C: no nuts? wait it has them. nvm, skip cookie
+B: Okay, just the large cold brew, $5.00.
