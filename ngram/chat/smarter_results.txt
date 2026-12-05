@@ -1,0 +1,215 @@
+Typed slots (chat/smarter_templates.py) and word kinds (chat/word_kinds.py). Measures explained in smarter_templates.py.
+Fair comparison = the 'built' column. Plain and copy-only rows are the same in every run (they use no kinds or filler).
+
+=================== 1. Old word kinds (immediate neighbours, corpus only); filler trained on the corpus only (code at commit 69f3afe)
+[    7s] dailydialog: 68,502 training replies, 7,550 held out; 11,315 words sorted into 200 kinds
+      kind of 'paris'   (103 words): paris, addition, recent, los, whose, economics, dynasty, florida, choosing, jail, northern, programming, providing, taipei
+      kind of 'monday'  (48 words): friday, saturday, monday, sunday, tuesday, thursday, board, wednesday, duty, earth, march, december, highway, january
+      kind of 'pizza'   (73 words): money, coffee, information, experience, water, cash, tea, wine, chicken, weight, rain, advice, ice, meat
+      kind of 'doctor'  (21 words): it, that, he, she, who, else, everything, nothing, someone, everyone, doctor, mine, anyone, whatever
+      kind of 'happy'   (48 words): happy, glad, interested, serious, clear, excited, responsible, easily, smart, surprised, familiar, friendly, impressed, pleased
+      kind of 'sister'  (91 words): name, friend, parents, wife, birthday, hand, hair, face, mother, husband, personal, present, eyes, father
+      kind of 'car'     (94 words): work, way, room, job, company, problem, car, office, school, place, price, house, bus, class
+
+  dailydialog: share of held-out replies that can be produced (parts of up to 3 sentences; copy slots from the conversation)
+                                 slots/reply slot word right      T 300: shell  exact  built    T 3,000: shell  exact  built   T 10,000: shell  exact  built
+                plain (no slots)         0.0               -             17.6%  17.6%  15.9%             34.5%  34.5%  30.7%             44.1%  44.1%  38.9%   (38,108 groups)
+                 copy slots only         0.0               -             19.7%  19.7%  16.6%             37.9%  37.9%  31.7%             48.4%  48.4%  40.2%   (35,624 groups)
+       copy + typed, 100 literal         3.7           41.2%             33.7%  15.9%  13.9%             62.8%  22.7%  20.9%             83.5%  25.5%  24.9%   (12,148 groups; filler 5,368,371 params, 265,505 slot words)
+       copy + typed, 300 literal         2.3           38.5%             28.6%  18.4%  15.7%             50.1%  28.7%  24.2%             65.5%  34.0%  29.4%   (21,092 groups; filler 5,368,371 params, 167,591 slot words)
+      largest templates at 300 literal words: yes | thank you | no | {kind 5} | ok | thanks | {copy} | good | sure | all right | oh | i see | really | {kind 117}
+        'What does his dad say?' -> template 'he is such a {kind 55} {kind 91}' -> 'he is such a force heart'   [not close; real: "John is a peacemaker.He simply doesn't bother.He says he sho"]
+        "Now, don't go losing your temper. If you tolerated all " -> template '{kind 40}' -> 'definitely'   [not close; real: "That wouldn't be a lie!"]
+        "I'Ve looked everywhere for it. I must have left it some" -> template '{kind 5} you {copy} that at school' -> 'perhaps you left that at school'   [close; real: 'Perhaps you left that at school.']
+        'The boy threw up.' -> template 'is {kind 176} {kind 64}' -> 'is breakfast included'   [not close; real: "That's disgusting."]
+        'Everybody attention. I would like to make sure you all ' -> template '{kind 80}' -> 'm'   [not close; real: 'What about the 3rd round?']
+        'I went out with my girlfriend to a nice restaurant last' -> template 'could you {kind 47} a little {kind 93}' -> 'could you read a little impolite'   [close; real: 'That seems a little impolite in such a restaurant.']
+        'What kind of magazines would you like, fashion or sport' -> template "i'd like to see the {kind 148} please" -> "i'd like to see the moment please"   [close; real: "I'd like sports, please."]
+        'What a hot day!' -> template "it's {kind 44}" -> "it's heaven"   [not close; real: 'Yes, summer is coming.']
+     copy + typed, 1,000 literal         1.2           36.0%             22.3%  18.1%  16.2%             42.8%  32.8%  28.6%             54.1%  40.4%  35.0%   (29,046 groups; filler 5,368,371 params, 85,627 slot words)
+     copy + typed, 3,000 literal         0.5           30.6%             18.3%  16.8%  15.4%             38.1%  33.9%  30.7%             49.6%  43.7%  38.9%   (33,444 groups; filler 5,368,371 params, 33,851 slot words)
+
+[  311s] soda10k: 56,486 training replies, 6,200 held out; 10,516 words sorted into 200 kinds
+      kind of 'paris'   (43 words): music, college, god, history, art, nature, fact, science, fashion, basketball, traffic, gardening, paris, italy
+      kind of 'monday'  (60 words): laugh, student, laughing, scratch, correctly, chilling, volunteer, exist, kick, panic, parked, staring, slavery, friday
+      kind of 'pizza'   (64 words): bus, media, club, ticket, graduation, swim, gold, bank, pizza, drugs, museum, arrest, plane, male
+      kind of 'doctor'  (37 words): doctor, meaning, drink, raise, hospital, ride, risk, rock, group, fire, purpose, taste, promotion, shelter
+      kind of 'happy'   (45 words): happy, excited, easy, careful, alone, close, safe, confident, understanding, successful, stuck, late, comfortable, healthy
+      kind of 'sister'  (87 words): mind, friend, head, name, career, math, father, dream, dog, body, hand, mother, heart, hair
+      kind of 'car'     (60 words): car, book, movie, phone, teacher, material, dress, position, challenge, chicken, product, shirt, law, bike
+
+  soda10k: share of held-out replies that can be produced (parts of up to 3 sentences; copy slots from the conversation)
+                                 slots/reply slot word right      T 300: shell  exact  built    T 3,000: shell  exact  built   T 10,000: shell  exact  built
+                plain (no slots)         0.0               -             19.3%  19.3%  16.6%             36.0%  36.0%  30.7%             46.7%  46.7%  38.9%   (36,735 groups)
+                 copy slots only         0.0               -             21.3%  21.3%  17.1%             41.4%  41.4%  32.5%             53.1%  53.1%  40.9%   (33,358 groups)
+       copy + typed, 100 literal         4.4           41.2%             30.4%  15.4%  12.8%             60.9%  20.2%  18.5%             82.2%  21.6%  20.4%   (11,178 groups; filler 5,163,028 params, 278,371 slot words)
+       copy + typed, 300 literal         2.3           30.6%             26.2%  17.8%  16.0%             47.8%  26.2%  24.5%             63.2%  30.0%  28.4%   (20,957 groups; filler 5,163,028 params, 140,775 slot words)
+      largest templates at 300 literal words: thanks | i don't know | thank you | yeah | that's great | of course | that sounds great | what's up | how are you | no problem | i'm good | i'm sorry | okay | i really appreciate it
+        'What do you think?' -> template 'i would love to {kind 193} like that {kind 117}' -> 'i would love to spend like that yet'   [not close; real: 'I would love to go on a vacation.']
+        'I guess I can see how she might have felt like I was be' -> template "{kind 82} understand where you're coming from" -> "totally understand where you're coming from"   [not close; real: 'Maybe not, but if you can understand where she was coming fr']
+        'Thanks. I was just looking through them the other day a' -> template 'i know time really does seem to {kind 102} by when you have a {kind 16}' -> 'i know time really does seem to sit by when you have a journey'   [not close; real: 'Yeah, time really does fly by."']
+        "I want to be part of the decision-making process, so I'" -> template "i appreciate your {kind 73} but i'm {kind 94} to it" -> "i appreciate your dedication but i'm used to it"   [not close; real: 'I appreciate that, but there are others who have stronger cl']
+        'Yeah, I was starting to get really worried because I di' -> template "that's all that {kind 97} to me" -> "that's all that belongs to me"   [not close; real: "Well, you're here now and that's all that matters."]
+        'What do you mean?' -> template 'you have a lot of {kind 95}' -> 'you have a lot of potential'   [not close; real: "I don't know, it just seems like a lot of rules and restrict"]
+        '(sits)' -> template 'just stay {kind 155}' -> 'just stay positive'   [close; real: 'Stay.']
+        'Stay.' -> template 'just {kind 43}' -> 'just chilling'   [not close; real: '(stays)']
+     copy + typed, 1,000 literal         1.0           18.4%             21.8%  17.9%  15.5%             42.6%  32.0%  28.4%             55.3%  39.0%  34.6%   (28,394 groups; filler 5,163,028 params, 57,548 slot words)
+     copy + typed, 3,000 literal         0.4            8.6%             20.0%  17.6%  15.8%             39.9%  33.8%  30.2%             51.8%  43.5%  38.5%   (31,605 groups; filler 5,163,028 params, 19,146 slot words)
+
+
+=================== 2. Word kinds compared (python3 -I chat/word_kinds.py dailydialog chat_docs.txt soda_docs.txt)
+dailydialog: 78,509 training turns; extra text 1,689,185 turns (15.9 words each)
+
+  dailydialog: 200 kinds; class bigram perplexity of held-out slot words (lower = better kinds)
+                                        words with a kind  held-out slot words with a kind  ppl (shared words)
+    old: neighbours, corpus only                    8,862                            95.8%                 884   (82s)
+      kind of 'paris'   (62 words): paris, ages, addition, harvard, recent, sydney, los, africa, whose, dynasty, economics, florida, jail, choosing
+      kind of 'monday'  (42 words): friday, saturday, monday, sunday, tuesday, thursday, wednesday, april, october, channel, september, august, july, platform
+      kind of 'pizza'   (51 words): money, food, coffee, information, music, water, air, cash, paper, tea, exercise, wine, chicken, weight
+      kind of 'doctor'  (28 words): doctor, museum, client, suite, fitting, yoga, pipe, liquor, ref, coin, hero, tornado, label, bracelet
+      kind of 'happy'   (64 words): happy, serious, excited, clear, healthy, quiet, funny, quick, smart, easily, hungry, familiar, tall, surprised
+      kind of 'sister'  (88 words): name, family, life, friend, wife, boss, parents, birthday, hand, hair, face, mother, bed, present
+      kind of 'car'     (58 words): car, house, computer, man, apartment, restaurant, position, girl, color, teacher, suit, dress, ones, style
+      kind of 'dollars' (39 words): days, years, dollars, minutes, yuan, hours, times, weeks, o'clock, months, hundred, thousand, pm, pounds
+      kind of 'blue'    (50 words): size, kitchen, amount, bag, blue, town, fee, pan, mistake, mountain, bathroom, fire, pool, bonus
+    new contexts, corpus only                       6,507                            93.9%                 828   (84s)
+      kind of 'paris'   (83 words): china, beijing, college, bed, america, london, shanghai, south, taiwan, hong, japan, today's, australia, paris
+      kind of 'monday'  (36 words): day, morning, week, year, night, month, afternoon, evening, weekend, flight, friday, its, summer, saturday
+      kind of 'pizza'   (16 words): tickets, meat, drinks, furniture, vegetables, foods, seats, pizza, meals, meetings, chips, gifts, cakes, interviews
+      kind of 'doctor'  (25 words): who, friend, doctor, manager, wife, boss, parents, teacher, mother, husband, father, brother, son, sister
+      kind of 'happy'   (68 words): sorry, happy, late, glad, interested, busy, serious, tired, sick, lucky, crazy, wondering, excited, worried
+      kind of 'sister'  (25 words): who, friend, doctor, manager, wife, boss, parents, teacher, mother, husband, father, brother, son, sister
+      kind of 'car'     (26 words): room, car, card, number, bus, computer, phone, service, account, bank, credit, table, train, internet
+      kind of 'dollars' (43 words): days, years, dollars, minutes, yuan, hour, hours, times, weeks, minute, o'clock, months, hundred, thousand
+      kind of 'blue'    (32 words): company, office, school, house, city, family, world, life, country, hotel, apartment, market, store, machine
+    new contexts + extra text                      12,732                            97.4%                 890   (85s)
+      kind of 'paris'   (77 words): china, beijing, america, london, shanghai, south, hong, japan, australia, paris, central, france, canada, north
+      kind of 'monday'  (50 words): day, morning, tomorrow, week, night, month, afternoon, late, evening, weekend, friday, early, lunch, summer
+      kind of 'pizza'   (89 words): food, dinner, chicken, breakfast, soup, meat, fish, healthy, cake, meal, dishes, beef, delicious, vegetables
+      kind of 'doctor'  (88 words): doctor, manager, teacher, professor, professional, secretary, assistant, waiter, accountant, member, master, clerk, habit, senior
+      kind of 'happy'   (46 words): happy, free, comfortable, alone, safe, stuck, satisfied, proud, relaxed, confident, starving, unhappy, alive, energetic
+      kind of 'sister'  (44 words): who, else, family, friend, wife, parents, girl, guy, mother, husband, father, brother, boy, child
+      kind of 'car'     (79 words): car, computer, dress, machine, pair, shirt, camera, ring, sweater, coat, bike, carpet, boat, flower
+      kind of 'dollars' (64 words): days, years, dollars, minutes, yuan, hour, hours, times, weeks, o'clock, months, thousand, pounds, percent
+      kind of 'blue'    (34 words): red, white, black, suit, green, blue, brown, dark, tie, orange, gold, yellow, bright, leather
+
+=================== 3. New kinds; filler trained on corpus + extra SODA conversations mixed, 4M slot words x 3 (stopped after the first level: too slow)
+[   48s] dailydialog: 68,502 training replies, 7,550 held out; 12,732 words sorted into 200 kinds (new method, with 1,689,124 extra turns)
+      kind of 'paris'   (75 words): china, beijing, america, london, shanghai, south, hong, japan, australia, paris, central, france, canada, north
+      kind of 'monday'  (51 words): day, morning, tomorrow, week, night, month, afternoon, late, evening, far, weekend, friday, early, lunch
+      kind of 'pizza'   (90 words): food, dinner, chicken, breakfast, soup, meat, fish, healthy, cake, meal, dishes, beef, delicious, vegetables
+      kind of 'doctor'  (83 words): doctor, manager, teacher, professor, professional, secretary, assistant, waiter, accountant, member, master, clerk, habit, senior
+      kind of 'happy'   (51 words): happy, free, lucky, comfortable, alone, pleased, safe, stuck, satisfied, proud, relaxed, confident, unhappy, alive
+      kind of 'sister'  (43 words): who, else, family, friend, wife, parents, girl, guy, mother, husband, father, brother, boy, child
+      kind of 'car'     (78 words): car, computer, dress, pair, shirt, camera, ring, sweater, magazine, coat, bike, carpet, boat, flower
+      kind of 'dollars' (64 words): days, years, dollars, minutes, yuan, hour, hours, times, weeks, o'clock, months, thousand, pounds, percent
+      kind of 'blue'    (34 words): red, white, black, suit, green, blue, brown, dark, tie, orange, gold, yellow, leather, mixed
+[  115s] dailydialog: slot words to learn from, by level: 100 literal: 265,853 corpus + 7,421,597 extra, 300 literal: 168,256 corpus + 4,177,192 extra, 1,000 literal: 85,825 corpus + 1,899,073 extra, 3,000 literal: 33,997 corpus + 728,393 extra
+  dailydialog: share of held-out replies that can be produced (parts of up to 3 sentences; copy slots from the conversation)
+                                 slots/reply slot word right      T 300: shell  exact  built    T 3,000: shell  exact  built   T 10,000: shell  exact  built
+                plain (no slots)         0.0               -             17.6%  17.6%  15.9%             34.5%  34.5%  30.7%             44.1%  44.1%  38.9%   (38,108 groups)
+                 copy slots only         0.0               -             19.8%  19.8%  16.6%             37.9%  37.9%  31.6%             48.5%  48.5%  40.2%   (35,617 groups)
+       copy + typed, 100 literal         3.7           33.4%             33.9%  13.8%  13.5%             62.9%  18.2%  18.8%             82.8%  19.7%  21.7%   (12,412 groups; filler 5,732,540 params, trained on 4,000,000 slot words x 3)
+[   53s] soda10k: 56,486 training replies, 6,200 held out; 15,529 words sorted into 200 kinds (new method, with 1,689,124 extra turns)
+      kind of 'paris'   (96 words): college, town, york, europe, earth, italy, paris, jail, america, california, prison, greece, south, north
+      kind of 'monday'  (43 words): school, far, week, night, example, morning, bed, weekend, tv, month, awhile, sale, graduation, starving
+      kind of 'pizza'   (141 words): food, dinner, fresh, coffee, lunch, chicken, cake, chocolate, ice, candy, vegetables, eggs, wine, cream
+      kind of 'doctor'  (136 words): doctor, teacher, police, professional, writer, result, manager, therapist, adult, accountant, counselor, lawyer, engineer, parent
+      kind of 'happy'   (76 words): try, let, happy, wanted, hard, able, trying, enough, ready, excited, promise, easy, starting, wait
+      kind of 'sister'  (51 words): else, family, friend, parents, name, dog, father, god, mother, girl, guy, sister, child, cat
+      kind of 'car'     (102 words): car, phone, computer, bike, key, door, card, keys, seat, pet, ticket, ball, necklace, toy
+      kind of 'dollars' (73 words): years, times, days, weeks, months, hours, ago, minutes, hour, pieces, points, dollars, drinks, miles
+      kind of 'blue'    (76 words): clothes, light, hair, color, dress, shirt, blue, red, shoes, black, green, paint, suit, white
+[  119s] soda10k: slot words to learn from, by level: 100 literal: 282,832 corpus + 6,976,293 extra, 300 literal: 145,055 corpus + 3,501,317 extra, 1,000 literal: 61,614 corpus + 1,401,102 extra, 3,000 literal: 23,138 corpus + 465,478 extra
+  soda10k: share of held-out replies that can be produced (parts of up to 3 sentences; copy slots from the conversation)
+                                 slots/reply slot word right      T 300: shell  exact  built    T 3,000: shell  exact  built   T 10,000: shell  exact  built
+                plain (no slots)         0.0               -             19.3%  19.3%  16.6%             36.0%  36.0%  30.7%             46.7%  46.7%  38.9%   (36,735 groups)
+                 copy slots only         0.0               -             21.3%  21.3%  17.1%             41.5%  41.5%  32.6%             53.1%  53.1%  41.1%   (33,371 groups)
+       copy + typed, 100 literal         4.4           52.8%             30.7%  17.2%  13.4%             61.1%  24.4%  20.1%             84.0%  27.0%  22.1%   (10,576 groups; filler 6,451,369 params, trained on 4,000,000 slot words x 3)
+
+=================== 4. New kinds; filler trained on 2M extra slot words x 1, then the corpus's own slot words x 2
+EXTRA=soda_docs.txt EPOCHS=1 FINETUNE=2 MAX_EX=2000000 THREADS=2 SKIP_BASE=1
+[   43s] dailydialog: 68,502 training replies, 7,550 held out; 12,732 words sorted into 200 kinds (new method, with 1,689,124 extra turns)
+      kind of 'paris'   (75 words): china, beijing, america, london, shanghai, south, hong, japan, australia, paris, central, france, canada, north
+      kind of 'monday'  (51 words): day, morning, tomorrow, week, night, month, afternoon, late, evening, far, weekend, friday, early, lunch
+      kind of 'pizza'   (90 words): food, dinner, chicken, breakfast, soup, meat, fish, healthy, cake, meal, dishes, beef, delicious, vegetables
+      kind of 'doctor'  (83 words): doctor, manager, teacher, professor, professional, secretary, assistant, waiter, accountant, member, master, clerk, habit, senior
+      kind of 'happy'   (51 words): happy, free, lucky, comfortable, alone, pleased, safe, stuck, satisfied, proud, relaxed, confident, unhappy, alive
+      kind of 'sister'  (43 words): who, else, family, friend, wife, parents, girl, guy, mother, husband, father, brother, boy, child
+      kind of 'car'     (78 words): car, computer, dress, pair, shirt, camera, ring, sweater, magazine, coat, bike, carpet, boat, flower
+      kind of 'dollars' (64 words): days, years, dollars, minutes, yuan, hour, hours, times, weeks, o'clock, months, thousand, pounds, percent
+      kind of 'blue'    (34 words): red, white, black, suit, green, blue, brown, dark, tie, orange, gold, yellow, leather, mixed
+[  121s] dailydialog: slot words to learn from, by level: 100 literal: 265,853 corpus + 7,421,597 extra, 300 literal: 168,256 corpus + 4,177,192 extra, 1,000 literal: 85,825 corpus + 1,899,073 extra, 3,000 literal: 33,997 corpus + 728,393 extra
+
+  dailydialog: share of held-out replies that can be produced (parts of up to 3 sentences; copy slots from the conversation)
+                                 slots/reply slot word right      T 300: shell  exact  built    T 3,000: shell  exact  built   T 10,000: shell  exact  built
+[  585s] dailydialog: filler for 100 literal words, pass 1/3 done (2,000,000 slot words)
+[  645s] dailydialog: filler for 100 literal words, pass 2/3 done (265,853 slot words)
+[  706s] dailydialog: filler for 100 literal words, pass 3/3 done (265,853 slot words)
+       copy + typed, 100 literal         3.7           40.1%             33.9%  15.5%  14.5%             62.9%  21.1%  20.9%             82.8%  23.1%  24.8%   (12,412 groups; filler 5,732,540 params, 2,000,000 slot words x 1, then corpus only x 2)
+[ 1172s] dailydialog: filler for 300 literal words, pass 1/3 done (2,000,000 slot words)
+[ 1208s] dailydialog: filler for 300 literal words, pass 2/3 done (168,256 slot words)
+[ 1245s] dailydialog: filler for 300 literal words, pass 3/3 done (168,256 slot words)
+       copy + typed, 300 literal         2.4           36.4%             28.6%  17.8%  15.8%             50.0%  26.8%  23.7%             66.0%  31.5%  29.0%   (21,183 groups; filler 5,732,540 params, 2,000,000 slot words x 1, then corpus only x 2)
+      largest templates at 300 literal words: yes | thank you | {kind 22} | ok | no | thanks | {copy} | i see | good | all right | sure | {kind 103} | great | oh
+        'What does his dad say?' -> 'he {kind 105} it' -> 'he uses it'   [not close; real: "John is a peacemaker.He simply doesn't bother.He says he sho"]
+        'Next, please. Where to, sir?' -> 'five one {kind 155} {kind 13} please' -> 'five one hour ticket please'   [not close; real: 'A one-way ticket to Chicago, please.']
+        'How many did you say, sir?' -> '{kind 32}' -> 'egg'   [not close; real: 'One adult, please.']
+        'When is the product going to be on the market?' -> 'my school {kind 25} will {kind 88} next month' -> 'my school date will stay next month'   [not close; real: 'It will be released next month.']
+        "I'Ve looked everywhere for it. I must have left it some" -> '{kind 45} you {copy} that at school' -> 'perhaps you left that at school'   [close; real: 'Perhaps you left that at school.']
+        'The boy threw up.' -> '{kind 103}' -> 'cool'   [not close; real: "That's disgusting."]
+        'What a hot day!' -> 'i just {kind 130} to {kind 61}' -> 'i just went to bed'   [not close; real: 'Yes, summer is coming.']
+        'Yes, summer is coming.' -> 'by the way where are you going for your {kind 25} this year' -> 'by the way where are you going for your trip this year'   [not close; real: 'Where are you going this summer vacation?']
+        "Lucky you! I can't buy anything else. I'm flat broke." -> 'i {kind 81} them last week' -> 'i return them last week'   [not close; real: 'I got a replace my party outfit, I trashed it last week.']
+        "That's too bad. Is there a desk in the living room then" -> '{kind 136}' -> 'cars'   [not close; real: 'There is a desk and two chairs.']
+[ 1685s] dailydialog: filler for 1,000 literal words, pass 1/3 done (1,984,898 slot words)
+[ 1702s] dailydialog: filler for 1,000 literal words, pass 2/3 done (85,825 slot words)
+[ 1720s] dailydialog: filler for 1,000 literal words, pass 3/3 done (85,825 slot words)
+     copy + typed, 1,000 literal         1.2           33.5%             22.2%  18.1%  16.3%             41.9%  31.9%  28.1%             54.1%  39.4%  34.9%   (28,819 groups; filler 5,732,540 params, 1,984,898 slot words x 1, then corpus only x 2)
+[ 1904s] dailydialog: filler for 3,000 literal words, pass 1/3 done (762,390 slot words)
+[ 1914s] dailydialog: filler for 3,000 literal words, pass 2/3 done (33,997 slot words)
+[ 1922s] dailydialog: filler for 3,000 literal words, pass 3/3 done (33,997 slot words)
+     copy + typed, 3,000 literal         0.5           27.2%             18.5%  17.0%  15.6%             37.3%  33.2%  30.2%             48.9%  43.0%  38.2%   (33,726 groups; filler 5,732,540 params, 762,390 slot words x 1, then corpus only x 2)
+
+[   44s] soda10k: 56,486 training replies, 6,200 held out; 15,529 words sorted into 200 kinds (new method, with 1,689,124 extra turns)
+      kind of 'paris'   (96 words): college, town, york, europe, earth, italy, paris, jail, america, california, prison, greece, south, north
+      kind of 'monday'  (43 words): school, far, week, night, example, morning, bed, weekend, tv, month, awhile, sale, graduation, starving
+      kind of 'pizza'   (141 words): food, dinner, fresh, coffee, lunch, chicken, cake, chocolate, ice, candy, vegetables, eggs, wine, cream
+      kind of 'doctor'  (136 words): doctor, teacher, police, professional, writer, result, manager, therapist, adult, accountant, counselor, lawyer, engineer, parent
+      kind of 'happy'   (76 words): try, let, happy, wanted, hard, able, trying, enough, ready, excited, promise, easy, starting, wait
+      kind of 'sister'  (51 words): else, family, friend, parents, name, dog, father, god, mother, girl, guy, sister, child, cat
+      kind of 'car'     (102 words): car, phone, computer, bike, key, door, card, keys, seat, pet, ticket, ball, necklace, toy
+      kind of 'dollars' (73 words): years, times, days, weeks, months, hours, ago, minutes, hour, pieces, points, dollars, drinks, miles
+      kind of 'blue'    (76 words): clothes, light, hair, color, dress, shirt, blue, red, shoes, black, green, paint, suit, white
+[  121s] soda10k: slot words to learn from, by level: 100 literal: 282,832 corpus + 6,976,293 extra, 300 literal: 145,055 corpus + 3,501,317 extra, 1,000 literal: 61,614 corpus + 1,401,102 extra, 3,000 literal: 23,138 corpus + 465,478 extra
+
+  soda10k: share of held-out replies that can be produced (parts of up to 3 sentences; copy slots from the conversation)
+                                 slots/reply slot word right      T 300: shell  exact  built    T 3,000: shell  exact  built   T 10,000: shell  exact  built
+[  680s] soda10k: filler for 100 literal words, pass 1/3 done (2,000,000 slot words)
+[  761s] soda10k: filler for 100 literal words, pass 2/3 done (282,832 slot words)
+[  839s] soda10k: filler for 100 literal words, pass 3/3 done (282,832 slot words)
+       copy + typed, 100 literal         4.4           46.7%             30.7%  16.0%  13.3%             61.1%  21.8%  19.6%             84.0%  23.8%  21.4%   (10,576 groups; filler 6,451,369 params, 2,000,000 slot words x 1, then corpus only x 2)
+[ 1394s] soda10k: filler for 300 literal words, pass 1/3 done (2,000,000 slot words)
+[ 1432s] soda10k: filler for 300 literal words, pass 2/3 done (145,055 slot words)
+[ 1469s] soda10k: filler for 300 literal words, pass 3/3 done (145,055 slot words)
+       copy + typed, 300 literal         2.3           40.2%             25.5%  17.9%  16.0%             48.8%  28.5%  25.8%             64.7%  33.2%  30.0%   (20,641 groups; filler 6,451,369 params, 2,000,000 slot words x 1, then corpus only x 2)
+      largest templates at 300 literal words: thanks | i don't know | thank you | that's great | of course | that sounds great | no problem | i'm good | i'm sorry | how are you | that's {kind 138} | i really appreciate it | sure | what do you mean
+        "Hey, I'm sorry about what happened the other day. I kno" -> "it's okay i know you were just {kind 11}" -> "it's okay i know you were just upset"   [close; real: "It's okay, I know you were just upset."]
+        "Well, what's wrong?" -> "i don't know i guess i'm just {kind 159} what the {kind 15} of it all is" -> "i don't know i guess i'm just wondering what the point of it all is"   [not close; real: "I don't know...I guess I'm just not in the mood anymore."]
+        "Alright, I'll try to talk to her about it later and see" -> '{kind 157}' -> 'anytime'   [close; real: 'Of course, anytime.']
+        'What is it, son?' -> "it's about the {kind 150} of the {kind 71} {kind 48}" -> "it's about the history of the united states"   [not close; real: "It's about my writing."]
+        "I want to be part of the decision-making process, so I'" -> "you're {kind 139} than that" -> "you're older than that"   [not close; real: 'I appreciate that, but there are others who have stronger cl']
+        "That's okay, Aminata. I know how frustrating it can be " -> "and it's {kind 60} to get really {kind 4}" -> "and it's easy to get really tired"   [not close; real: "Yeah, I was starting to get really worried because I didn't "]
+        "Hey, what's up? Yeah, let me see it." -> "i'm sure she {kind 148} it" -> "i'm sure she loves it"   [not close; real: "She says she's doing well, and she misses you a lot."]
+        'Good girl! Now, sit.' -> '{kind 148} the {copy}' -> 'hugs the'   [not close; real: '(sits)']
+        'Stay.' -> '{kind 148} the {copy}' -> 'opens the'   [not close; real: '(stays)']
+        'Good girl! Now, come.' -> '{kind 148} the {copy}' -> 'hugs the'   [not close; real: '(comes)']
+[ 1864s] soda10k: filler for 1,000 literal words, pass 1/3 done (1,462,716 slot words)
+[ 1881s] soda10k: filler for 1,000 literal words, pass 2/3 done (61,614 slot words)
+[ 1897s] soda10k: filler for 1,000 literal words, pass 3/3 done (61,614 slot words)
+     copy + typed, 1,000 literal         1.0           30.3%             21.3%  17.9%  15.7%             42.5%  33.2%  28.8%             56.0%  41.9%  35.7%   (28,252 groups; filler 6,451,369 params, 1,462,716 slot words x 1, then corpus only x 2)
+[ 2038s] soda10k: filler for 3,000 literal words, pass 1/3 done (488,616 slot words)
+[ 2043s] soda10k: filler for 3,000 literal words, pass 2/3 done (23,138 slot words)
+[ 2049s] soda10k: filler for 3,000 literal words, pass 3/3 done (23,138 slot words)
+     copy + typed, 3,000 literal         0.4           17.6%             20.5%  18.0%  16.3%             39.7%  34.1%  31.0%             52.2%  44.4%  39.3%   (31,616 groups; filler 6,451,369 params, 488,616 slot words x 1, then corpus only x 2)
+
