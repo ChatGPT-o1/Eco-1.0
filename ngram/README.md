@@ -58,6 +58,40 @@ Measured on a 4-core CPU with 16 GB RAM. Training the order-8, 32 MB model took 
 about 400 bytes per distinct n-gram across all orders. Evaluation takes about 2 s. Memory is what limits
 the order and the amount of training data.
 
+## Coda 0: combined predictor (`coda0.py`)
+
+Coda 0 combines the strongest ideas from existing open-source n-gram work for code, reimplemented here
+(no code copied; the projects were studied for their methods):
+
+| Component | Idea from | What it adds |
+|---|---|---|
+| Global Kneser-Ney n-gram (order 8) | Chen & Goodman; KenLM, SRILM | Exact memory of the training corpus |
+| File cache (order 8, absolute discounting) | Tu et al. 2014; SLP-Core (MIT); CACHECA (BSD-3) | Code reuses its own names; predicts them after first use |
+| Long matches (hashed 12- and 24-byte contexts) | infini-gram (Apache-2.0); PPM | Recall of long repeated passages beyond order 8 |
+| Learned gate (5.8K params, answer-free inputs) | SLP-Core's confidence-weighted mixing | Trusts each component where it is confident |
+
+Held-out code (288 files cut to 1,500 characters, 360 KB), global model counted on 8 MB, gate trained on 1 MB
+the model never counted:
+
+| Model | Bits/byte | Change |
+|---|---|---|
+| Global n-gram alone | 2.2457 | — |
+| + learned mixer over its orders | 2.1994 | −2.1% |
+| + long matches | 2.1273 | −5.3% |
+| + file cache | 1.5469 | −31.1% |
+| **Coda 0 (all components)** | **1.4815** | **−34.0%** |
+
+Checks: every component's distribution sums to 1 over all 256 bytes; the cache only sees earlier bytes of the
+same file. Control: with a fixed 75/25 mix, the file's own cache gives 1.81 bits/byte, while another file's cache
+gives 2.43 (worse than none), so the gain comes from the file itself. The held-out files are only 1,500 characters,
+so longer files should gain more from the cache. Coda 0 scores text; it does not yet generate.
+
+## Neural add-ons (measured)
+
+On the order-6, 8 MB n-gram (2.3617 alone): 10K mixer (`mix10k.py`) 2.3334; 1K looped transformer (`looped.py`)
+2.3218 with 1 loop, 2.3239 with 4 loops (looping did not help). Network alone (`netonly.py`, 1.5K params, 4 MB):
+4.706 bits/byte; n-gram initialisation speeds up early training but plain training catches up by the end.
+
 ## Limits (read before using the numbers)
 
 - **Memory-bound.** The whole model is in RAM as Python dicts. Scaling the 32 MB run linearly to the full
