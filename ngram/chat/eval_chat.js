@@ -63,3 +63,5 @@ if (require.main === module) {
   run('  + beam + consensus', { k: 120, hints: true, rerank: true, beam: true, mbr: true });
   run('  + openers (all of 1, 2, 4)', { k: 120, hints: true, rerank: true, beam: true, mbr: true, openers: true });
 }
+module.exports.cases = cases;
+module.exports.reply = (c, i) => W.generateReply(c.text, { seed: i + 1, temp: 0.7, topP: 0.9, penalty: 0.7, max: 40, k: 120, rerank: true, hints: true, beam: true, mbr: true, openers: true }).best.text;

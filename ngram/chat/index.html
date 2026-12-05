@@ -138,7 +138,7 @@ $('reset').addEventListener('click', () => { transcript = ''; $('msgs').replaceC
       else if (m.type === 'error') $('status').textContent = 'Model error: ' + m.text;
     };
     worker.postMessage({ type: 'rerank', weights: rr });
-    worker.postMessage({ type: 'build', ids, tok: { vocab: tok.vocab, merges: tok.merges, split: tok.split } }, [ids]);
+    worker.postMessage({ type: 'build', ids, tok: { vocab: tok.vocab, merges: tok.merges, split: tok.split, classes: tok.classes } }, [ids]);
   } catch (err) { $('status').textContent = 'Could not load the model (' + err.message + '). Reload to try again.'; }
 })();
 </script>
