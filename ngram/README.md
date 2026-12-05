@@ -66,9 +66,12 @@ Coda 0 combines the strongest ideas from existing open-source n-gram work for co
 | Component | Idea from | What it adds |
 |---|---|---|
 | Global Kneser-Ney n-gram (order 8) | Chen & Goodman; KenLM, SRILM | Exact memory of the training corpus |
-| File cache (order 8, absolute discounting) | Tu et al. 2014; SLP-Core (MIT); CACHECA (BSD-3) | Code reuses its own names; predicts them after first use |
-| Long matches (hashed 12- and 24-byte contexts) | infini-gram (Apache-2.0); PPM | Recall of long repeated passages beyond order 8 |
-| Learned gate (5.8K params, answer-free inputs) | SLP-Core's confidence-weighted mixing | Trusts each component where it is confident |
+| File cache (order 8, absolute discounting) | Tu et al. 2014; SLP-Core; CACHECA | Code reuses its own names; predicts them after first use |
+| Long matches (hashed 12/16/24/32-byte contexts) | infini-gram; PPM | Recall of long repeated passages beyond order 8 |
+| Code-aware contexts: column/indent (byte above), identifier words, string/comment/bracket state | paq8px; cmix | Structure of code that plain byte contexts miss |
+| Learned gate (6.5K params, answer-free inputs) | SLP-Core's confidence-weighted mixing | Trusts each component where it is confident |
+
+All of it is our own code; the projects were studied for their methods.
 
 Held-out code (288 files cut to 1,500 characters, 360 KB), global model counted on 8 MB, gate trained on 1 MB
 the model never counted:
@@ -76,10 +79,16 @@ the model never counted:
 | Model | Bits/byte | Change |
 |---|---|---|
 | Global n-gram alone | 2.2457 | — |
-| + learned mixer over its orders | 2.1994 | −2.1% |
-| + long matches | 2.1273 | −5.3% |
-| + file cache | 1.5469 | −31.1% |
-| **Coda 0 (all components)** | **1.4815** | **−34.0%** |
+| + learned mixer over its orders | 2.1900 | −2.5% |
+| + code-aware contexts | 2.0945 | −6.7% |
+| + file cache | 1.5425 | −31.3% |
+| Cache + 12/24-byte matches (first Coda 0) | 1.4754 | −34.3% |
+| + 16/32-byte matches | 1.4737 | −34.4% |
+| + code-aware contexts | 1.4526 | −35.3% |
+| **Coda 0, all components** | **1.4495** | **−35.5%** |
+
+Reference, same files (`ppmd_bench.py`): PPMd order 8 scores 3.06 bits/byte on each file alone and 1.92 when
+primed with 2 MB of training code. PPMd saw 2 MB of training text where Coda 0's global model saw 8 MB.
 
 Checks: every component's distribution sums to 1 over all 256 bytes; the cache only sees earlier bytes of the
 same file. Control: with a fixed 75/25 mix, the file's own cache gives 1.81 bits/byte, while another file's cache
