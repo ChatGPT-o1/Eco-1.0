@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Byte n-gram predictor</title>
+<title>Coda 0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
@@ -81,8 +81,8 @@ tfoot td{font-weight:700;border-bottom:0}
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <h1>Byte n-gram predictor</h1>
-  <p class="lede">Type Python and a 6-gram model continues it, one byte at a time. It counts 2.0 MB of Python's standard library when this page opens. Everything runs in your browser, so nothing you type is sent anywhere.</p>
+  <h1>Coda 0</h1>
+  <p class="lede">Type Python and Coda 0 continues it, one byte at a time. It mixes a 6-gram model, a cache of your own text, long-match lookups and three code-aware models with a small learned gate. It counts 2.0 MB of Python's standard library when this page opens. Everything runs in your browser, so nothing you type is sent anywhere.</p>
 </div></header>
 
 <main class="band"><div class="wrap grid">
@@ -98,6 +98,8 @@ tfoot td{font-weight:700;border-bottom:0}
         <button id="undo" type="button" disabled>Undo</button>
       </div>
       <label class="slider" for="len">Length <input id="len" type="range" min="20" max="400" step="10" value="160"><output id="lenv" for="len">160</output></label>
+      <label class="slider" for="mode">Model <select id="mode"><option value="coda">Coda 0</option><option value="plain">Plain 6-gram</option></select></label>
+      <label class="slider" for="guard"><input id="guard" type="checkbox" checked> Repetition guard</label>
       <label class="slider" for="temp">Temperature <input id="temp" type="range" min="0" max="1.5" step="0.1" value="0.6"><output id="tempv" for="temp">0.6</output></label>
     </div>
     <div class="presets" id="presets"><span>Try</span></div>
@@ -106,7 +108,7 @@ tfoot td{font-weight:700;border-bottom:0}
 
   <aside aria-label="Next character">
     <div class="slab"><b id="bpb">–</b><span>bits per byte on your text</span></div>
-    <p class="scale">Uniform guessing costs 8.00. In the repository's test, the same method scored 2.06 on held-out GitHub code with a bigger model (order 8, 32 MB of code).</p>
+    <p class="scale">Uniform guessing costs 8.00. On unseen standard-library files, Coda 0 scores 0.89 and the plain 6-gram 1.65.</p>
     <h2>Next character</h2>
     <ol id="bars" class="bars"></ol>
   </aside>
@@ -115,6 +117,8 @@ tfoot td{font-weight:700;border-bottom:0}
 <section class="band about"><div class="wrap cols">
   <div>
     <h2>How it predicts</h2>
+    <p>Coda 0 runs these models side by side: the 6-gram below; a cache that learns from the text in the editor; lookups of the last 12 and 24 bytes in the corpus; a column model keyed on the character above; an identifier model; and a model of string, comment and bracket state. A 6,013-parameter gate reads the last 8 bytes and how sure each model is, then weights their predictions. The guard (generation only) damps runs, stray spaces and repeats of earlier text.</p>
+    <p>The 6-gram on its own:</p>
     <p>It counts every sequence of 1 to 6 bytes in the corpus. To guess the next byte it looks at your last 5 bytes, then mixes in what followed shorter and shorter endings of them.</p>
     <p>The mixing is interpolated modified Kneser-Ney: each count gives up a small discount (D1, D2 and D3+ in the table), and the freed probability goes to the shorter context, down to a flat 1 in 256. Every byte keeps some probability, so nothing you type is impossible.</p>
     <p>It has no idea what the code means. Continuations look like Python for a few characters and then drift, and at temperature 0 it often gets stuck repeating spaces.</p>
@@ -195,13 +199,13 @@ function renderStats(m) {
 }
 
 function askNext() {
-  if (ready) worker.postMessage({ type: 'next', id: ++nextId, prompt: enc.encode(ta.value), k: rows.length });
+  if (ready) worker.postMessage({ type: 'next', id: ++nextId, prompt: enc.encode(ta.value), k: rows.length, mode: $('mode').value });
 }
 
 function askGen() {
   if (!ready) return;
   $('out').classList.add('stale');
-  worker.postMessage({ type: 'generate', id: ++genId, prompt: enc.encode(ta.value), n: Number($('len').value), temp: Number($('temp').value), seed });
+  worker.postMessage({ type: 'generate', id: ++genId, prompt: enc.encode(ta.value), n: Number($('len').value), temp: Number($('temp').value), seed, mode: $('mode').value, guard: $('guard').checked });
 }
 
 function refresh() { askNext(); askGen(); }
@@ -244,6 +248,8 @@ function onMessage(e) {
     $('out').classList.remove('stale');
     $('genmeta').textContent = `${m.gen.length} bytes in ${m.ms} ms`;
     renderOut();
+  } else if (m.type === 'check') {
+    window.codaCheckResult = m;
   } else if (m.type === 'error') {
     setStatus('Model error: ' + m.text);
   }
@@ -278,16 +284,21 @@ async function start() {
   renderOut();
   try {
     const bytes = await loadCorpus();
+    const gate = await (await fetch('gate.json')).json();
+    window.codaCheck = gate.check;
     worker = new Worker('worker.js');
+    window.codaWorker = worker;
     worker.onmessage = onMessage;
     worker.onerror = (e) => setStatus('The model could not start: ' + (e.message || 'the worker failed to load') + '.');
     setStatus('Counting…');
-    worker.postMessage({ type: 'build', bytes }, [bytes.buffer]);
+    worker.postMessage({ type: 'build', bytes, gate }, [bytes.buffer]);
   } catch (err) {
     setStatus('Could not load the corpus (' + err.message + '). Reload the page to try again.');
   }
 }
 
+$('mode').addEventListener('change', refresh);
+$('guard').addEventListener('change', askGen);
 ta.addEventListener('input', () => { save(); $('out').classList.add('stale'); soon(); });
 ta.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); accept(); }
