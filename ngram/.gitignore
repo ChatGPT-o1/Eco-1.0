@@ -2,3 +2,4 @@ runs/
 msdata/
 *.pkl
 __pycache__/
+web/corpus.txt

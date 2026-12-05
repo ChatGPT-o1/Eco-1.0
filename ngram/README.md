@@ -25,6 +25,20 @@ whose browser you use: the page cannot reach a server running in someone else's 
 `--data` accepts `.jsonl` files (field `text`), plain files, or directories (files ending in `--ext`, default `.py`),
 so it also runs on any local code, e.g. `--data /usr/local/lib/python3.13 --ext .py`.
 
+## In the browser (no server)
+
+`web/` is the same model as a page that runs entirely in the browser. `web/worker.js` ports `ngram.py`'s maths to
+JavaScript; tested in Chromium, it gives the same bits per byte as Python (to 12 decimals) and the same greedy
+output. Build its corpus (2 MB of Python standard-library source, PSF License) and open it with any static server:
+
+```bash
+python3 -I web/build_corpus.py
+python3 -m http.server 8000 --bind 127.0.0.1 -d web    # then open http://127.0.0.1:8000
+```
+
+The page counts the corpus when it opens (under a second in Chromium), then continues your text as you type,
+shows the odds for the next character and the bits per byte of what you typed.
+
 ## Results
 
 Held-out: `heldout_code.jsonl` from `model-surgery/fetch_data.py`: 288 files, 360 KB, from repos
@@ -63,6 +77,7 @@ the order and the amount of training data.
 |---|---|
 | `ngram.py` | The model (`train`, `NGramModel.prob` / `distribution` / `score` / `generate`) and the CLI |
 | `selftest.py` | Checks that distributions sum to 1, `prob()` matches `distribution()`, save/load round trips, and generation runs |
+| `web/` | In-browser version: `index.html`, `worker.js` (the model), `build_corpus.py` (makes `corpus.txt`) |
 | `serve.py` | Local web page: type a prompt, get a continuation. Standard library only; one generation at a time |
 
 Model files are pickles, so only load ones you trained yourself.
