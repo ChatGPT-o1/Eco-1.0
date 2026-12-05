@@ -95,7 +95,7 @@ def profile_groups(data, n_groups, min_count=5, seed=0):
         k = NAMES.index(l); prior[k] += 1
         for w in set(WORD.findall(m.lower())):
             if w in vid: M[vid[w], k] += 1
-    prior /= prior.sum()
+    prior = np.maximum(prior / prior.sum(), 1e-6)  # an intent absent from small data must not divide by zero
     M = np.log((M + 5 * prior) / (M.sum(1, keepdims=True) + 5) / prior)
     rng = np.random.default_rng(seed)
     C = M[rng.choice(len(M), n_groups, replace=False)]
