@@ -1,0 +1,111 @@
+# python3 -I chat/combine_templates.py dailydialog chat_docs.txt soda10k soda_docs.txt 10000
+[    6s] dailydialog: 68,502 training replies, 1.6 sentences each on average; 76,414 different sentence forms (83% occur once)
+[   12s] dailydialog: 38,108 parts found; largest 15:
+       1,980  Yes.
+       1,405  Thank you.
+       1,064  No.
+       1,047  OK.
+         955  All right.
+         865  Sure.
+         860  Thanks.
+         800  I see.
+         604  Great!
+         582  Good.
+         581  really?
+         545  Of course.
+         483  I know!
+         480  Here you are.
+         472  Yeah.
+
+  dailydialog: share of held-out replies that can be produced, by size of the inventory
+                 whole templates   parts, any number   parts, at most 3   sentences covered
+            30              8.2%                7.0%               7.0%               15.1%
+           100             12.8%               11.9%              11.9%               22.5%
+           300             17.4%               17.6%              17.6%               30.0%
+         1,000             23.5%               25.7%              25.6%               38.9%
+         3,000             30.6%               34.7%              34.5%               47.5%
+        10,000             41.3%               44.5%              44.1%               56.5%
+
+  dailydialog: combiner (message -> up to 3 parts, each seeing the part before); end to end = buildable x accuracy
+    top 300 parts,    231,021 params (3,000 words, 64 hidden): whole sequence right  5.4%, first part right  7.6%   end to end  1.0%
+    top 300 parts,  1,846,061 params (3,000 words, 512 hidden): whole sequence right 19.0%, first part right 22.8%   end to end  3.3%
+      examples (top 300 parts, largest combiner): message -> built reply   [real reply]
+        "I'll pick a shampoo that's just right for your hair type. Si" -> 'Thanks.'   ["No, it's just perfect."]
+        'This is tough to say, John, but I think we should break up.' -> 'Are you serious?'   ['Are you serious?']
+        'Sure, no problem. Do you happen to have the receipt?' -> 'Yes.'   ['Yeah, right here.']
+        'Hello, I want to remit one thousand Yuan to Magnolia Company' -> 'Why?'   ['Please fill out this form, please.']
+        "I'll buy it if forty." -> 'All right.'   ['OK.']
+        'No.' -> 'Why?'   ["Here it is. Let's go."]
+        'How do you like this waltz?' -> 'I like it very much.'   ["It's very nice. I like it very much."]
+        "let me put it this way. I've never seen a professional sorts" -> "I'm sorry."   ['so what did you do about it yesterday?']
+        "look! they've taken your fur coat too." -> 'I am.'   ['I know, I am sorry I ever bought it.']
+        '7:30 p. m. performance, please.' -> 'OK.'   ['OK, we have tickets at 100 yuan and 50 yuan.']
+    top 3,000 parts,    579,321 params (3,000 words, 64 hidden): whole sequence right  3.5%, first part right  6.4%   end to end  1.2%
+    top 3,000 parts,  4,613,561 params (3,000 words, 512 hidden): whole sequence right 22.6%, first part right 26.4%   end to end  7.8%
+      examples (top 3,000 parts, largest combiner): message -> built reply   [real reply]
+        'Hello, Mr Kowalski?' -> 'Hi!'   ["I'm here, hello."]
+        'Here you are.' -> 'Thank you.'   ['Thank you. Would you like a window or an aisle seat?']
+        "Sure. I suggest you take a bus there. It's a bit too long fo" -> 'Thank you.'   ['Which bus should I take?']
+        "How's everything with you today?" -> 'Thanks.'   ["I'm fine. Thank you."]
+        'Nope. I guess something might have come up.' -> 'What!'   ['I wonder what happened.']
+        'I just had a terrible week.' -> 'What a shame!'   ['What a shame!']
+        "It's so named because in the pavilion over there the great p" -> 'OK.'   ['Very romantic.']
+        "There's some leftover pizza from last night." -> 'All right.'   ['Anything else?']
+        'Do I have to remind you that your grandma is arriving tonigh' -> 'Yes.'   ["Oh, my God, I forgot grandma's coming!"]
+        'Okay. Bye.' -> 'Bye.'   ['Bye.']
+
+[   77s] soda10k: 56,486 training replies, 2.2 sentences each on average; 85,788 different sentence forms (93% occur once)
+[   84s] soda10k: 36,735 parts found; largest 15:
+       1,827  I don't know.
+       1,122  That's great!
+       1,075  Yeah.
+       1,054  Thank you.
+         960  Thanks.
+         828  Of course.
+         753  How are you?
+         735  No problem!
+         709  What do you mean?
+         703  I'm good.
+         656  That sounds great!
+         643  What's up?
+         641  Okay.
+         612  I'm sorry.
+         610  Really?
+
+  soda10k: share of held-out replies that can be produced, by size of the inventory
+                 whole templates   parts, any number   parts, at most 3   sentences covered
+            30              7.8%                5.3%               5.3%               16.8%
+           100             13.5%               11.7%              11.7%               27.5%
+           300             19.9%               19.4%              19.3%               37.3%
+         1,000             26.0%               27.8%              27.7%               47.8%
+         3,000             32.9%               36.5%              36.0%               56.6%
+        10,000             39.9%               47.6%              46.7%               65.9%
+
+  soda10k: combiner (message -> up to 3 parts, each seeing the part before); end to end = buildable x accuracy
+    top 300 parts,    231,021 params (3,000 words, 64 hidden): whole sequence right  5.8%, first part right 16.4%   end to end  1.1%
+    top 300 parts,  1,846,061 params (3,000 words, 512 hidden): whole sequence right 10.6%, first part right 24.5%   end to end  2.0%
+      examples (top 300 parts, largest combiner): message -> built reply   [real reply]
+        'All right. I hope so. Because if you keep breaking things, y' -> 'Exactly!'   ['Yes, Mom. I understand.']
+        "Me too. I'm glad we're finally together." -> 'Me too!'   ['Yeah, me too. I was thinking about you all day at work.']
+        'Yes, really. So, can we start over? Be friends?' -> "Absolutely! I'm happy to help out however I can."   ["Yeah, I'd like that."]
+        "I'm good too. I took the day off so that I could relax a bit" -> 'Me too!'   ['That sounds nice. I wish I could do that more often.']
+        'Hey, Sarah. How are you doing today?' -> "I'm doing alright. How are you?"   ["I'm doing alright. How are you?"]
+        "But then again, maybe it's the fact that some things are dif" -> 'Definitely!'   ["That's true."]
+        'Yeah, I needed it. Thank you.' -> "You're welcome."   ['No problem at all. So, how are you doing?']
+        'Not much. Just hanging out.' -> "That's cool. So, what's new with you?"   ["Yeah, I've been feeling pretty good lately."]
+        "But you're so smart, Daliah. You always apply logic to every" -> 'Thank you. I appreciate it.'   ["I don't know..."]
+        "Hey, Tyler. What's up?" -> "What's up?"   ['Not much. Just hanging out. What about you?']
+    top 3,000 parts,    579,321 params (3,000 words, 64 hidden): whole sequence right  2.9%, first part right 13.8%   end to end  1.0%
+    top 3,000 parts,  4,613,561 params (3,000 words, 512 hidden): whole sequence right  5.3%, first part right 19.0%   end to end  1.9%
+      examples (top 3,000 parts, largest combiner): message -> built reply   [real reply]
+        'Hey, Sarah. How are you doing today?' -> "I'm doing alright. How are you?"   ["I'm doing alright. How are you?"]
+        'Do you like spending time with people?' -> 'Yes.'   ['Yes, I love spending time with people.']
+        "Yes, it is. But that's just the way it is sometimes. Familie" -> 'Yeah.'   ['Yeah, I guess so. Thanks for telling me all of this, Gram. I really ap']
+        "I love it! It's perfect." -> "I'm glad you like it."   ["I'm so glad you like it. I can't wait to make new memories here with y"]
+        'Actually, there is something new and exciting happening in m' -> "That's great! I'm really happy for you."   ["That's great! Congrats! What are you going to be doing?"]
+        'Why are you scared?' -> "I don't know. I just felt like it."   ["Because what if he doesn't like me back? That would be really embarras"]
+        'Hey, can I ask you something? I was looking through your pho' -> 'Fine.'   ["I don't know what you're talking about."]
+        'Maybe we could go get some help?' -> 'Sounds good to me!'   ['From who?']
+        'Yeah, I guess I kept it pretty well hidden.' -> "That's great! Did you learn anything new today?"   ["Why didn't you tell me sooner? We could have helped each other out."]
+        'On the ground, over there.' -> 'How did you do it?'   ["All right, let's take a look. Yep, there's definitely a lot of money i"]
+
