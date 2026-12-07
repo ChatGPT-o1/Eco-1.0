@@ -91,6 +91,39 @@ python -I chat.py runs/small --stats --threads 4
 On an M1, use 4 threads because it has 4 performance cores. Leave off `--bf16`. `--device mps` (the Mac GPU)
 is not supported yet.
 
+## A chatbot in about 20 minutes on a CPU
+
+Training on short conversations is the fastest way to get a model that holds a simple multi-turn chat:
+
+```bash
+python -I prepare_data.py --out data_chat/ --max-conv-tokens 512 --everyday-repeat 6     # 6.9M tokens
+python -I train.py --data data_chat/ --out runs/chat-tiny --preset tiny --seq-len 512 --batch 16 \
+    --steps 100000 --max-minutes 21 --time-schedule --lr 3e-3 --warmup 50 --compile   # add --bf16 on AMX CPUs
+```
+
+`--time-schedule` decays the learning rate over the time budget, so the model is fully annealed when time runs
+out, whatever the speed of the machine.
+
+## Reasoning stage
+
+`reasoning.py` generates step-by-step problems with code, so every worked solution is correct and every
+answer can be checked. The tasks are column addition and subtraction, 2-digit × 1-digit multiplication,
+comparing numbers, 2–3 step word problems, a word problem with a follow-up turn that builds on the first
+answer, "A is taller than B" ordering puzzles, and counting letters in a word. Each solution ends with
+`Answer: <x>`. `gen` mixes these problems into the chat data so the model doesn't forget how to chat, and
+`eval` measures exact-match accuracy per task on fresh problems.
+
+```bash
+python -I reasoning.py gen --out data_reason/ --n 60000 --chat-data data_chat/
+python -I reasoning.py eval runs/chat-tiny --n 50                     # before
+python -I train.py --data data_reason/ --out runs/reason-tiny --init runs/chat-tiny/best.pt \
+    --seq-len 512 --batch 16 --steps 100000 --max-minutes 40 --time-schedule --lr 2e-3 --warmup 50 --compile
+python -I reasoning.py eval runs/reason-tiny --n 50                   # after
+```
+
+These are narrow, learnable skills, not general reasoning. A few-million-parameter model can learn
+procedures like these. It will not learn to solve new kinds of problems on its own.
+
 ## Results
 
-A demo run of the `small` preset is in progress; results and a trained checkpoint will be added here.
+RESULTS_PLACEHOLDER

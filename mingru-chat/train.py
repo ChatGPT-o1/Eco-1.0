@@ -75,10 +75,13 @@ def evaluate(model, val: Windows, starts, batch_size, amp):
     return tot_all / len(chunks), tot_asst / len(chunks)
 
 
-def lr_at(step, args):
+def lr_at(step, args, elapsed=0.0):
     if step < args.warmup:
         return args.lr * (step + 1) / args.warmup
-    t = min(1.0, (step - args.warmup) / max(1, args.steps - args.warmup))
+    if args.time_schedule:  # anneal over the --max-minutes budget instead of over --steps
+        t = min(1.0, elapsed / (args.max_minutes * 60))
+    else:
+        t = min(1.0, (step - args.warmup) / max(1, args.steps - args.warmup))
     return args.lr * (args.min_lr_frac + (1 - args.min_lr_frac) * 0.5 * (1 + math.cos(math.pi * t)))
 
 
@@ -115,12 +118,17 @@ def main():
     ap.add_argument("--eval-windows", type=int, default=64)
     ap.add_argument("--save-every", type=int, default=250)
     ap.add_argument("--max-minutes", type=float, default=0, help="stop early after this long (0 = no limit)")
+    ap.add_argument("--time-schedule", action="store_true",
+                    help="decay the learning rate over --max-minutes (finishes annealed when time runs out)")
     ap.add_argument("--threads", type=int, default=0)
     ap.add_argument("--bf16", action="store_true", help="bfloat16 autocast (helps on CPUs with AVX512-BF16/AMX)")
     ap.add_argument("--compile", action="store_true", help="torch.compile the model (~1.4x on CPU, slow first step)")
+    ap.add_argument("--init", help="start from this checkpoint's weights (fine-tuning); its config wins over --preset")
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
 
+    if args.time_schedule and not args.max_minutes:
+        ap.error("--time-schedule needs --max-minutes")
     if args.threads:
         torch.set_num_threads(args.threads)
     torch.manual_seed(args.seed)
@@ -135,6 +143,12 @@ def main():
     if args.layers:
         preset["n_layers"] = args.layers
     cfg = Config(vocab_size=ct.vocab_size, dropout=args.dropout, **preset)
+    init = None
+    if args.init:
+        init = torch.load(args.init, map_location="cpu", weights_only=False)
+        cfg = Config(**{**init["config"], "dropout": args.dropout})
+        if cfg.vocab_size != ct.vocab_size:
+            sys.exit(f"{args.init} was trained with a different tokenizer")
     model = build(cfg)
 
     decay = [p for n, p in model.named_parameters() if p.dim() >= 2]
@@ -155,6 +169,11 @@ def main():
         step = ck["step"]
         print(f"resumed from step {step}")
 
+    if init is not None and step == 0:
+        model.load_state_dict({k: v.float() for k, v in init["model"].items()}, strict=False)
+        model.head.weight = model.embed.weight
+        print(f"initialised from {args.init} (step {init['step']})")
+
     train = Windows(os.path.join(args.data, "train"), args.seq_len, ct.ids[BOS], args.seed + step)
     val = Windows(os.path.join(args.data, "val"), args.seq_len, ct.ids[BOS], 1234)
     eval_starts = np.random.default_rng(1234).choice(val.starts, size=min(args.eval_windows, len(val.starts)),
@@ -174,7 +193,7 @@ def main():
     best = float("inf")
     while step < args.steps:
         for gparam in opt.param_groups:
-            gparam["lr"] = lr_at(step, args)
+            gparam["lr"] = lr_at(step, args, time.time() - t0)
         x, m = train.batch(args.batch)
         loss, l_all, l_asst = lm_loss(fwd, x, m, args.loss_on, args.bf16)
         opt.zero_grad(set_to_none=True)
@@ -187,7 +206,7 @@ def main():
         if step % 10 == 0 or step == 1:
             dt = time.time() - t_last
             print(f"step {step:6d}  loss {l_all.item():.3f}  asst {l_asst.item():.3f}  "
-                  f"lr {lr_at(step, args):.2e}  gnorm {gnorm.item():.2f}  {tok_since / dt:,.0f} tok/s", flush=True)
+                  f"lr {opt.param_groups[0]['lr']:.2e}  gnorm {gnorm.item():.2f}  {tok_since / dt:,.0f} tok/s", flush=True)
             t_last, tok_since = time.time(), 0
 
         done = step >= args.steps or (args.max_minutes and time.time() - t0 > args.max_minutes * 60)

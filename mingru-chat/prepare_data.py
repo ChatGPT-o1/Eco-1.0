@@ -18,6 +18,7 @@ import argparse
 import json
 import os
 import random
+import shutil
 import sys
 
 import numpy as np
@@ -117,6 +118,7 @@ def main():
     ap.add_argument("--tok-chars", type=int, default=40_000_000, help="characters used to train the tokenizer")
     ap.add_argument("--max-conv-tokens", type=int, default=2048, help="drop longer conversations")
     ap.add_argument("--val-frac", type=float, default=0.01)
+    ap.add_argument("--tokenizer", help="reuse this tokenizer.json instead of training a new one")
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
     if args.vocab > 65535:
@@ -131,7 +133,11 @@ def main():
     val, train = val + train[:n_val], train[n_val:]
 
     tok_path = os.path.join(args.out, "tokenizer.json")
-    train_tokenizer(train, args.vocab, args.tok_chars, tok_path)
+    if args.tokenizer:
+        if os.path.abspath(args.tokenizer) != os.path.abspath(tok_path):
+            shutil.copy(args.tokenizer, tok_path)
+    else:
+        train_tokenizer(train, args.vocab, args.tok_chars, tok_path)
     ct = ChatTokenizer(tok_path)
     meta = dict(vocab_size=ct.vocab_size, args=vars(args),
                 train=write_split(ct, train, args.max_conv_tokens, os.path.join(args.out, "train")),
