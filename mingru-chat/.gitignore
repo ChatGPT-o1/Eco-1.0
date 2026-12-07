@@ -1,0 +1,4 @@
+data/
+runs/*
+!runs/demo-small/
+__pycache__/

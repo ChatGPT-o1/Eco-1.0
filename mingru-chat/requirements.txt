@@ -1,0 +1,5 @@
+torch            # CPU wheel is fine: pip install torch --index-url https://download.pytorch.org/whl/cpu
+tokenizers
+numpy
+pyarrow          # prepare_data.py only
+huggingface_hub  # prepare_data.py only

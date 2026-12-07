@@ -1,0 +1,96 @@
+# mingru-chat — a tiny multi-turn chatbot built on minGRU
+
+A small chat model that uses **minGRU** instead of attention, made to train and run on weak hardware such as a
+laptop CPU.
+
+minGRU comes from [*Were RNNs All We Needed?*](https://arxiv.org/abs/2410.01201) (Feng et al., 2024). Its
+gate depends only on the current token, never on the previous hidden state, which gives it two modes:
+
+| | How it runs | Why it matters |
+|---|---|---|
+| **Training** | Whole sequence at once with a parallel scan (log-space, Heinsen 2023) | Trains like a Transformer, not slowly token by token like a classic GRU or LSTM |
+| **Chatting** | One token at a time with a fixed-size state | Every token costs the same at turn 1 and turn 1000; memory never grows |
+
+`selftest.py` checks that the two modes give the same output.
+
+## Model
+
+Each of the `n_layers` blocks is
+
+```
+x = x + W_out · minGRU(causal_conv4(RMSNorm(x)))     mixes information across tokens (recurrent)
+x = x + SwiGLU(RMSNorm(x))                           per-token processing
+```
+
+The short causal depthwise convolution looks at the last 4 tokens. It is cheap and also keeps only a
+fixed-size buffer while chatting. Embeddings and the output layer are tied. The tokenizer is a byte-level
+BPE with 8192 tokens, trained on the chat data.
+
+| Preset | dim × layers | Parameters | fp32 size | int8 size |
+|---|---|---|---|---|
+| `tiny` | 256 × 4 | 4.9M | 20 MB | ~6 MB |
+| `small` | 384 × 6 | 12.5M | 50 MB | ~14 MB |
+| `base` | 512 × 8 | 26M | 105 MB | ~28 MB |
+| `large` | 768 × 12 | 81M | 323 MB | ~83 MB |
+
+## Chat format and data
+
+```
+<|bos|><|user|>Hi<|end|><|assistant|>Hello! How can I help you today?<|end|><|user|>...<|end|><|assistant|>...<|end|>
+```
+
+`prepare_data.py` downloads two Apache-2.0 datasets from Hugging Face:
+
+- **everyday-conversations** (HuggingFaceTB): 2.2k short, simple multi-turn chats, repeated 3× because a small
+  model learns them most easily.
+- **smol-smoltalk** (HuggingFaceTB): the chat mix made for SmolLM2's small models. It keeps the general-chat
+  subsets (`smol-magpie-ultra-short`, `openhermes-50k`, `smol-contraints`, `explore-instruct-rewrite`) and
+  leaves out code and long documents.
+
+One smol-smoltalk shard (the default) gives about 95k conversations and 87M tokens. That's more than a CPU run
+gets through.
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+python -I selftest.py                                   # mechanics checks, a few seconds
+python -I prepare_data.py --out data/                   # download + tokenizer + token files, ~5 min
+python -I train.py --data data/ --out runs/small --preset small --steps 3500 --compile
+python -I chat.py runs/small --stats                    # talk to it
+python -I bench.py                                      # tokens/s on your machine
+```
+
+`train.py` resumes from `runs/<name>/last.pt` if you run the same command again. It writes `best.pt`, which
+has the lowest validation loss and is stored in fp16, plus `log.jsonl` and a copy of the tokenizer.
+
+Useful options:
+
+- `train.py --bf16`: bfloat16 matmuls. This is a big speedup on x86 CPUs with AMX or AVX512-BF16. Don't use
+  it on an M1. The scan itself always runs in float32.
+- `train.py --compile`: about 1.4× faster on CPU. The first step takes about a minute.
+- `train.py --max-minutes 60`: stop after a time budget.
+- `train.py --loss-on assistant`: learn only from the assistant's replies. The default also learns from user
+  turns, which gives a model trained from scratch more signal.
+- `chat.py --int8`: dynamic int8 weights. The model is 4× smaller in memory, but tok/s depends on the CPU (see
+  below).
+- `chat.py --say "Hi" --say "What should I cook?"`: a scripted multi-turn conversation.
+
+The chat keeps the whole conversation in the recurrent state. A new message only costs its own tokens, and
+the history is never re-read. `/reset` clears it.
+
+## On an M1 MacBook Air
+
+Everything runs on the CPU with the default PyTorch install:
+
+```bash
+python -I train.py --data data/ --out runs/small --preset small --steps 3500 --compile --threads 4
+python -I chat.py runs/small --stats --threads 4
+```
+
+On an M1, use 4 threads because it has 4 performance cores. Leave off `--bf16`. `--device mps` (the Mac GPU)
+is not supported yet.
+
+## Results
+
+A demo run of the `small` preset is in progress; results and a trained checkpoint will be added here.
