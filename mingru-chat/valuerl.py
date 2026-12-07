@@ -35,6 +35,7 @@ import time
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from torch.utils.checkpoint import checkpoint
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from chatformat import ChatTokenizer  # noqa: E402
@@ -62,6 +63,18 @@ def stack_states(states):
     for layer in zip(*states):
         out.append(tuple(None if t[0] is None else torch.cat(t, 0) for t in zip(*layer)))
     return out
+
+
+def token_logp(head, hidden, targets, chunk=32):
+    """log p(targets) from final hidden states, a few positions at a time. Under autograd each chunk is
+    checkpointed, so the (batch, positions, vocab) logits are never all kept in memory for the backward pass."""
+    def f(h, y):
+        return torch.log_softmax(head(h).float(), -1).gather(-1, y[..., None]).squeeze(-1)
+    out = []
+    for s in range(0, hidden.shape[1], chunk):
+        h, y = hidden[:, s:s + chunk], targets[:, s:s + chunk]
+        out.append(checkpoint(f, h, y, use_reentrant=False) if torch.is_grad_enabled() else f(h, y))
+    return torch.cat(out, 1)
 
 
 @torch.no_grad()
@@ -120,6 +133,7 @@ def main():
     ap.add_argument("--value-lr-mult", type=float, default=10.0)
     ap.add_argument("--lam", type=float, default=0.95, help="GAE lambda for the value arm")
     ap.add_argument("--value-coef", type=float, default=1.0)
+    ap.add_argument("--micro", type=int, default=24, help="sequences per forward/backward chunk (memory only)")
     ap.add_argument("--eval-n", type=int, default=25, help="eval problems per task")
     ap.add_argument("--eval-every", type=int, default=2000, help="attempts between evals")
     ap.add_argument("--threads", type=int, default=0)
@@ -174,29 +188,29 @@ def main():
         rewards = torch.tensor([reward(tok.decode(o), g) for o, g in zip(outs, golds)])
         attempts += len(prompts)
 
-        # Teacher-forced pass over prompt + completion: log-probs (and values) of the sampled tokens.
+        # Teacher-forced pass over prompt + completion, in micro-batches of sequences. Every loss term is a sum over
+        # tokens divided by the same total, so gradients from the micro-batches just add up to the full-batch ones.
         seqs = [p + o for p, o in zip(prompts, outs)]
         L = max(len(s) for s in seqs)
         x = torch.full((len(seqs), L), tok.end, dtype=torch.long)
         for i, s in enumerate(seqs):
             x[i, :len(s)] = torch.tensor(s)
-        logits, _, hidden = model(x[:, :-1], return_hidden=True)
-        logp = torch.log_softmax(logits.float(), -1).gather(-1, x[:, 1:, None]).squeeze(-1)  # (B, L-1)
-        mask = torch.zeros_like(logp)
+        inp, tgt = x[:, :-1], x[:, 1:]
+        mask = torch.zeros(inp.shape)
         for i, (p, o) in enumerate(zip(prompts, outs)):
             mask[i, len(p) - 1:len(p) - 1 + len(o)] = 1.0
+        n_tok = mask.sum()
 
         if args.arm == "outcome":
             r = rewards.view(args.problems, args.group)
             adv_seq = (r - r.mean(1, keepdim=True)).view(-1)
-            adv = adv_seq[:, None].expand_as(logp) * mask
-            v_loss = torch.tensor(0.0)
+            adv = adv_seq[:, None].expand_as(mask) * mask
             v_mean = float("nan")
         else:
-            v_logit = value_head(hidden.float()).squeeze(-1)                  # (B, L-1): before each token
-            v = torch.sigmoid(v_logit)
-            with torch.no_grad():
-                adv = torch.zeros_like(logp)
+            with torch.no_grad():  # values V_t before each token, from the current value head
+                v = torch.cat([torch.sigmoid(value_head(model(inp[c:c + args.micro], return_hidden=True)[0].float()))
+                               .squeeze(-1) for c in range(0, len(seqs), args.micro)])
+                adv = torch.zeros_like(mask)
                 for i, (p, o) in enumerate(zip(prompts, outs)):
                     s, n = len(p) - 1, len(o)
                     vals = torch.cat([v[i, s:s + n], rewards[i:i + 1]])     # V_0..V_{n-1}, then terminal r
@@ -205,25 +219,36 @@ def main():
                     for t in range(n - 1, -1, -1):
                         g = delta[t] + args.lam * g
                         adv[i, s + t] = g
-            target = rewards[:, None].expand_as(v_logit)
-            v_loss = (F.binary_cross_entropy_with_logits(v_logit, target, reduction="none") * mask).sum() / mask.sum()
-            v_mean = float((v.detach() * mask).sum() / mask.sum())
-
-        kl = torch.tensor(0.0)
-        if ref is not None:
-            with torch.no_grad():
-                ref_logits, _ = ref(x[:, :-1])
-                ref_logp = torch.log_softmax(ref_logits.float(), -1).gather(-1, x[:, 1:, None]).squeeze(-1)
-            d = ref_logp - logp
-            kl = ((d.exp() - d - 1) * mask).sum() / mask.sum()
-
+            v_mean = float((v * mask).sum() / n_tok)
         nz = adv[mask.bool()]
         if nz.numel() and nz.std() > 0:
             adv = adv / (nz.std() + 1e-6)
-        pg_loss = -(adv * logp * mask).sum() / mask.sum()
-        loss = pg_loss + args.value_coef * v_loss + args.kl * kl
+
         opt.zero_grad(set_to_none=True)
-        loss.backward()
+        pg_tot = v_tot = kl_tot = 0.0
+        for c in range(0, len(seqs), args.micro):
+            sl = slice(c, c + args.micro)
+            m = mask[sl]
+            hidden, _ = model(inp[sl], return_hidden=True)
+            logp = token_logp(model.head, hidden, tgt[sl])
+            pg = -(adv[sl] * logp * m).sum() / n_tok
+            loss = pg
+            if args.arm == "value":
+                v_logit = value_head(hidden.float()).squeeze(-1)
+                target = rewards[sl, None].expand_as(v_logit)
+                vl = (F.binary_cross_entropy_with_logits(v_logit, target, reduction="none") * m).sum() / n_tok
+                loss = loss + args.value_coef * vl
+                v_tot += float(vl)
+            if ref is not None:
+                with torch.no_grad():
+                    ref_logp = token_logp(ref.head, ref(inp[sl], return_hidden=True)[0], tgt[sl])
+                d = ref_logp - logp
+                kl = ((d.exp() - d - 1) * m).sum() / n_tok
+                loss = loss + args.kl * kl
+                kl_tot += float(kl)
+            loss.backward()
+            pg_tot += float(pg)
+        v_loss, kl = torch.tensor(v_tot), torch.tensor(kl_tot)
         torch.nn.utils.clip_grad_norm_(list(model.parameters()) + list(value_head.parameters()), 1.0)
         opt.step()
 

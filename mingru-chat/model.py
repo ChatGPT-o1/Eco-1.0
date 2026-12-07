@@ -203,8 +203,9 @@ class MinGRULM(nn.Module):
         """idx: (B, T) token ids. state: list per layer from a previous call, or None to start fresh.
 
         Returns (logits, new_state). With last_only=True only the final position's logits are computed,
-        which is what generation needs after a prefill. With return_hidden=True the final normalised hidden
-        states are returned as a third value (valuerl.py puts a value head on them).
+        which is what generation needs after a prefill. With return_hidden=True it returns (hidden, new_state):
+        the final normalised hidden states, without computing the logits (logits = self.head(hidden)). valuerl.py
+        uses this to put a value head on them and to compute log-probs a few positions at a time.
         """
         x = self.embed(idx)
         new_state = []
@@ -215,7 +216,7 @@ class MinGRULM(nn.Module):
         if last_only:
             x = x[:, -1:]
         if return_hidden:
-            return self.head(x), new_state, x
+            return x, new_state
         return self.head(x), new_state
 
 
