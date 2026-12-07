@@ -126,4 +126,42 @@ procedures like these. It will not learn to solve new kinds of problems on its o
 
 ## Results
 
+### Demo chat model (`runs/demo-tiny/`, 4.9M parameters, 21 minutes of CPU training)
+
+It was trained with the 20-minute recipe above on a 4-core cloud Xeon (bf16 + `torch.compile`, ~7,800 tokens/s),
+for 1,127 steps and 9.2M tokens. Validation loss fell from 9.1 to 2.74. On assistant tokens alone it reached
+3.21, which is perplexity 24.7.
+
+```bash
+python -I chat.py runs/demo-tiny --stats
+```
+
+What it can and can't do, from scripted conversations at temperature 0.7:
+
+- It always keeps the format. It greets ("Hello! How can I help you today?"), answers in turn and stops on its own.
+- Sometimes it stays on topic for a turn. Asked "What's a good recipe for dinner tonight?" it said "One popular
+  option is a pasta dish. It's easy to make and delicious."
+- Usually the content drifts. Asked for running tips, it talked about dog food and yoga mattresses. It also
+  doesn't track facts across turns. Twenty minutes on a CPU buys fluency, not knowledge.
+
+Expect replies to improve with more training (`--preset small` for a few hours) and the `base` preset.
+
+### Speed: minGRU vs a same-size Transformer (`bench.py --compare`)
+
+These numbers are from the same 4-core cloud Xeon, fp32 PyTorch, generating one token at a time (batch 1):
+
+| Model | Params | Prompt reading | Gen. @0 | @1,024 | @4,096 | @16,384 | Memory kept @16,384 |
+|---|---|---|---|---|---|---|---|
+| minGRU tiny | 4.9M | 11,230 tok/s | 797 | 584 | 632 | 703 | 0.02 MB |
+| Transformer tiny | 4.7M | 20,728 tok/s | 502 | 390 | 295 | 93 | 129 MB |
+| minGRU small | 12.5M | 4,468 tok/s | 380 | 350 | 362 | 431 | 0.04 MB |
+| Transformer small | 12.0M | 10,600 tok/s | 342 | 195 | 97 | 42 | 290 MB |
+
+- **Generating:** minGRU stays flat as the conversation grows. The Transformer slows by 5–8× by 16K tokens
+  because it re-reads its KV cache for every token, and that cache grows to hundreds of MB.
+- **Reading a prompt:** the Transformer is about 2× faster, because one big attention matmul beats minGRU's
+  log-space scan in eager PyTorch.
+- **Training speed:** inconclusive on this VM. Repeated runs of the same micro-benchmark varied by 2–5×, so
+  those numbers are left out. Run `python -I bench.py --compare --train` on your own machine.
+
 RESULTS_PLACEHOLDER
