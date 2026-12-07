@@ -66,6 +66,42 @@ def main():
     ok &= check("4096-token sequence: finite loss and gradients", bool(torch.isfinite(loss)) and grads_ok,
                 f"loss {loss.item():.3f} (uniform would be {torch.log(torch.tensor(512.)):.3f})")
 
+    # Kuramoto attention (kuramoto.py): same cache-consistency test, plus the paper's Lemma 2.
+    kcfg = Config(arch="kuramoto", vocab_size=512, dim=32, n_layers=3, mlp_mult=2.0)
+    km = build(kcfg).eval()
+    with torch.no_grad():
+        kfull, _ = km(idx)
+        state, parts = None, []
+        for a, b in [(0, 1), (1, 40), (40, 41), (41, 97)]:
+            lg, state = km(idx[:, a:b], state)
+            parts.append(lg)
+        kchunk = torch.cat(parts, 1)
+        state, steps = None, []
+        for t in range(T):
+            lg, state = km(idx[:, t:t + 1], state)
+            steps.append(lg)
+        kstep = torch.cat(steps, 1)
+    ok &= check("kuramoto: parallel == chunked with KV cache", torch.allclose(kfull, kchunk, atol=1e-3),
+                f"max diff {(kfull - kchunk).abs().max():.2e}")
+    ok &= check("kuramoto: parallel == token-by-token", torch.allclose(kfull, kstep, atol=1e-3),
+                f"max diff {(kfull - kstep).abs().max():.2e}")
+    th = torch.rand(5, 7) * 6.28 - 3.14
+    A = torch.softmax(torch.randn(5, 5).masked_fill(torch.ones(5, 5).triu(1).bool(), -1e9), -1)
+    C, Sn = A @ th.cos(), A @ th.sin()
+    fast = -th.sin() * C + th.cos() * Sn
+    brute = (A[:, :, None] * torch.sin(th[None, :, :] - th[:, None, :])).sum(1)
+    ok &= check("kuramoto: tangent step == sum_u A sin(theta_u - theta_t) (Lemma 2)",
+                torch.allclose(fast, brute, atol=1e-5), f"max diff {(fast - brute).abs().max():.2e}")
+    km.train()
+    lg, _ = km(long_idx[:, :1024])
+    l2 = torch.nn.functional.cross_entropy(lg.reshape(-1, 512), long_idx[:, 1:1025].reshape(-1))
+    l2.backward()
+    ok &= check("kuramoto: finite loss and gradients", bool(torch.isfinite(l2)) and
+                all(torch.isfinite(p.grad).all() for p in km.parameters() if p.grad is not None),
+                f"loss {l2.item():.3f}")
+    print(f"      kuramoto k=256 x 4 layers, mlp 2.5: "
+          f"{build(Config(arch='kuramoto', vocab_size=8192, dim=256, n_layers=4, mlp_mult=2.5)).num_params() / 1e6:.2f}M params")
+
     for name, p in PRESETS.items():
         n = build(Config(vocab_size=8192, **p)).num_params()
         print(f"      preset {name:6s} {p}: {n / 1e6:.1f}M params")

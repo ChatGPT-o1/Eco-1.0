@@ -100,9 +100,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default="data")
     ap.add_argument("--out", default="runs/small")
+    ap.add_argument("--arch", default="mingru", choices=["mingru", "kuramoto"])
     ap.add_argument("--preset", default="small", choices=sorted(PRESETS))
     ap.add_argument("--dim", type=int, help="override the preset")
     ap.add_argument("--layers", type=int, help="override the preset")
+    ap.add_argument("--mlp-mult", type=float, help="override the MLP width multiplier")
     ap.add_argument("--seq-len", type=int, default=1024)
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--steps", type=int, default=3000)
@@ -142,7 +144,9 @@ def main():
         preset["dim"] = args.dim
     if args.layers:
         preset["n_layers"] = args.layers
-    cfg = Config(vocab_size=ct.vocab_size, dropout=args.dropout, **preset)
+    if args.mlp_mult:
+        preset["mlp_mult"] = args.mlp_mult
+    cfg = Config(arch=args.arch, vocab_size=ct.vocab_size, dropout=args.dropout, **preset)
     init = None
     if args.init:
         init = torch.load(args.init, map_location="cpu", weights_only=False)
@@ -151,10 +155,19 @@ def main():
             sys.exit(f"{args.init} was trained with a different tokenizer")
     model = build(cfg)
 
-    decay = [p for n, p in model.named_parameters() if p.dim() >= 2]
-    no_decay = [p for n, p in model.named_parameters() if p.dim() < 2]
-    opt = torch.optim.AdamW([{"params": decay, "weight_decay": args.wd},
-                             {"params": no_decay, "weight_decay": 0.0}], lr=args.lr, betas=(0.9, 0.95))
+    # Phases (kuramoto) are angles: weight decay would pull them towards 0, so they are excluded.
+    # Kuramoto: phases (radians) and the log-space scalars named "fast_*" get a 10x learning rate and no weight
+    # decay. At the base rate a phase moves ~0.003 rad per step and barely learns in a short run.
+    named = list(model.named_parameters())
+    is_fast = lambda n: n.startswith("fast_") or "phase" in n  # noqa: E731
+    decay = [p for n, p in named if p.dim() >= 2 and not is_fast(n)]
+    no_decay = [p for n, p in named if p.dim() < 2 and not is_fast(n)]
+    fast = [p for n, p in named if is_fast(n)]
+    groups = [{"params": decay, "weight_decay": args.wd, "lr_mult": 1.0},
+              {"params": no_decay, "weight_decay": 0.0, "lr_mult": 1.0}]
+    if fast:
+        groups.append({"params": fast, "weight_decay": 0.0, "lr_mult": 10.0})
+    opt = torch.optim.AdamW(groups, lr=args.lr, betas=(0.9, 0.95))
 
     step = 0
     last = os.path.join(args.out, "last.pt")
@@ -164,14 +177,16 @@ def main():
         if ck["config"] != cfg.to_dict():
             sys.exit(f"{last} has a different model config; use another --out")
         model.load_state_dict({k: v.float() for k, v in ck["model"].items()}, strict=False)
-        model.head.weight = model.embed.weight
+        if hasattr(model, "head"):
+            model.head.weight = model.embed.weight
         opt.load_state_dict(torch.load(opt_path, map_location="cpu", weights_only=False))
         step = ck["step"]
         print(f"resumed from step {step}")
 
     if init is not None and step == 0:
         model.load_state_dict({k: v.float() for k, v in init["model"].items()}, strict=False)
-        model.head.weight = model.embed.weight
+        if hasattr(model, "head"):
+            model.head.weight = model.embed.weight
         print(f"initialised from {args.init} (step {init['step']})")
 
     train = Windows(os.path.join(args.data, "train"), args.seq_len, ct.ids[BOS], args.seed + step)
@@ -193,7 +208,7 @@ def main():
     best = float("inf")
     while step < args.steps:
         for gparam in opt.param_groups:
-            gparam["lr"] = lr_at(step, args, time.time() - t0)
+            gparam["lr"] = lr_at(step, args, time.time() - t0) * gparam.get("lr_mult", 1.0)
         x, m = train.batch(args.batch)
         loss, l_all, l_asst = lm_loss(fwd, x, m, args.loss_on, args.bf16)
         opt.zero_grad(set_to_none=True)

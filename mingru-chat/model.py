@@ -30,6 +30,7 @@ import torch.nn.functional as F
 
 @dataclass
 class Config:
+    arch: str = "mingru"      # "mingru" or "kuramoto" (see kuramoto.py)
     vocab_size: int = 8192
     dim: int = 384
     n_layers: int = 6
@@ -214,9 +215,12 @@ class MinGRULM(nn.Module):
         return self.head(x), new_state
 
 
-def build(cfg: Config | dict) -> MinGRULM:
+def build(cfg: Config | dict) -> nn.Module:
     if isinstance(cfg, dict):
         cfg = Config(**cfg)
+    if cfg.arch == "kuramoto":
+        from kuramoto import KuramotoLM
+        return KuramotoLM(cfg)
     return MinGRULM(cfg)
 
 
@@ -225,5 +229,6 @@ def load_checkpoint(path: str, device: str = "cpu") -> tuple[MinGRULM, dict]:
     model = build(ckpt["config"])
     sd = {k: v.float() for k, v in ckpt["model"].items()}
     model.load_state_dict(sd, strict=False)  # head.weight is tied to embed.weight
-    model.head.weight = model.embed.weight
+    if hasattr(model, "head") and hasattr(model, "embed"):
+        model.head.weight = model.embed.weight
     return model.to(device).eval(), ckpt
