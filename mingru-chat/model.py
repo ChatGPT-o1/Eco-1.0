@@ -198,11 +198,13 @@ class MinGRULM(nn.Module):
     def num_params(self) -> int:
         return sum(p.numel() for p in self.parameters())
 
-    def forward(self, idx: torch.Tensor, state: list | None = None, last_only: bool = False):
+    def forward(self, idx: torch.Tensor, state: list | None = None, last_only: bool = False,
+                return_hidden: bool = False):
         """idx: (B, T) token ids. state: list per layer from a previous call, or None to start fresh.
 
         Returns (logits, new_state). With last_only=True only the final position's logits are computed,
-        which is what generation needs after a prefill.
+        which is what generation needs after a prefill. With return_hidden=True the final normalised hidden
+        states are returned as a third value (valuerl.py puts a value head on them).
         """
         x = self.embed(idx)
         new_state = []
@@ -212,6 +214,8 @@ class MinGRULM(nn.Module):
         x = self.norm(x)
         if last_only:
             x = x[:, -1:]
+        if return_hidden:
+            return self.head(x), new_state, x
         return self.head(x), new_state
 
 
