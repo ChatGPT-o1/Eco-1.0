@@ -113,9 +113,10 @@ def main():
     ap.add_argument("--attempts", type=int, default=20000, help="total attempts (the experience budget)")
     ap.add_argument("--problems", type=int, default=24, help="problems per update")
     ap.add_argument("--group", type=int, default=4, help="attempts per problem")
-    ap.add_argument("--temperature", type=float, default=1.0)
+    ap.add_argument("--temperature", type=float, default=0.8)
     ap.add_argument("--max-new", type=int, default=200)
-    ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--lr", type=float, default=3e-5)
+    ap.add_argument("--kl", type=float, default=0.05, help="penalty for drifting from the starting model")
     ap.add_argument("--value-lr-mult", type=float, default=10.0)
     ap.add_argument("--lam", type=float, default=0.95, help="GAE lambda for the value arm")
     ap.add_argument("--value-coef", type=float, default=1.0)
@@ -133,6 +134,10 @@ def main():
     model, ck = load_checkpoint(path)
     tok = ChatTokenizer(os.path.join(os.path.dirname(path), "tokenizer.json"))
     model.train()
+    ref = None
+    if args.kl > 0:  # frozen copy of the starting model, to keep updates from drifting into worse behaviour
+        ref, _ = load_checkpoint(path)
+        ref.eval().requires_grad_(False)
     value_head = nn.Linear(ck["config"]["dim"], 1)
     nn.init.zeros_(value_head.weight)
     nn.init.zeros_(value_head.bias)
@@ -204,11 +209,19 @@ def main():
             v_loss = (F.binary_cross_entropy_with_logits(v_logit, target, reduction="none") * mask).sum() / mask.sum()
             v_mean = float((v.detach() * mask).sum() / mask.sum())
 
+        kl = torch.tensor(0.0)
+        if ref is not None:
+            with torch.no_grad():
+                ref_logits, _ = ref(x[:, :-1])
+                ref_logp = torch.log_softmax(ref_logits.float(), -1).gather(-1, x[:, 1:, None]).squeeze(-1)
+            d = ref_logp - logp
+            kl = ((d.exp() - d - 1) * mask).sum() / mask.sum()
+
         nz = adv[mask.bool()]
         if nz.numel() and nz.std() > 0:
             adv = adv / (nz.std() + 1e-6)
         pg_loss = -(adv * logp * mask).sum() / mask.sum()
-        loss = pg_loss + args.value_coef * v_loss
+        loss = pg_loss + args.value_coef * v_loss + args.kl * kl
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(list(model.parameters()) + list(value_head.parameters()), 1.0)
@@ -216,7 +229,7 @@ def main():
 
         if it % 5 == 0:
             print(f"it {it:4d} attempts {attempts:6d} train reward {rewards.mean():.3f} "
-                  f"v_loss {float(v_loss):.3f} v_mean {v_mean:.3f} "
+                  f"v_loss {float(v_loss):.3f} v_mean {v_mean:.3f} kl {float(kl):.4f} "
                   f"len {sum(map(len, outs)) / len(outs):.0f} {(time.time() - t0) / 60:.1f} min", flush=True)
         if attempts >= next_eval or attempts >= args.attempts:
             record(attempts, dict(train_reward=float(rewards.mean())))
