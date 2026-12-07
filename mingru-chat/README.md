@@ -191,4 +191,40 @@ The obvious next steps are an attention layer or a digit-level tokenizer, so the
 digits. Chat still works for small talk, but asked conversationally ("How many r's…?" after "Hi") it doesn't
 switch into the reasoning procedure.
 
-RESULTS_PLACEHOLDER
+### Experimental: Kuramoto Attention (`kuramoto.py`, `runs/demo-kuramoto-tiny/`)
+
+We used two research agents to look for the most experimental architecture that could still be trained on this
+CPU. The pick was *Kuramoto Attention: Synchronizing Self-Attention on the Torus* (J. Nunley,
+[arXiv 2606.11585](https://arxiv.org/abs/2606.11585), June 2026):
+- Every token is a set of phase oscillators.
+- Attention is a Kuramoto synchronisation step that pulls each token's phases towards the circular mean of what it
+  attends to.
+- There are no LayerNorms.
+- Logits measure how well the phases line up with per-word phase prototypes.
+The paper reports parity with a Transformer at 5M parameters on character-level enwik8 and CodeParrot. It is
+single-author and has no released code, so `kuramoto.py` is our reimplementation. The details the paper leaves
+open are listed in the file's docstring. `selftest.py` checks the KV-cache path and the paper's Lemma 2.
+
+```bash
+python -I train.py --arch kuramoto --data data_chat/ --out runs/kura-tiny --preset tiny --mlp-mult 2.5 \
+    --seq-len 512 --batch 16 --steps 100000 --max-minutes 21 --time-schedule --lr 3e-3 --warmup 50 --compile
+python -I chat.py runs/demo-kuramoto-tiny
+```
+
+Both models used the same data, tokenizer and settings, and both got 21 minutes on the same CPU:
+
+| | minGRU (`demo-tiny`) | Kuramoto (`demo-kuramoto-tiny`) |
+|---|---|---|
+| Parameters | 4.9M | 4.9M |
+| Training speed | ~7,800 tok/s | ~7,700 tok/s |
+| Steps / tokens | 1,127 / 9.2M | 1,161 / 9.5M |
+| Val loss (all tokens) | **2.74** | 3.22 |
+| Val loss (assistant tokens), perplexity | **3.21**, 24.7 | 3.74, 42.2 |
+| Chatting | keeps the format, drifts | keeps the format, drifts more |
+
+In this short, subword-level run, Kuramoto trails minGRU by 0.5 nats. It was behind at every evaluation, and the
+gap narrowed slowly (0.27 at step 300, 0.48 at the end). This doesn't refute the paper:
+- Its result is at character level after 50 epochs, while this is one pass over 9M BPE tokens.
+- Several details here are our guesses.
+- It needed 10× learning rates on the phases to learn at all in a short run. At the paper's 1e-3, phases move
+  ~0.001 rad per step.
