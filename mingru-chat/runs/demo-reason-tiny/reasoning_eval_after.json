@@ -1,0 +1,15 @@
+{
+  "ckpt": "runs/reason-tiny",
+  "n": 50,
+  "accuracy": {
+    "add": 0.0,
+    "sub": 0.0,
+    "mul": 0.02,
+    "compare": 0.28,
+    "story": 0.0,
+    "followup": 0.06,
+    "order": 0.22,
+    "count": 0.5
+  },
+  "mean": 0.135
+}

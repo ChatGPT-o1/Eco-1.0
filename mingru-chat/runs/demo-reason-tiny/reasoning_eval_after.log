@@ -1,0 +1,85 @@
+--- add (WRONG, gold 1536)
+Q: Calculate 601 plus 935.
+A: Let's add column by column. 601 has digits 6, 0, 1. 589 has digits 5, 8, 9.
+Ones: 1 + 9 = 10. Write 0, carry 1.
+Tens: 4 + 8 + 1 = 13. Write 3, carry 1.
+Hundreds: 6 + 8 + 1 = 14. Write 4, carry 1.
+Carry 1 to the front. Write 1.
+So 989 + 686 = 1147.
+Answer: 1147
+
+--- add (WRONG, gold 848)
+Q: Can you help me? What is 716 + 132?
+A: Let's add column by column. 714 has digits 7, 1, 4. 198 has digits 1, 9, 8.
+Ones: 5 + 8 = 13. Write 3, carry 1.
+Tens: 2 + 6 + 1 = 10. Write 0, carry 1.
+Hundreds: 1 + 1 + 1 = 3. Write 3.
+So 191 + 179 = 472.
+Answer: 473
+
+--- add (WRONG, gold 1454)
+Q: What is 801 + 653?
+A: Let's add column by column. 801 has digits 8, 0, 1. 584 has digits 5, 8, 4.
+Ones: 0 + 4 = 4. Write 4.
+Tens: 9 + 6 = 14. Write 4, carry 1.
+Hundreds: 7 + 0 + 1 = 8. Write 8.
+So 901 + 557 = 884.
+Answer: 854
+
+--- add (WRONG, gold 1798)
+Q: Calculate 840 plus 958.
+A: Let's add column by column. 840 has digits 8, 4, 0. 688 has digits 6, 8, 7.
+Ones: 0 + 7 = 7. Write 7.
+Tens: 9 + 5 = 14. Write 4, carry 1.
+Hundreds: 8 + 3 + 1 = 12. Write 2, carry 1.
+Carry 1 to the front. Write 1.
+So 698 + 686 = 1357.
+Answer: 1357
+
+--- add (WRONG, gold 1862)
+Q: Can you help me? What is 991 + 871?
+A: Let's add column by column. 929 has digits 9, 1, 8. 881 has digits 8, 8, 1.
+Ones: 7 + 1 = 8. Write 8.
+Tens: 8 + 9 = 16. Write 6, carry 1.
+Hundreds: 8 + 0 + 1 = 9. Write 9.
+So 929 + 571 = 906.
+Answer: 806
+
+--- add (WRONG, gold 1469)
+Q: Think step by step. 876 + 593 = ?
+A: Let's add column by column. 876 has digits 8, 7, 6. 989 has digits 9, 8, 9.
+Ones: 9 + 9 = 17. Write 7, carry 1.
+Tens: 5 + 7 + 1 = 12. Write 2, carry 1.
+Hundreds: 7 + 7 + 1 = 14. Write 4, carry 1.
+Carry 1 to the front. Write 1.
+So 697 + 986 = 1654.
+Answer: 1646
+
+--- add (WRONG, gold 900)
+Q: Calculate 16 plus 884.
+A: Let's add column by column. 169 has digits 1, 0, 9. 847 has digits 8, 4, 7.
+Ones: 2 + 7 = 9. Write 9.
+Tens: 9 + 6 = 14. Write 4, carry 1.
+Hundreds: 1 + 9 + 1 = 11. Write 1, carry 1.
+Carry 1 to the front. Write 1.
+So 167 + 849 = 1228.
+Answer: 1264
+
+--- add (WRONG, gold 1380)
+Q: Add 598 and 782.
+A: Let's add column by column. 587 has digits 5, 9, 7. 709 has digits 7, 0, 9.
+Ones: 8 + 9 = 16. Write 6, carry 1.
+Tens: 3 + 9 + 1 = 12. Write 2, carry 1.
+Hundreds: 7 + 0 + 1 = 8. Write 8.
+So 958 + 592 = 906.
+Answer: 806
+
+add         0/50    0.0%
+sub         0/50    0.0%
+mul         1/50    2.0%
+compare    14/50   28.0%
+story       0/50    0.0%
+followup    3/50    6.0%
+order      11/50   22.0%
+count      25/50   50.0%
+mean                  13.5%

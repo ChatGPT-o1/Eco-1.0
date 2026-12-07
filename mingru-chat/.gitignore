@@ -1,4 +1,6 @@
 data/
 runs/*
 !runs/demo-tiny/
+!runs/demo-reason-tiny/
+!runs/demo-kuramoto-tiny/
 __pycache__/

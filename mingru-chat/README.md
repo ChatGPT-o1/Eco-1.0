@@ -164,4 +164,31 @@ These numbers are from the same 4-core cloud Xeon, fp32 PyTorch, generating one 
 - **Training speed:** inconclusive on this VM. Repeated runs of the same micro-benchmark varied by 2–5×, so
   those numbers are left out. Run `python -I bench.py --compare --train` on your own machine.
 
+### Reasoning stage (`runs/demo-reason-tiny/`)
+
+`demo-tiny` was fine-tuned for 22 minutes (918 steps, 7.5M tokens) on 59k generated reasoning problems mixed
+with the chat data. Exact-match accuracy was measured on fresh problems with greedy decoding:
+
+| Task | Before (20 per task) | After (50 per task) |
+|---|---|---|
+| add | 0% | 0% |
+| sub | 0% | 0% |
+| mul | 0% | 2% |
+| compare | 0% | 28% |
+| story | 0% | 0% |
+| followup (2 turns) | 0% | 6% |
+| order | 0% | 22% |
+| count letters | 0% | 50% |
+| **mean** | **0%** | **13.5%** |
+
+The model learned the shape of every procedure but not the exact copying the procedures need. Asked for 601 + 935,
+it writes "601 has digits 6, 0, 1. 589 has digits …", then column sums with the wrong digits. Asked to count the
+r's in "strawberry", it spells the word correctly but marks the wrong letters. Two causes:
+- A 4.9M-parameter recurrent state is lossy, so exact recall of a specific number from the question is the weak
+  spot of pure recurrent models.
+- The BPE tokenizer splits numbers inconsistently ("285" becomes "Ġ28" + "5").
+The obvious next steps are an attention layer or a digit-level tokenizer, so the model can look back at the exact
+digits. Chat still works for small talk, but asked conversationally ("How many r's…?" after "Hi") it doesn't
+switch into the reasoning procedure.
+
 RESULTS_PLACEHOLDER
