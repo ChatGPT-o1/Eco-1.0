@@ -1,7 +1,7 @@
 # self-improve: a model that learns on the job
 
 A small language model that gets better at new tasks while it works. It learns from its own attempts and from
-whatever feedback the world gives back, and it keeps what it learned without forgetting how to talk.
+whatever feedback the world gives back, and keeps most of what it learned.
 
 This is the "learning on the job" part of the SSI hypothesis. Ilya Sutskever's public view (Dwarkesh Patel
 interview, Nov 2025) has three parts:
@@ -14,6 +14,31 @@ SSI has published no method. This folder is an open, runnable version of the ide
 the sources are at the end. The value-function part was tested separately in
 [`mingru-chat/valuerl.py`](../mingru-chat/README.md). On a tiny model it did not speed up learning, so it is not
 used here.
+
+## Bottom line
+
+All numbers are on held-out questions the model never practised.
+
+**Works:**
+
+- **It learns new tasks on the job.** Over 13 tasks that are not letter-level, the mean goes from 32% to 55% right
+  after learning each task. After all 20 tasks the mean is still 50%.
+- **It learns real text from right/wrong feedback alone.** News topics go from 21% to 58% (chance: 25%). Movie
+  review sentiment goes from 42% to 79%.
+- **Taught facts stick.** Each correction takes about 20 s. The fact is then recalled from the weights alone, also
+  when the question is reworded, and it does not leak into the real capitals tested.
+- **Any task with a checker or a teacher can be plugged in** as a `.jsonl` or `.py` file.
+
+**Doesn't work yet:**
+
+- **Tasks with the same answer format interfere.** Skills wobble: multiplication went 100 → 0 → 94%. About 4/5 of
+  the gains survive.
+- **Experience barely makes it learn faster.** The mean score while learning new tasks is 13% vs 10% starting from
+  scratch, which is within noise.
+- **Some tasks are out of reach.** It cannot get started on a task from right/wrong feedback alone when it never
+  gets it right. It cannot do letter-level tasks (it reads text in chunks). It cannot do anything beyond what 135M
+  parameters can hold.
+- **General ability drifts slowly.** 0.37 extra nats per token on its own everyday answers after 25 tasks.
 
 ## What "self-improve on anything" means here
 
@@ -52,16 +77,24 @@ The code is `Learner.update` in [`learner.py`](learner.py).
    on the very next problem.
 2. **Feedback.** Each attempt is graded by `verify`, `reveal` or `none`. With `none`, the majority answer counts
    as right when enough attempts agree (TTRL).
-3. **Update.** One small step on a LoRA adapter (about 5M trainable weights, roughly 4% of the model). The step
-   combines:
+3. **Update.** A few small steps on a LoRA adapter (about 5M trainable weights, roughly 4% of the model). Each
+   step combines the parts below. New lessons get 2/3 of the weight and rehearsal 1/3; see "three tries" below for
+   why.
    - a policy gradient on its own attempts (GRPO-style advantage);
    - supervised learning on revealed answers;
    - **consolidation**: solved problems trained *without* the worked examples, so knowledge moves from memory into
      the weights. This is the slow learning of Complementary Learning Systems, and "sleep" in recent papers.
-   - **replay** of solved problems from earlier tasks;
+   - **replay** of problems from earlier tasks that it solved itself;
    - **anchors**: the base model's own answers to everyday prompts, so general ability doesn't drift.
 4. **Curriculum.** Each task has a difficulty level from 1 to 5. The level goes up when the model succeeds more
-   than 80% of the time and down when it succeeds less than 20% of the time.
+   than 80% of the time and down when it succeeds less than 20% of the time. With `--until 0.8`, it moves on to
+   the next task once it has the current one; otherwise it stops after a fixed number of updates.
+
+Options that are not on by default:
+
+- `--plain-frac`: make some attempts without worked examples, so the weights are trained directly.
+- `--explore K`: K extra attempts on problems where every attempt failed. One lucky success gives right/wrong
+  feedback something to learn from.
 
 Every run measures three scores:
 
@@ -83,7 +116,9 @@ question = 6 points), with greedy answers. Settings:
 
 - "before" is the plain base model;
 - "weights only" means no memory in front of the question;
-- "+ memory" puts the 3 most similar solved problems from its episodic memory in front.
+- "+ memory" puts the 3 most similar solved problems from its episodic memory in front. These runs use plain
+  word-overlap lookup, which sometimes pulls in examples of another task (no vowels 31 → 0 with memory). The
+  rare-word lookup that fixed teaching (section 4) is not used here yet.
 
 The run took 146 min on 4 CPU cores and 13,952 attempts.
 
@@ -294,11 +329,13 @@ A bird is a small bird that sings and sings.
 
 - A single correction takes 8 small updates, about 20 s on 4 CPU cores.
 - After those updates, the lesson is in the weights, not just in memory.
-- **v1 leaked the made-up capital into real ones, and the cause was memory, not the weights.** The lookup matched
+- **v1 and v2 leaked the made-up capital into real ones, through the memory lookup.** The lookup matched
   "capital of France" to the Veloria lesson on the shared words "what" and "capital", and the small model copied
   the example in front of it.
-  - Weighting rare words (names) more fixed it.
-  - So did rehearsing the base model's answers to similar everyday questions with each lesson.
+  - v2 also rehearsed the base model's answers to similar everyday questions (other capitals). That alone did not
+    stop it.
+  - v3 changed the lookup to weight rare words (names) far more than common ones. That fixed it, with memory on and
+    off.
 - **A trace remains.** "What is a bird?" now gets a bird that "sings and sings", an echo of the blorp lesson.
   Keeping an edit local is an open problem in knowledge editing too.
 
@@ -339,7 +376,7 @@ questions, from the weights alone.
 | `summarize.py` | turns a run log into the tables above |
 | `run_queue.sh` | the follow-up experiments, in order |
 | `examples/` | an example plug-in environment and the teaching demo script |
-| `results/` | logs of the runs in this README; `results/main/learner.pt` is the learner after the 20 tasks (LoRA weights in fp16 + memory): `python teach.py --learner results/main/learner.pt` |
+| `results/` | logs of the runs in this README; `results/main/learner.pt` and `results/real/learner.pt` are the learner after the 20 tasks and after the real data (LoRA weights in fp16 + memory): `python teach.py --learner results/real/learner.pt` |
 
 ## Sources
 
