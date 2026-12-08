@@ -150,7 +150,65 @@ Never practised (does learning 20 tasks help on others?): mostly no.
 | facts | 0 | 0 | 0 |
 | last_letter | 0 | 0 | 0 |
 
-RESULTS_REAL
+### 2. Real-world data it never saw, plugged in as files
+
+It keeps learning from where the 20-task run stopped. The new tasks are three real datasets of human-written text
+(downloaded by `fetch_real.py`) and two new rules from [`examples/my_tasks.py`](examples/my_tasks.py):
+
+- **news**: AG News topic: world, sports, business or technology;
+- **emotion**: dair-ai/emotion: the emotion of a tweet, 6 labels;
+- **sentiment**: SST-2 movie reviews;
+- **roman**: Roman numerals;
+- **weekday**: "what day is it k days after X".
+
+How it learns and is tested:
+
+- The datasets are learned from right/wrong feedback only. Roman numerals get the answer shown, because it starts
+  at 0.
+- The test questions come from each dataset's own test split (48 per task), so every test text is new.
+- The old tasks are re-tested to check retention.
+- The run took 43 min.
+- The "plain base model" column was measured separately, on the first 32 of the same test questions.
+
+| task | plain base model | start (after the 20 tasks) | right after learning it | at the end (weights only) | at the end (+ memory) | chance / always-the-commonest |
+|---|---|---|---|---|---|---|
+| news | 16 | 21 | 62 | 58 | 65 | 25 (4 topics) |
+| emotion | 34 | 10 | 38 | 40 | 40 | 35 (always 'joy') |
+| sentiment | 56 | 42 | 81 | 79 | 79 | 50 |
+| roman | 0 | 0 | 33 | 17 | 0 | - |
+| weekday | 25 | 23 | 0 | 0 | 0 | 14 |
+
+Earlier skills, while learning these:
+
+| earlier task | start | at the end (weights only) | at the end (+ memory) |
+|---|---|---|---|
+| add | 60 | 62 | 62 |
+| vocab | 65 | 65 | 65 |
+| parity | 46 | 46 | 100 |
+| zorb | 12 | 10 | 10 |
+| cipher | 0 | 0 | 0 |
+| json | 77 | 92 | 46 |
+| compare | 65 | 71 | 50 |
+| max | 38 | 40 | 44 |
+
+What this shows:
+
+- **It improves on real text from right/wrong feedback alone, and the gains hold on new texts.**
+  - news topics 21 → 58% (65% with memory; chance is 25%);
+  - movie-review sentiment 42 → 79%.
+  - Learning news topics also lifted sentiment before it practised sentiment at all (42 → 75%).
+- **Emotion barely beats always answering "joy"** (40% vs 35%). Six subtle labels are hard for a 135M model.
+- **Earlier skills held up much better than in the 20-task run.**
+  - JSON and comparison went up; addition and the made-up vocabulary were unchanged.
+  - Even/odd stayed at 46% from the weights, and 100% when memory reminds it.
+- **Two rule tasks show the remaining failure modes of learning by trial.**
+  - *weekday*: the model had become very sure of its answers. All 4 attempts at a question came out the same
+    (all right or all wrong), so right/wrong feedback had nothing to compare. For several rounds no attempt
+    differed from the others, and it learned nothing (23 → 0%).
+  - *roman*: it mastered numbers up to 10 in practice (100%), moved on, and was then tested on numbers up to 40
+    (17%). The "practise until you have it" rule should check the test difficulty, not the practice difficulty.
+- **General ability kept drifting slowly.** Drift went from 0.25 to 0.37 nats per token.
+
 
 RESULTS_L2L
 

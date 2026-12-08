@@ -1,0 +1,35 @@
+plugged in ['roman', 'weekday'] from examples/my_tasks.py
+plugged in ['news'] from data/news.jsonl
+plugged in ['emotion'] from data/emotion.jsonl
+plugged in ['sentiment'] from data/sentiment.jsonl
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 3015.64it/s]
+== start (1.0 min, drift 0.248) weights-only: news:21 emotion:10 sentiment:42 roman:0 weekday:23 add:60 vocab:65 parity:46 zorb:12 cipher:0 json:77 compare:65 max:38
+/home/user/Eco-1.0/self-improve/learner.py:383: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  stats["kl"] += float(kl)
+  news [verify] u0 lvl 1 reward 0.22 self 0.22 pg 8 new 8 keep 24 kl 5.452 1.7 min
+  news [verify] u4 lvl 1 reward 0.41 self 0.41 pg 16 new 8 keep 24 kl 0.682 5.8 min
+  news [verify] u8 lvl 1 reward 0.67 self 0.67 pg 24 new 8 keep 24 kl 0.497 11.2 min
+  news [verify] u11 lvl 1 reward 0.52 self 0.52 pg 16 new 8 keep 24 kl 0.471 14.3 min
+== after 1:news (15.1 min, drift 0.296) weights-only: news:62 emotion:6 sentiment:75 roman:0 weekday:17 add:56 vocab:65 parity:100 zorb:10 cipher:0 json:81 compare:62 max:27
+  emotion [verify] u0 lvl 1 reward 0.06 self 0.06 pg 8 new 8 keep 24 kl 2.395 15.5 min
+  emotion [verify] u4 lvl 1 reward 0.27 self 0.27 pg 12 new 8 keep 24 kl 0.904 18.0 min
+  emotion [verify] u8 lvl 1 reward 0.30 self 0.30 pg 16 new 8 keep 24 kl 1.121 20.7 min
+  emotion [verify] u11 lvl 1 reward 0.59 self 0.59 pg 8 new 8 keep 24 kl 0.849 22.5 min
+== after 2:emotion (23.3 min, drift 0.316) weights-only: news:65 emotion:38 sentiment:65 roman:0 weekday:17 add:65 vocab:65 parity:100 zorb:10 cipher:0 json:96 compare:65 max:27
+  sentiment [verify] u0 lvl 1 reward 0.47 self 0.47 pg 36 new 8 keep 24 kl 2.311 24.0 min
+  sentiment [verify] u4 lvl 1 reward 0.66 self 0.66 pg 56 new 8 keep 24 kl 0.404 27.2 min
+  sentiment [verify] u8 lvl 1 reward 0.92 self 0.92 pg 12 new 8 keep 24 kl 0.833 29.8 min
+  sentiment [verify] u11 lvl 1 reward 0.88 self 0.88 pg 20 new 8 keep 24 kl 0.672 31.6 min (has it: moving on)
+== after 3:sentiment (32.5 min, drift 0.326) weights-only: news:40 emotion:35 sentiment:81 roman:0 weekday:17 add:69 vocab:65 parity:46 zorb:10 cipher:0 json:94 compare:67 max:23
+  roman [reveal] u0 lvl 1 reward 0.00 self 0.00 pg 0 new 40 keep 24 kl 0.000 33.4 min
+  roman [reveal] u4 lvl 1 reward 0.97 self 0.97 pg 8 new 8 keep 24 kl 7.694 35.7 min
+  roman [reveal] u5 lvl 1 reward 1.00 self 1.00 pg 0 new 8 keep 24 kl 0.000 36.2 min (has it: moving on)
+== after 4:roman (37.1 min, drift 0.363) weights-only: news:50 emotion:35 sentiment:67 roman:33 weekday:25 add:65 vocab:65 parity:46 zorb:10 cipher:0 json:98 compare:71 max:19
+  weekday [verify] u0 lvl 1 reward 0.08 self 0.08 pg 12 new 8 keep 24 kl 0.672 37.7 min
+  weekday [verify] u4 lvl 1 reward 0.19 self 0.19 pg 0 new 8 keep 24 kl 0.000 39.7 min
+  weekday [verify] u8 lvl 1 reward 0.33 self 0.33 pg 8 new 8 keep 24 kl 0.201 41.3 min
+  weekday [verify] u11 lvl 1 reward 0.19 self 0.19 pg 8 new 8 keep 24 kl 1.419 42.6 min
+== after 5:weekday (43.4 min, drift 0.366) weights-only: news:58 emotion:40 sentiment:79 roman:17 weekday:0 add:62 vocab:65 parity:46 zorb:10 cipher:0 json:92 compare:71 max:40
+   with memory: news:65 emotion:40 sentiment:79 roman:0 weekday:0 add:62 vocab:65 parity:100 zorb:10 cipher:0 json:46 compare:50 max:44
+done in 45.7 min; cost {'attempts': 3456, 'gen_tokens': 7562, 'train_seqs': 2438}
