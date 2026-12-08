@@ -1,0 +1,101 @@
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 3265.16it/s]
+== start (0.8 min, drift 0.000) weights-only: add:81 reverse:0 vocab:0 parity:56 initials:0 max:44 zorb:0 sort_letters:0 compare:44 no_vowels:0 mul:50 cipher:0 word_len:0 double:0 next:0 upper:0 sub:56 json:56 count_letter:31 sort_nums:0 mod:12 sum_list:0 shift:0 facts:0 last_letter:0
+/home/user/Eco-1.0/self-improve/learner.py:366: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  stats["kl"] += float(kl)
+  add [verify] u0 lvl 1 reward 0.39 self 0.39 pg 60 new 8 keep 8 kl 0.000 1.3 min
+  add [verify] u4 lvl 1 reward 0.97 self 0.97 pg 4 new 8 keep 8 kl 0.079 2.8 min (has it: moving on)
+== after 1:add (3.4 min, drift -0.067) weights-only: add:94 reverse:0 vocab:0 parity:56 initials:0 max:44 zorb:0 sort_letters:0 compare:50 no_vowels:0 mul:100 cipher:0 word_len:0 double:0 next:0 upper:0 sub:50 json:81 count_letter:0 sort_nums:0 mod:19 sum_list:12 shift:0 facts:0 last_letter:0
+  reverse [reveal] u0 lvl 1 reward 0.00 self 0.00 pg 0 new 40 keep 24 kl 0.000 3.9 min
+  reverse [reveal] u4 lvl 1 reward 0.19 self 0.19 pg 24 new 28 keep 24 kl 1.474 6.7 min
+  reverse [reveal] u8 lvl 1 reward 0.31 self 0.31 pg 36 new 22 keep 24 kl 1.805 9.4 min
+  reverse [reveal] u11 lvl 1 reward 0.78 self 0.78 pg 20 new 12 keep 24 kl 3.577 11.3 min
+== after 2:reverse (11.9 min, drift 0.012) weights-only: add:94 reverse:0 vocab:0 parity:56 initials:0 max:38 zorb:0 sort_letters:0 compare:31 no_vowels:0 mul:100 cipher:0 word_len:0 double:0 next:0 upper:0 sub:56 json:88 count_letter:0 sort_nums:0 mod:0 sum_list:0 shift:0 facts:0 last_letter:0
+  vocab [reveal] u0 lvl 1 reward 0.00 self 0.00 pg 0 new 40 keep 24 kl 0.000 12.6 min
+  vocab [reveal] u4 lvl 1 reward 0.03 self 0.03 pg 8 new 36 keep 24 kl 1.488 15.7 min
+  vocab [reveal] u8 lvl 1 reward 1.00 self 1.00 pg 0 new 8 keep 24 kl 0.000 18.1 min
+  vocab [reveal] u11 lvl 1 reward 1.00 self 1.00 pg 0 new 8 keep 24 kl 0.000 19.1 min (has it: moving on)
+== after 3:vocab (19.7 min, drift 0.050) weights-only: add:94 reverse:0 vocab:69 parity:56 initials:0 max:25 zorb:0 sort_letters:0 compare:0 no_vowels:0 mul:100 cipher:0 word_len:0 double:0 next:0 upper:0 sub:50 json:31 count_letter:31 sort_nums:0 mod:6 sum_list:0 shift:0 facts:0 last_letter:0
+  parity [verify] u0 lvl 1 reward 0.48 self 0.48 pg 4 new 8 keep 24 kl 0.547 20.2 min
+  parity [verify] u4 lvl 1 reward 0.61 self 0.61 pg 24 new 8 keep 24 kl 0.090 23.2 min
+  parity [verify] u8 lvl 1 reward 0.47 self 0.47 pg 16 new 8 keep 24 kl 0.353 26.0 min
+  parity [verify] u11 lvl 1 reward 0.95 self 0.95 pg 12 new 8 keep 24 kl 0.228 27.5 min
+== after 4:parity (28.1 min, drift -0.031) weights-only: add:88 reverse:0 vocab:69 parity:100 initials:0 max:25 zorb:0 sort_letters:0 compare:0 no_vowels:0 mul:100 cipher:0 word_len:0 double:0 next:0 upper:0 sub:31 json:56 count_letter:6 sort_nums:0 mod:12 sum_list:0 shift:0 facts:0 last_letter:0
+  initials [reveal] u0 lvl 1 reward 0.02 self 0.02 pg 4 new 38 keep 24 kl 8.020 28.8 min
+  initials [reveal] u4 lvl 1 reward 0.22 self 0.22 pg 32 new 24 keep 24 kl 1.885 32.1 min
+  initials [reveal] u8 lvl 1 reward 0.52 self 0.52 pg 28 new 16 keep 24 kl 2.492 34.9 min
+  initials [reveal] u11 lvl 1 reward 0.75 self 0.75 pg 40 new 8 keep 24 kl 1.090 37.0 min
+== after 5:initials (37.5 min, drift -0.028) weights-only: add:94 reverse:0 vocab:69 parity:100 initials:0 max:19 zorb:0 sort_letters:0 compare:0 no_vowels:0 mul:100 cipher:0 word_len:0 double:0 next:0 upper:0 sub:38 json:88 count_letter:31 sort_nums:0 mod:25 sum_list:0 shift:0 facts:0 last_letter:0
+  max [verify] u0 lvl 1 reward 0.52 self 0.52 pg 36 new 8 keep 24 kl 0.142 38.3 min
+  max [verify] u4 lvl 1 reward 0.67 self 0.67 pg 28 new 8 keep 24 kl 0.084 40.9 min
+  max [verify] u8 lvl 1 reward 0.77 self 0.77 pg 24 new 8 keep 24 kl 0.176 43.8 min
+  max [verify] u11 lvl 1 reward 0.78 self 0.78 pg 36 new 8 keep 24 kl 0.109 46.2 min
+== after 6:max (46.7 min, drift -0.018) weights-only: add:100 reverse:0 vocab:69 parity:100 initials:6 max:19 zorb:0 sort_letters:0 compare:0 no_vowels:0 mul:81 cipher:0 word_len:0 double:0 next:0 upper:0 sub:44 json:75 count_letter:6 sort_nums:0 mod:0 sum_list:0 shift:0 facts:0 last_letter:0
+  zorb [reveal] u0 lvl 1 reward 0.11 self 0.11 pg 20 new 30 keep 24 kl 0.269 47.9 min
+  zorb [reveal] u4 lvl 1 reward 0.09 self 0.09 pg 20 new 30 keep 24 kl 0.353 51.8 min
+  zorb [reveal] u8 lvl 1 reward 0.42 self 0.42 pg 40 new 16 keep 24 kl 0.805 54.9 min
+  zorb [reveal] u11 lvl 1 reward 0.42 self 0.42 pg 36 new 20 keep 24 kl 0.707 57.0 min
+== after 7:zorb (57.6 min, drift 0.072) weights-only: add:62 reverse:0 vocab:69 parity:100 initials:6 max:19 zorb:12 sort_letters:0 compare:0 no_vowels:0 mul:12 cipher:0 word_len:0 double:0 next:0 upper:0 sub:31 json:6 count_letter:6 sort_nums:0 mod:12 sum_list:0 shift:0 facts:0 last_letter:0
+  sort_letters [reveal] u0 lvl 1 reward 0.06 self 0.06 pg 0 new 38 keep 24 kl 0.000 58.3 min
+  sort_letters [reveal] u4 lvl 1 reward 0.33 self 0.33 pg 32 new 20 keep 24 kl 0.929 61.4 min
+  sort_letters [reveal] u8 lvl 1 reward 0.53 self 0.53 pg 44 new 12 keep 24 kl 1.805 63.9 min
+  sort_letters [reveal] u11 lvl 1 reward 0.70 self 0.70 pg 8 new 16 keep 24 kl 3.624 65.4 min
+== after 8:sort_letters (65.8 min, drift 0.019) weights-only: add:94 reverse:0 vocab:69 parity:100 initials:0 max:6 zorb:19 sort_letters:0 compare:0 no_vowels:0 mul:31 cipher:0 word_len:0 double:0 next:0 upper:0 sub:56 json:38 count_letter:0 sort_nums:0 mod:0 sum_list:0 shift:0 facts:0 last_letter:0
+  compare [verify] u0 lvl 1 reward 0.00 self 0.00 pg 0 new 0 keep 24 kl 0.000 66.1 min
+  compare [verify] u4 lvl 1 reward 0.41 self 0.41 pg 60 new 8 keep 24 kl 0.153 67.8 min
+  compare [verify] u8 lvl 1 reward 0.59 self 0.59 pg 56 new 8 keep 24 kl 0.053 69.9 min
+  compare [verify] u11 lvl 1 reward 0.52 self 0.52 pg 60 new 8 keep 24 kl 0.271 71.7 min
+== after 9:compare (72.1 min, drift 0.014) weights-only: add:94 reverse:0 vocab:69 parity:56 initials:0 max:12 zorb:19 sort_letters:0 compare:50 no_vowels:0 mul:44 cipher:0 word_len:12 double:0 next:0 upper:0 sub:44 json:38 count_letter:0 sort_nums:0 mod:0 sum_list:0 shift:0 facts:0 last_letter:0
+  no_vowels [reveal] u0 lvl 1 reward 0.05 self 0.05 pg 8 new 36 keep 24 kl 7.568 72.6 min
+  no_vowels [reveal] u4 lvl 1 reward 0.30 self 0.30 pg 32 new 20 keep 24 kl 1.292 75.2 min
+  no_vowels [reveal] u8 lvl 1 reward 0.64 self 0.64 pg 36 new 10 keep 24 kl 1.655 77.4 min
+  no_vowels [reveal] u11 lvl 1 reward 0.94 self 0.94 pg 16 new 8 keep 24 kl 1.416 78.6 min
+== after 10:no_vowels (79.1 min, drift 0.078) weights-only: add:88 reverse:0 vocab:69 parity:100 initials:0 max:6 zorb:19 sort_letters:0 compare:38 no_vowels:31 mul:19 cipher:0 word_len:0 double:0 next:0 upper:0 sub:44 json:0 count_letter:0 sort_nums:0 mod:6 sum_list:0 shift:0 facts:0 last_letter:0
+  mul [verify] u0 lvl 1 reward 0.33 self 0.33 pg 36 new 8 keep 24 kl 1.120 79.8 min
+  mul [verify] u4 lvl 1 reward 0.77 self 0.77 pg 36 new 8 keep 24 kl 1.168 82.5 min
+  mul [verify] u8 lvl 1 reward 0.92 self 0.92 pg 20 new 8 keep 24 kl 0.321 85.1 min (has it: moving on)
+== after 11:mul (85.5 min, drift 0.038) weights-only: add:94 reverse:0 vocab:69 parity:100 initials:0 max:0 zorb:0 sort_letters:0 compare:44 no_vowels:19 mul:100 cipher:0 word_len:0 double:0 next:0 upper:0 sub:50 json:0 count_letter:0 sort_nums:6 mod:0 sum_list:0 shift:0 facts:0 last_letter:0
+  cipher [reveal] u0 lvl 1 reward 0.00 self 0.00 pg 0 new 40 keep 24 kl 0.000 86.0 min
+  cipher [reveal] u4 lvl 1 reward 0.00 self 0.00 pg 0 new 40 keep 24 kl 0.000 88.8 min
+  cipher [reveal] u8 lvl 1 reward 0.09 self 0.09 pg 4 new 36 keep 24 kl 1.373 91.5 min
+  cipher [reveal] u11 lvl 1 reward 0.08 self 0.08 pg 12 new 34 keep 24 kl 1.649 93.5 min
+== after 12:cipher (93.9 min, drift 0.153) weights-only: add:88 reverse:0 vocab:69 parity:100 initials:0 max:6 zorb:19 sort_letters:0 compare:31 no_vowels:6 mul:100 cipher:0 word_len:0 double:0 next:0 upper:0 sub:50 json:0 count_letter:0 sort_nums:0 mod:6 sum_list:0 shift:0 facts:0 last_letter:0
+  word_len [verify] u0 lvl 1 reward 0.00 self 0.00 pg 0 new 0 keep 24 kl 0.000 94.2 min
+  word_len [verify] u4 lvl 1 reward 0.00 self 0.00 pg 0 new 0 keep 24 kl 0.000 95.2 min
+  word_len [verify] u8 lvl 1 reward 0.98 self 0.98 pg 4 new 8 keep 24 kl 0.330 96.7 min
+  word_len [verify] u11 lvl 1 reward 1.00 self 1.00 pg 0 new 8 keep 24 kl 0.000 97.7 min
+== after 13:word_len (98.1 min, drift 0.180) weights-only: add:62 reverse:0 vocab:69 parity:100 initials:0 max:19 zorb:12 sort_letters:0 compare:50 no_vowels:6 mul:88 cipher:0 word_len:31 double:0 next:0 upper:0 sub:44 json:0 count_letter:0 sort_nums:0 mod:0 sum_list:0 shift:0 facts:0 last_letter:0
+  double [reveal] u0 lvl 1 reward 0.00 self 0.00 pg 0 new 40 keep 24 kl 0.000 98.9 min
+  double [reveal] u4 lvl 1 reward 0.02 self 0.02 pg 4 new 38 keep 24 kl 1.435 101.8 min
+  double [reveal] u8 lvl 1 reward 0.50 self 0.50 pg 36 new 16 keep 24 kl 2.592 104.9 min
+  double [reveal] u11 lvl 1 reward 0.50 self 0.50 pg 40 new 14 keep 24 kl 3.113 107.0 min
+== after 14:double (107.4 min, drift 0.192) weights-only: add:81 reverse:0 vocab:69 parity:100 initials:6 max:6 zorb:12 sort_letters:0 compare:62 no_vowels:0 mul:81 cipher:0 word_len:31 double:0 next:0 upper:0 sub:56 json:12 count_letter:0 sort_nums:12 mod:6 sum_list:0 shift:0 facts:0 last_letter:0
+  next [verify] u0 lvl 1 reward 0.00 self 0.00 pg 0 new 0 keep 24 kl 0.000 108.0 min
+  next [verify] u4 lvl 1 reward 0.12 self 0.12 pg 12 new 8 keep 24 kl 0.065 110.4 min
+  next [verify] u8 lvl 1 reward 0.27 self 0.27 pg 28 new 8 keep 24 kl 0.105 113.1 min
+  next [verify] u11 lvl 1 reward 0.56 self 0.56 pg 16 new 8 keep 24 kl 0.217 115.3 min
+== after 15:next (115.9 min, drift 0.208) weights-only: add:81 reverse:25 vocab:69 parity:100 initials:0 max:6 zorb:0 sort_letters:0 compare:56 no_vowels:25 mul:75 cipher:0 word_len:31 double:0 next:0 upper:0 sub:25 json:6 count_letter:0 sort_nums:0 mod:0 sum_list:0 shift:0 facts:0 last_letter:0
+  upper [reveal] u0 lvl 1 reward 0.00 self 0.00 pg 0 new 40 keep 24 kl 0.000 116.8 min
+  upper [reveal] u4 lvl 1 reward 0.52 self 0.52 pg 40 new 14 keep 24 kl 0.759 120.1 min
+  upper [reveal] u8 lvl 1 reward 0.56 self 0.56 pg 24 new 18 keep 24 kl 1.145 122.9 min
+  upper [reveal] u11 lvl 1 reward 0.48 self 0.48 pg 24 new 18 keep 24 kl 0.508 125.0 min
+== after 16:upper (125.5 min, drift 0.136) weights-only: add:62 reverse:0 vocab:69 parity:100 initials:6 max:6 zorb:12 sort_letters:0 compare:56 no_vowels:0 mul:100 cipher:0 word_len:31 double:0 next:0 upper:75 sub:25 json:44 count_letter:6 sort_nums:0 mod:12 sum_list:0 shift:0 facts:0 last_letter:0
+  sub [verify] u0 lvl 1 reward 0.34 self 0.34 pg 32 new 8 keep 24 kl 0.477 126.3 min
+  sub [verify] u4 lvl 1 reward 0.80 self 0.80 pg 24 new 8 keep 24 kl 0.226 128.8 min
+  sub [verify] u6 lvl 1 reward 0.94 self 0.94 pg 16 new 8 keep 24 kl 0.217 129.8 min (has it: moving on)
+== after 17:sub (130.2 min, drift 0.205) weights-only: add:44 reverse:0 vocab:69 parity:100 initials:12 max:19 zorb:19 sort_letters:0 compare:62 no_vowels:6 mul:94 cipher:0 word_len:31 double:0 next:0 upper:31 sub:50 json:56 count_letter:6 sort_nums:0 mod:19 sum_list:0 shift:0 facts:0 last_letter:0
+  json [verify] u0 lvl 1 reward 0.12 self 0.12 pg 20 new 8 keep 24 kl 1.282 130.8 min
+  json [verify] u4 lvl 1 reward 0.98 self 0.98 pg 4 new 8 keep 24 kl 0.224 132.9 min (has it: moving on)
+== after 18:json (133.4 min, drift 0.325) weights-only: add:50 reverse:0 vocab:69 parity:100 initials:0 max:25 zorb:0 sort_letters:0 compare:56 no_vowels:6 mul:100 cipher:0 word_len:31 double:0 next:0 upper:62 sub:25 json:94 count_letter:0 sort_nums:0 mod:0 sum_list:0 shift:0 facts:0 last_letter:0
+  count_letter [verify] u0 lvl 1 reward 0.00 self 0.00 pg 0 new 0 keep 24 kl 0.000 133.7 min
+  count_letter [verify] u4 lvl 1 reward 0.00 self 0.00 pg 0 new 0 keep 24 kl 0.000 134.9 min
+  count_letter [verify] u8 lvl 1 reward 0.97 self 0.97 pg 8 new 8 keep 24 kl 1.436 137.1 min
+  count_letter [verify] u11 lvl 1 reward 1.00 self 1.00 pg 0 new 8 keep 24 kl 0.000 138.1 min (has it: moving on)
+== after 19:count_letter (138.6 min, drift 0.213) weights-only: add:44 reverse:0 vocab:69 parity:100 initials:0 max:0 zorb:19 sort_letters:0 compare:50 no_vowels:38 mul:0 cipher:0 word_len:31 double:0 next:12 upper:44 sub:38 json:44 count_letter:100 sort_nums:0 mod:0 sum_list:6 shift:0 facts:0 last_letter:0
+  sort_nums [verify] u0 lvl 1 reward 0.03 self 0.03 pg 8 new 8 keep 24 kl 0.748 139.0 min
+  sort_nums [verify] u4 lvl 1 reward 0.33 self 0.33 pg 32 new 8 keep 24 kl 0.091 141.6 min
+  sort_nums [verify] u8 lvl 1 reward 0.55 self 0.55 pg 8 new 8 keep 24 kl 0.050 144.0 min
+  sort_nums [verify] u11 lvl 1 reward 0.30 self 0.30 pg 4 new 8 keep 24 kl 0.037 145.6 min
+== after 20:sort_nums (146.1 min, drift 0.248) weights-only: add:75 reverse:0 vocab:69 parity:56 initials:6 max:25 zorb:12 sort_letters:0 compare:56 no_vowels:31 mul:94 cipher:0 word_len:31 double:0 next:6 upper:62 sub:44 json:75 count_letter:100 sort_nums:0 mod:6 sum_list:12 shift:0 facts:0 last_letter:0
+   with memory: add:81 reverse:0 vocab:69 parity:100 initials:6 max:44 zorb:12 sort_letters:0 compare:38 no_vowels:0 mul:94 cipher:0 word_len:31 double:0 next:6 upper:62 sub:50 json:69 count_letter:100 sort_nums:0 mod:25 sum_list:0 shift:0 facts:0 last_letter:0
+done in 147.4 min; cost {'attempts': 13952, 'gen_tokens': 82709, 'train_seqs': 12892}

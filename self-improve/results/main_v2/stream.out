@@ -1,0 +1,18 @@
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  86%|████████▌ | 234/272 [00:00<00:00, 2336.97it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 2357.80it/s]
+== start (0.7 min, drift 0.000) weights-only: add:81 reverse:0 vocab:0 parity:56 initials:0 max:44 zorb:0 sort_letters:0 compare:44 no_vowels:0 mul:50 cipher:0 word_len:0 double:0 next:0 upper:0 sub:56 json:56 count_letter:31 sort_nums:0 mod:12 sum_list:0 shift:0 facts:0 last_letter:0
+/home/user/Eco-1.0/self-improve/learner.py:366: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  stats["kl"] += float(kl)
+  add [verify] u0 lvl 1 reward 0.39 self 0.39 pg 60 new 8 keep 8 kl 0.000 1.2 min
+  add [verify] u4 lvl 1 reward 0.98 self 0.98 pg 4 new 8 keep 8 kl 0.023 2.9 min
+  add [verify] u7 lvl 2 reward 0.97 self 0.97 pg 8 new 8 keep 8 kl 0.068 4.1 min
+== after 1:add (4.7 min, drift -0.072) weights-only: add:94 reverse:0 vocab:0 parity:56 initials:0 max:44 zorb:0 sort_letters:0 compare:31 no_vowels:0 mul:100 cipher:0 word_len:0 double:0 next:0 upper:0 sub:62 json:94 count_letter:0 sort_nums:0 mod:0 sum_list:0 shift:0 facts:0 last_letter:0
+  reverse [reveal] u0 lvl 1 reward 0.00 self 0.00 pg 0 new 40 keep 24 kl 0.000 5.2 min
+  reverse [reveal] u4 lvl 1 reward 0.05 self 0.05 pg 8 new 36 keep 24 kl 0.193 8.0 min
+  reverse [reveal] u7 lvl 1 reward 0.23 self 0.23 pg 16 new 28 keep 24 kl 3.064 10.1 min
+== after 2:reverse (10.7 min, drift 0.039) weights-only: add:100 reverse:0 vocab:0 parity:56 initials:0 max:44 zorb:0 sort_letters:0 compare:50 no_vowels:0 mul:100 cipher:0 word_len:0 double:0 next:0 upper:0 sub:81 json:75 count_letter:6 sort_nums:0 mod:19 sum_list:12 shift:0 facts:0 last_letter:0
+  vocab [reveal] u0 lvl 1 reward 0.00 self 0.00 pg 0 new 40 keep 24 kl 0.000 11.4 min
+  vocab [reveal] u4 lvl 1 reward 0.00 self 0.00 pg 0 new 40 keep 24 kl 0.000 14.1 min
+  vocab [reveal] u7 lvl 1 reward 0.19 self 0.19 pg 32 new 24 keep 24 kl 2.110 16.2 min
+== after 3:vocab (16.7 min, drift 0.066) weights-only: add:100 reverse:0 vocab:12 parity:56 initials:0 max:38 zorb:0 sort_letters:0 compare:38 no_vowels:0 mul:88 cipher:0 word_len:0 double:0 next:0 upper:0 sub:69 json:31 count_letter:19 sort_nums:0 mod:0 sum_list:0 shift:0 facts:0 last_letter:0
+  parity [verify] u0 lvl 1 reward 0.28 self 0.28 pg 24 new 8 keep 24 kl 0.401 17.1 min

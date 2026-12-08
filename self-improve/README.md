@@ -71,35 +71,84 @@ Every run measures three scores:
 
 ## Results
 
-### 1. Twenty new tasks, one after another (interim: 11 of 20 done at 11:20 UTC; the run is still going)
+### 1. Twenty new tasks, one after another
 
-The model learns each task in turn, from attempts and feedback only. After each task it is tested on all 25 tasks
-with held-out questions (16 per task, so one question = 6 points). "before" is the plain base model.
+One model learns 20 tasks in a row, only from its own attempts and the feedback:
+
+- `verify` (right/wrong) for tasks it can sometimes already do;
+- `reveal` (the right answer after a miss) for made-up rules and letter-level tasks, where it starts at 0.
+
+After each task it is tested on all 25 tasks, on held-out questions it never practised (16 per task, so one
+question = 6 points), with greedy answers. Settings:
+
+- "before" is the plain base model;
+- "weights only" means no memory in front of the question;
+- "+ memory" puts the 3 most similar solved problems from its episodic memory in front.
+
+The run took 146 min on 4 CPU cores and 13,952 attempts.
 
 | task | before | right after learning it | at the end (weights only) | at the end (+ memory) |
 |---|---|---|---|---|
-| add | 81 | 94 | 94 | - |
-| reverse | 0 | 0 | 0 | - |
-| vocab | 0 | 69 | 69 | - |
-| parity | 56 | 100 | 100 | - |
-| initials | 0 | 0 | 0 | - |
-| max | 44 | 19 | 0 | - |
-| zorb | 0 | 12 | 0 | - |
-| sort_letters | 0 | 0 | 0 | - |
-| compare | 44 | 50 | 44 | - |
-| no_vowels | 0 | 31 | 19 | - |
-| mul | 50 | 100 | 100 | - |
-| **mean of 11** | **25** | **43** | **39** | **-** |
+| add | 81 | 94 | 75 | 81 |
+| reverse | 0 | 0 | 0 | 0 |
+| vocab | 0 | 69 | 69 | 69 |
+| parity | 56 | 100 | 56 | 100 |
+| initials | 0 | 0 | 6 | 6 |
+| max | 44 | 19 | 25 | 44 |
+| zorb | 0 | 12 | 12 | 12 |
+| sort_letters | 0 | 0 | 0 | 0 |
+| compare | 44 | 50 | 56 | 38 |
+| no_vowels | 0 | 31 | 31 | 0 |
+| mul | 50 | 100 | 94 | 94 |
+| cipher | 0 | 0 | 0 | 0 |
+| word_len | 0 | 31 | 31 | 31 |
+| double | 0 | 0 | 0 | 0 |
+| next | 0 | 0 | 6 | 6 |
+| upper | 0 | 75 | 62 | 62 |
+| sub | 56 | 50 | 44 | 50 |
+| json | 56 | 94 | 75 | 69 |
+| count_letter | 31 | 100 | 100 | 100 |
+| sort_nums | 0 | 0 | 0 | 0 |
+| **mean of 20** | **21** | **41** | **37** | **38** |
 
-So far: the mean over the tasks learned goes from 25% to 43% right after learning each one. The things it learns
-are new rules (a made-up vocabulary 0 → 69%) and skills it was weak at (even/odd 56 → 100%, multiplication
-50 → 100%). Most of it is kept (39% now), but similar tasks interfere: the made-up "zorb" rule (a zorb b = 2a+b)
-was lost when it learned multiplication. Letter-level tasks (reverse, initials, sort letters) stay at 0: the model
-reads text in multi-letter chunks. One task got worse: "largest number in a list" (44 → 19 → 0). With worked
-examples from memory in front, its practice score reached ~80%, but that did not carry over to answering
-without them.
+| summary (mean %) | before | right after learning it | at the end (weights only) | at the end (+ memory) |
+|---|---|---|---|---|
+| 13 tasks that are not letter-level | 32 | 55 | 50 | 53 |
+| 7 letter-level tasks (reverse, initials, sort letters, no vowels, cipher, double, upper) | 0 | 15 | 14 | 10 |
 
-RESULTS_MAIN_FINAL
+What this shows:
+
+- **It learns new things on the job.**
+  - It learned a made-up vocabulary (0 → 69%) from being corrected.
+  - From right/wrong alone it learned: counting a letter 31 → 100%, even/odd 56 → 100%, multiplication
+    50 → 100%, JSON 56 → 94%.
+  - Upper-casing went 0 → 75% and counting word length 0 → 31%.
+  - Over the 13 tasks that are not letter-level, the mean goes from 32% to 55% right after learning.
+- **It keeps most of it.** After learning all 20 tasks, the mean is still 50% (53% with memory). The run lost 5 of
+  its 23 points of gain.
+- **The forgetting is uneven, and that is the main weakness.** Tasks with the same answer format interfere:
+  - addition dropped while it learned "zorb" (a zorb b = 2a+b) and subtraction, then came back;
+  - multiplication fell from 100% to 0% while it learned to count letters, then came back to 94%.
+  - Rehearsal makes skills come back, but they wobble. Even/odd is 56% from the weights at the end, but 100% when
+    memory reminds it.
+- **Letter-level tasks barely move.** The model reads text in multi-letter chunks (tokens), so reversing or
+  sorting letters needs skills that 135M parameters and a few hundred corrections do not build.
+- **Two tasks failed.**
+  - "Largest number in a list" fell from 44% to 25% (44% with memory). Its practice score with worked examples
+    reached ~80% and did not carry over to the weights. `--plain-frac` (below) targets this.
+  - Subtraction stayed at its starting level.
+- **General ability drifted somewhat.** The base model's own answers to 24 everyday prompts became 0.25 nats per
+  token less likely: a small but real drift. It was under 0.08 for the first 10 tasks and grew in the second half.
+
+Never practised (does learning 20 tasks help on others?): mostly no.
+
+| task | before | at the end | at the end (+ memory) |
+|---|---|---|---|
+| mod | 12 | 6 | 25 |
+| sum_list | 0 | 12 | 0 |
+| shift | 0 | 0 | 0 |
+| facts | 0 | 0 | 0 |
+| last_letter | 0 | 0 | 0 |
 
 RESULTS_REAL
 
@@ -144,6 +193,7 @@ questions, from the weights alone.
 | `summarize.py` | turns a run log into the tables above |
 | `run_queue.sh` | the follow-up experiments, in order |
 | `examples/` | an example plug-in environment and the teaching demo script |
+| `results/` | logs of the runs in this README; `results/main/learner.pt` is the learner after the 20 tasks (LoRA weights in fp16 + memory): `python teach.py --learner results/main/learner.pt` |
 
 ## Sources
 

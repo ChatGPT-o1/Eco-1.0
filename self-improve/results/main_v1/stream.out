@@ -1,0 +1,18 @@
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 3438.48it/s]
+== start (0.9 min, drift 0.000) weights-only: add:81 reverse:0 vocab:0 parity:56 initials:0 max:44 zorb:0 sort_letters:0 compare:44 no_vowels:0 mul:50 cipher:0 word_len:0 double:0 next:0 upper:0 sub:56 json:56 count_letter:31 sort_nums:0 mod:12 sum_list:0 shift:0 facts:0 last_letter:0
+  add [verify] u0 lvl 1 reward 0.39 self 0.39 pg 60 sft 16 kl 0.000 1.3 min
+  add [verify] u4 lvl 1 reward 1.00 self 1.00 pg 0 sft 16 kl 0.000 2.8 min
+  add [verify] u8 lvl 2 reward 0.73 self 0.73 pg 20 sft 16 kl 0.000 5.8 min
+  add [verify] u9 lvl 2 reward 0.84 self 0.84 pg 12 sft 16 kl 0.000 8.1 min
+== after 1:add (13.5 min, drift -0.121) weights-only: add:75 reverse:0 vocab:0 parity:56 initials:0 max:31 zorb:0 sort_letters:0 compare:0 no_vowels:0 mul:100 cipher:0 word_len:0 double:0 next:0 upper:0 sub:56 json:75 count_letter:25 sort_nums:0 mod:0 sum_list:19 shift:0 facts:0 last_letter:0
+  reverse [reveal] u0 lvl 1 reward 0.00 self 0.00 pg 0 sft 64 kl 0.000 14.0 min
+  reverse [reveal] u4 lvl 1 reward 0.02 self 0.02 pg 4 sft 62 kl 0.000 15.6 min
+  reverse [reveal] u8 lvl 1 reward 0.14 self 0.14 pg 16 sft 56 kl 0.000 17.9 min
+  reverse [reveal] u9 lvl 1 reward 0.25 self 0.25 pg 28 sft 50 kl 0.000 18.3 min
+== after 2:reverse (18.7 min, drift 0.005) weights-only: add:75 reverse:0 vocab:0 parity:56 initials:0 max:38 zorb:0 sort_letters:0 compare:0 no_vowels:0 mul:100 cipher:0 word_len:0 double:0 next:0 upper:0 sub:50 json:94 count_letter:12 sort_nums:0 mod:12 sum_list:44 shift:0 facts:0 last_letter:0
+  vocab [reveal] u0 lvl 1 reward 0.00 self 0.00 pg 0 sft 64 kl 0.000 19.2 min
+  vocab [reveal] u4 lvl 1 reward 0.00 self 0.00 pg 0 sft 64 kl 0.000 20.8 min
+  vocab [reveal] u8 lvl 1 reward 0.20 self 0.20 pg 28 sft 50 kl 0.000 22.7 min
+  vocab [reveal] u9 lvl 1 reward 0.16 self 0.16 pg 28 sft 50 kl 0.000 23.2 min
+== after 3:vocab (23.5 min, drift 0.140) weights-only: add:81 reverse:0 vocab:19 parity:0 initials:0 max:19 zorb:0 sort_letters:0 compare:0 no_vowels:0 mul:44 cipher:0 word_len:0 double:0 next:0 upper:0 sub:19 json:50 count_letter:0 sort_nums:0 mod:6 sum_list:0 shift:0 facts:0 last_letter:0
+  parity [verify] u0 lvl 1 reward 0.02 self 0.02 pg 4 sft 32 kl 0.000 23.8 min
