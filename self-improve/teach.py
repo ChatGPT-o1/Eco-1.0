@@ -33,6 +33,35 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from learner import HFBackend, Learner, Memory  # noqa: E402
 
 
+# Everyday questions near the kinds of things people teach. When a lesson is taught, the most similar of these are
+# rehearsed with the base model's own answers, so "the capital of Veloria is Tamsk" does not turn every capital into
+# Tamsk (locality, as in knowledge-editing work). France and Japan are left out on purpose: the demo checks them.
+NEIGHBOURS = [f"What is the capital of {c}?" for c in
+              ["Italy", "Germany", "Spain", "Canada", "Egypt", "Kenya", "China", "Australia", "Mexico", "India",
+               "Russia", "Greece", "Peru", "Norway", "Turkey", "Argentina"]] + [
+    "Who wrote Hamlet?", "Who painted the Mona Lisa?", "Who was the first person to walk on the moon?",
+    "Who invented the telephone?", "Who is the main character in Harry Potter?", "Who was Albert Einstein?",
+    "What is a robin?", "What is a sparrow?", "What is a penguin?", "What is a tulip?", "What is a violin?",
+    "What does an owl do at night?", "What do bats do at night?", "What do cats like to eat?",
+    "What is the largest planet?", "What is the longest river in the world?", "How many continents are there?",
+    "What language is spoken in Germany?", "What currency is used in the United Kingdom?",
+    "What is the tallest mountain in the world?", "What is the chemical symbol for gold?",
+    "Who is the captain of a ship?", "What does a pilot do?", "What is a starship?",
+]
+
+
+def neighbour_answers(b) -> list[tuple[str, list[int], list[int]]]:
+    with b.model.disable_adapter():
+        ps = [b.prompt_ids(q) for q in NEIGHBOURS]
+        outs = b.generate(ps, 0.0, 48)
+    return [(q, p, o) for q, p, o in zip(NEIGHBOURS, ps, outs) if o]
+
+
+def _bag(text):
+    import re
+    return set(re.findall(r"[a-z]+", text.lower())) - {"the", "a", "an", "of", "is", "what", "who", "do", "does"}
+
+
 def recalled(L: Learner, q: str, a: str) -> bool:
     return _n(a) in _n(answer(L, q, use_memory=False))
 
@@ -54,6 +83,11 @@ def learn_pairs(L: Learner, pairs: list[tuple[str, str]], max_steps: int = 24, c
         batch.append((b.prompt_ids(it["q"]), b.answer_ids(it["a"])))
     if L.anchors:
         batch += rng.sample(L.anchors, min(8, len(L.anchors)))
+    for q, _ in pairs:  # the 4 most similar everyday questions keep their original answers
+        qb = _bag(q)
+        near = sorted(L.neighbours, key=lambda n: -len(qb & _bag(n[0])) / (len(qb | _bag(n[0])) or 1))[:4]
+        for _, p, o in near:
+            batch += [(p, o), (p, o)]
     params = [p for p in b.model.parameters() if p.requires_grad]
     for step in range(max_steps):
         b.opt.zero_grad(set_to_none=True)
@@ -95,6 +129,7 @@ def main():
     model = cfg.get("model", args.model)
     b = HFBackend(model, cfg.get("lora_r", 16), cfg.get("lr", 3e-4), threads=4)
     L = Learner(b, types.SimpleNamespace(**cfg))
+    L.neighbours = neighbour_answers(b)
     if saved:
         b.load_state(saved["lora"])
         L.mem = Memory.from_json(saved["memory"])
