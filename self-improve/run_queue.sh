@@ -3,14 +3,7 @@
 cd "$(dirname "$0")"
 C="--lr 5e-4"
 PLUG="--tasks examples/my_tasks.py data/news.jsonl data/emotion.jsonl data/sentiment.jsonl"
-while pgrep -f "learner.py stream --out runs/main" >/dev/null; do sleep 20; done
-echo "queue: real $(date -u +%H:%M)"
-# keep learning from the 20-task run: three real datasets and two new rule tasks, while checking old skills
-python3 learner.py stream --start runs/main/learner.pt --out runs/real $PLUG \
-  --families news emotion sentiment roman weekday --watch add vocab parity zorb cipher json compare max \
-  --updates 12 --until 0.8 --eval-n 48 $C > runs/real.out 2>&1
-echo "queue: teach $(date -u +%H:%M)"
-python3 teach.py --learner runs/real/learner.pt --script examples/teach_demo.txt > runs/teach_demo.out 2>&1
+while pgrep -f "teach.py" >/dev/null; do sleep 10; done
 echo "queue: l2l $(date -u +%H:%M)"
 # learning to learn: never-seen tasks, from the plain model vs from the experienced one
 python3 learner.py l2l --experienced runs/main/learner.pt --out runs/l2l \

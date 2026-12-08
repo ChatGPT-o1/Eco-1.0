@@ -30,7 +30,7 @@ import types
 import torch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from learner import HFBackend, Learner, Memory  # noqa: E402
+from learner import HFBackend, Learner, Memory, spans  # noqa: E402
 
 
 # Everyday questions near the kinds of things people teach. When a lesson is taught, the most similar of these are
@@ -91,9 +91,10 @@ def learn_pairs(L: Learner, pairs: list[tuple[str, str]], max_steps: int = 24, c
     params = [p for p in b.model.parameters() if p.requires_grad]
     for step in range(max_steps):
         b.opt.zero_grad(set_to_none=True)
-        lp, m, _ = b.seq_logp([p for p, _ in batch], [y for _, y in batch])
-        loss = -((lp * m).sum(1) / m.sum(1).clamp(min=1)).mean()
-        loss.backward()
+        for c, e in spans([len(p) + len(y) for p, y in batch], 16, 3000):  # small chunks keep memory low
+            lp, m, _ = b.seq_logp([p for p, _ in batch[c:e]], [y for _, y in batch[c:e]])
+            loss = -((lp * m).sum(1) / m.sum(1).clamp(min=1)).sum() / len(batch)
+            loss.backward()
         torch.nn.utils.clip_grad_norm_(params, 1.0)
         b.opt.step()
         if (step + 1) % check_every == 0 and all(recalled(L, q, a) for q, a in pairs):
