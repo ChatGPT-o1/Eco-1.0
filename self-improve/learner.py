@@ -123,6 +123,9 @@ class HFBackend:
 
     # -- prompts
     def prompt_ids(self, question: str, shots: list[tuple[str, str]] = ()) -> list[int]:
+        if not self.tok.chat_template:  # a plain completion model: examples, then the question; it continues the text
+            text = "".join(f"{q}{a}\n\n" for q, a in shots) + question
+            return self.tok(text, add_special_tokens=False).input_ids
         msgs = []
         for q, a in shots:
             msgs += [{"role": "user", "content": q}, {"role": "assistant", "content": a}]

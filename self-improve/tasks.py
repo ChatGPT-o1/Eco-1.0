@@ -279,6 +279,9 @@ def load(path: str) -> list[str]:
     names: list[str] = []
     if path.endswith(".py"):
         import importlib.util
+        import sys
+        if os.path.dirname(os.path.abspath(path)) not in sys.path:  # so a plug-in can import its neighbours
+            sys.path.append(os.path.dirname(os.path.abspath(path)))
         spec = importlib.util.spec_from_file_location("plugin_" + os.path.basename(path)[:-3], path)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
