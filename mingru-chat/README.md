@@ -263,3 +263,74 @@ gap narrowed slowly (0.27 at step 300, 0.48 at the end). This doesn't refute the
 - Several details here are our guesses.
 - It needed 10× learning rates on the phases to learn at all in a short run. At the paper's 1e-3, phases move
   ~0.001 rad per step.
+
+### Experimental: does a learned value function speed up learning from experience? (`valuerl.py`)
+
+This tests a hypothesis about what SSI (Safe Superintelligence) is working on. SSI publishes no papers, so the
+hypothesis comes from Ilya Sutskever's public interview (Dwarkesh Patel podcast, November 2025):
+- Today's RL grades only the final answer and spreads that one score over every step.
+- People instead use a value function that tells them mid-task whether things are going well.
+- In his words, "anything you can do with a value function, you can do without, just more slowly."
+
+The experiment starts from `demo-reason-tiny`. The model attempts fresh generated problems, gets only
+right/wrong feedback, and updates after every 96 attempts (24 problems × 4 tries). There are three arms with
+the same attempt budget:
+- **Final answer only:** GRPO-style. Every token gets the attempt's reward minus the mean reward of its group.
+- **Value function, step by step:** a linear value head on the hidden state predicts after every token whether
+  the answer will be right. It is trained online on the outcomes. Tokens get credit when the predicted chance
+  of success rises and blame when it falls (GAE, λ = 0.95).
+- **Value function, whole answer:** the same head as a baseline, but with λ = 1, so each token's credit is the
+  final reward minus the value predicted at that token.
+
+All arms use lr 3e-5, temperature 0.8 and a KL penalty of 0.05 to the starting model. Greedy accuracy is measured
+on the same 200 fresh problems (25 per task):
+
+```bash
+python -I valuerl.py --init runs/demo-reason-tiny --arm outcome --out runs/rl-outcome --attempts 6000 --eval-every 1500
+python -I valuerl.py --init runs/demo-reason-tiny --arm value --lam 0.95 --out runs/rl-value-td --attempts 6000 --eval-every 1500
+python -I valuerl.py --init runs/demo-reason-tiny --arm value --lam 1.0 --out runs/rl-value-mc --attempts 6000 --eval-every 1500
+```
+
+| Attempts | Final answer only | Value function, step by step | Value function, whole answer |
+|---|---|---|---|
+| 0 | 12.0% | 12.0% | 12.0% |
+| ~1,500 | **18.5%** | 16.0% | 10.0% |
+| ~3,000 | **15.5%** | 13.0% | 12.5% |
+| ~4,500 | **17.0%** | 13.5% | 12.0% |
+| ~6,000 | **19.0%** | (stopped) | 13.0% |
+
+Final per-task accuracy, from 25 problems each:
+
+| | add | sub | mul | compare | story | followup | order | count |
+|---|---|---|---|---|---|---|---|---|
+| Start | 0 | 0 | 8 | 32 | 0 | 8 | 20 | 28 |
+| Final answer only (6,048) | 0 | 0 | 16 | 32 | 4 | 8 | 28 | 64 |
+| Step by step (4,512) | 0 | 0 | 0 | 12 | 0 | 4 | 32 | 60 |
+| Whole answer (6,048) | 0 | 0 | 0 | 16 | 0 | 8 | 20 | 60 |
+
+In this run the value function did not make learning faster. Grading only the final answer led at every
+checkpoint, and it is the only arm that improved without losing other skills. The value-function arms raised
+letter counting (the task the model was already best at) and gave up comparison and multiplication.
+
+The likely reason is that the value function has nothing to read:
+- It is a probe on the model's own hidden state, so it can only report what the model already notices.
+- This model can't copy digits from the question, so it can't tell when it has copied them wrong.
+- Over the run, the value head's loss was worse than always guessing the batch's average success rate (0.43 vs
+  0.36). It pulled slightly ahead only in the last updates.
+
+This matches published results. [VinePPO](https://arxiv.org/abs/2410.01679) (ICML 2025) found that PPO's
+learned value network barely beats random at ranking reasoning steps. Replacing it with Monte Carlo estimates,
+from rerunning the model from intermediate steps, worked better. So the result says little about Ilya's claim
+itself, which is about people and large models. It does show that a learned value function on a tiny model is
+not where the gain comes from.
+
+Caveats:
+- This is one seed.
+- 25 problems per task means about ±2–3 points of noise on the mean.
+- The step-by-step arm was stopped at 4,512 attempts.
+- Two runs were killed by out-of-memory once and restarted from scratch. The training step is now
+  micro-batched, and its gradients match the full-batch step to rounding error.
+
+A first attempt used lr 1e-4, temperature 1.0 and no KL penalty, and it failed in every arm. Training reward
+fell from about 0.2 to 0.01–0.02, and accuracy stayed at 12–12.5% after 2,000 attempts while the model piled
+into letter counting.
