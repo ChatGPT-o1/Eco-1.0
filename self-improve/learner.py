@@ -423,6 +423,10 @@ class Learner:
         items = []
         for f in families:
             r = random.Random(f"{seed}-{f}-{level}")
+            if f in T.DATA:  # a dataset: n different test questions (no repeats)
+                pool = T.DATA[f]["eval"]
+                items += [(f, q + T.suffix(f), g) for q, g in r.sample(pool, min(n, len(pool)))]
+                continue
             for _ in range(n):
                 q, g = T.make(f, r, level, 'eval')
                 items.append((f, q, g))

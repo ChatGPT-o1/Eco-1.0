@@ -231,8 +231,11 @@ LETTER_LEVEL = {"reverse", "initials", "sort_letters", "shift", "no_vowels", "do
 DEFAULT_FEEDBACK = {f: ("reveal" if f in MADE_UP | LETTER_LEVEL else "verify") for f in FAMILIES}
 
 
-def suffix() -> str:
-    return " Reply with just the answer."
+SUFFIX: dict[str, str] = {}  # per-task override of the instruction appended to every question (plug-ins)
+
+
+def suffix(family: str = "") -> str:
+    return SUFFIX.get(family, " Reply with just the answer.")
 
 
 # Families whose point is knowing particular items (a vocabulary, a list of facts): the test asks about the same
@@ -245,7 +248,7 @@ def make(family: str, rng: random.Random, level: int, split: str | None = None) 
     if family in DATA:  # a plugged-in dataset: its own train/test split
         pool = DATA[family]["train"] + DATA[family]["eval"] if split is None else DATA[family][split]
         q, gold = rng.choice(pool)
-        return q + suffix(), gold
+        return q + suffix(family), gold
     for _ in range(200):
         q, gold = FAMILIES[family](rng, level)
         if split is None or family in NO_SPLIT:
@@ -253,7 +256,7 @@ def make(family: str, rng: random.Random, level: int, split: str | None = None) 
         held_out = zlib.crc32(q.encode()) % 5 == 0
         if held_out == (split == "eval"):
             break
-    return q + suffix(), gold
+    return q + suffix(family), gold
 
 
 # ----------------------------------------------------------------------------------------------- plug in any task
@@ -261,8 +264,9 @@ def make(family: str, rng: random.Random, level: int, split: str | None = None) 
 #   FILE.jsonl  one problem per line: {"task": name, "question": ..., "answer": ...}, optionally "labels": [...]
 #               (the answer is one of these words: classification) and "split": "train" | "eval" (otherwise ~1 in 5
 #               questions is held out for testing by a hash of the question)
-#   FILE.py     defines TASKS = {name: fn(rng, level) -> (question, answer)}; optionally check(name, reply, gold) ->
-#               0.0..1.0 and FEEDBACK = {name: "verify" | "reveal" | "none"}. This is how to plug in an environment
+#   FILE.py     defines TASKS = {name: fn(rng, level) -> (question, answer)} and/or DATA = {name: {"train": [(q, a)],
+#               "eval": [(q, a)]}}; optionally check(name, reply, gold) -> 0.0..1.0, FEEDBACK = {name: "verify" |
+#               "reveal" | "none"} and SUFFIX = {name: text appended to each question}. This is how to plug in an environment
 #               with a real checker (run the code, query a tool, simulate the game ...).
 DATA: dict[str, dict[str, list]] = {}
 LABELS: dict[str, list[str]] = {}
@@ -278,7 +282,12 @@ def load(path: str) -> list[str]:
         spec = importlib.util.spec_from_file_location("plugin_" + os.path.basename(path)[:-3], path)
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
-        for name, fn in mod.TASKS.items():
+        for name, d in getattr(mod, "DATA", {}).items():  # a dataset with its own train/test split
+            DATA[name] = {"train": list(d["train"]), "eval": list(d["eval"])}
+            mod.TASKS = dict(getattr(mod, "TASKS", {}))
+            mod.TASKS[name] = (lambda n: lambda rng, level: rng.choice(DATA[n]["train"]))(name)
+        SUFFIX.update(getattr(mod, "SUFFIX", {}))
+        for name, fn in getattr(mod, "TASKS", {}).items():
             FAMILIES[name] = fn
             DEFAULT_FEEDBACK[name] = getattr(mod, "FEEDBACK", {}).get(name, "verify")
             if hasattr(mod, "check"):
