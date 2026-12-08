@@ -212,7 +212,23 @@ What this shows:
 
 RESULTS_L2L
 
-RESULTS_TEACH
+### 4. Teaching it directly (`teach.py`)
+
+You can talk to it and correct it, and it learns on the spot. Each correction does two things:
+
+- it goes into memory, so it is usable at once;
+- it starts a few small weight updates, so it sticks without memory.
+
+The demo script is [`examples/teach_demo.txt`](examples/teach_demo.txt) and starts from the learner after the
+real-data run. It is a scripted session:
+
+1. It asks a question the model cannot know and corrects the answer.
+2. It teaches two made-up facts.
+3. It asks reworded questions about them.
+4. It asks unrelated questions to check that nothing else changed.
+5. It re-asks everything with memory switched off.
+
+TEACH_RESULTS
 
 RESULTS_LABELFREE
 
