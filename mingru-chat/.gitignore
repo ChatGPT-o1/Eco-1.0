@@ -3,4 +3,5 @@ runs/*
 !runs/demo-tiny/
 !runs/demo-reason-tiny/
 !runs/demo-kuramoto-tiny/
+!runs/demo-10m/
 __pycache__/

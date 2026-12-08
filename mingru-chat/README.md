@@ -146,6 +146,41 @@ What it can and can't do, from scripted conversations at temperature 0.7:
 
 Expect replies to improve with more training (`--preset small` for a few hours) and the `base` preset.
 
+### 10M model (`runs/demo-10m/`, 10.2M parameters, 40 minutes of CPU training)
+
+This model is 320 wide × 7 layers, trained from scratch on the same short-conversation data as `demo-tiny`. It
+was trained in four back-to-back rounds of 5, 5, 10 and 20 minutes. Each round resumed from the previous one
+(`train.py` continues from `last.pt`), so every round started a new learning-rate cycle. The first three rounds
+ran without `--compile` (~3,500 tok/s) and the last round with it (~5,000 tok/s):
+
+```bash
+python -I train.py --data data_chat/ --out runs/chat-10m --dim 320 --layers 7 --seq-len 512 --batch 8 \
+    --steps 100000 --max-minutes 5 --time-schedule --lr 3e-3 --warmup 20 --bf16 --threads 4
+# then the same command again with --lr 2e-3 and --max-minutes 5, 10, and 20 (the last with --compile)
+```
+
+| | `demo-tiny` (4.9M) | `demo-10m` (10.2M) |
+|---|---|---|
+| Training time | 21 min | 40 min |
+| Steps / tokens | 1,127 / 9.2M | 2,260 / 9.3M |
+| Val loss (all tokens) | 2.74 | **2.64** |
+| Val loss (assistant tokens), perplexity | 3.21, 24.7 | **3.03, 20.7** |
+
+How the val loss moved in each round: after 1 minute, 6.86 (a separate test run). Then 4.55 after 5 minutes,
+3.90 after 10, 3.24 after 20 and 2.64 after 40. When `demo-tiny` had seen the same 4M tokens, its loss was
+about the same as this model's. The bigger model wins on loss per token, but trains half as fast per minute.
+
+From a scripted conversation (temperature 0.7, seed 1):
+
+> **user:** What should I cook for dinner?
+> **assistant:** On a rainy day, it's best to start with high-quality food, nuts, and nutritional. …
+> **user:** Thanks! How long does it take?
+> **assistant:** You can usually go wrong with a few minutes, but make sure to wear it at least once. …
+
+It stays on the topic of food more often than `demo-tiny`, and it answers the follow-up "How long does it take?"
+with times ("a few minutes", "30 minutes"), so it carries the topic from one turn into the next. The sentences
+still don't hold together, and it mixes in unrelated words like "wear" and "chair".
+
 ### Speed: minGRU vs a same-size Transformer (`bench.py --compare`)
 
 These numbers are from the same 4-core cloud Xeon, fp32 PyTorch, generating one token at a time (batch 1):
