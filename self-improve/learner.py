@@ -443,7 +443,7 @@ def add_common(ap):
     ap.add_argument("--consolidate", type=int, default=8, help="memory items of the current task trained without examples")
     ap.add_argument("--replay", type=int, default=16, help="memory items from earlier tasks per update")
     ap.add_argument("--anchor", type=int, default=8, help="everyday prompts with the base model's own answers per update")
-    ap.add_argument("--keep-weight", type=float, default=1.0, help="weight of rehearsal (replay + anchors) vs new lessons")
+    ap.add_argument("--keep-weight", type=float, default=0.5, help="weight of rehearsal (replay + anchors) vs new lessons")
     ap.add_argument("--inner-steps", type=int, default=3, help="gradient steps per update on the supervised part")
     ap.add_argument("--memory", type=int, default=1, help="1 = put retrieved solved problems in front of questions")
     ap.add_argument("--shots", type=int, default=3)
@@ -495,17 +495,24 @@ def cmd_stream(args):
 
     snapshot("start", mem_too=False)
     for k, fam in enumerate(stream):
+        rewards = []
         for u in range(args.updates):
             st = L.update(fam, fb[fam])
             log.write(json.dumps(dict(update=u, minutes=(time.time() - t0) / 60, **st)) + "\n")
+            rewards.append(st["self_reward"] if fb[fam] == "none" else st["reward"])
+            # practise until it has it: two rounds in a row at the target success rate, at the test difficulty
+            done = bool(args.until) and u + 1 >= args.min_updates and len(rewards) >= 2 \
+                and sum(rewards[-2:]) / 2 >= args.until and L.level[fam] >= args.eval_level
             if args.eval_every and (u + 1) % args.eval_every == 0:
                 cur = L.evaluate([fam], args.eval_n, args.eval_level, use_memory=False)[fam]
                 log.write(json.dumps(dict(curve=fam, update=u + 1, acc=cur)) + "\n")
                 print(f"     {fam} after {u + 1} updates: weights-only acc {100 * cur:.0f}%", flush=True)
-            if u % 4 == 0 or u == args.updates - 1:
+            if u % 4 == 0 or u == args.updates - 1 or done:
                 print(f"  {fam} [{fb[fam]}] u{u} lvl {st['level']} reward {st['reward']:.2f} "
                       f"self {st['self_reward']:.2f} pg {st['n_pg']} new {st['n_new']} keep {st['n_keep']} kl {st['kl']:.3f} "
-                      f"{(time.time() - t0) / 60:.1f} min", flush=True)
+                      f"{(time.time() - t0) / 60:.1f} min{' (has it: moving on)' if done else ''}", flush=True)
+            if done:
+                break
         snapshot(f"after {k + 1}:{fam}", mem_too=(k == len(stream) - 1))
     torch.save(dict(lora=b.state(), memory=L.mem.to_json(), levels=dict(L.level), args=vars(args)),
                os.path.join(args.out, "learner.pt"))
@@ -594,7 +601,10 @@ def main():
     s.add_argument("--families", nargs="+", required=True)
     s.add_argument("--watch", nargs="*", help="extra families to evaluate but never train (zero-shot transfer)")
     s.add_argument("--feedback", nargs="*", help="override feedback mode, e.g. add=none")
-    s.add_argument("--updates", type=int, default=12, help="updates per family")
+    s.add_argument("--updates", type=int, default=12, help="updates per family (the most, with --until)")
+    s.add_argument("--until", type=float, default=0.0,
+                   help="move on to the next family once two updates in a row reach this success rate (0 = never)")
+    s.add_argument("--min-updates", type=int, default=3)
     s.add_argument("--eval-every", type=int, default=0, help="also evaluate the current family every N updates")
     s.add_argument("--start", help="learner.pt to continue from (default: the plain base model)")
     l2 = sub.add_parser("l2l")
