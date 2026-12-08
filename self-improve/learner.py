@@ -86,6 +86,20 @@ ANCHOR_PROMPTS = [
 
 # ----------------------------------------------------------------------------------------------- model backend
 
+def spans(lengths, micro: int, max_tokens: int):
+    """Consecutive (start, end) chunks of at most `micro` sequences and at most ~max_tokens padded tokens, so long
+    inputs (e.g. news articles with worked examples in front) are processed in smaller batches."""
+    out, start, longest = [], 0, 0
+    for i, n in enumerate(lengths):
+        if i > start and (i - start >= micro or max(longest, n) * (i - start + 1) > max_tokens):
+            out.append((start, i))
+            start, longest = i, 0
+        longest = max(longest, n)
+    if start < len(lengths):
+        out.append((start, len(lengths)))
+    return out
+
+
 class HFBackend:
     """A Hugging Face chat model with a LoRA adapter that holds everything it learns on the job."""
 
@@ -137,8 +151,8 @@ class HFBackend:
     def generate(self, prompts: list[list[int]], temperature: float, max_new: int, micro: int = 64) -> list[list[int]]:
         self.model.eval()
         outs = []
-        for c in range(0, len(prompts), micro):
-            ids, att, _ = self._pad(prompts[c:c + micro])
+        for c, e in spans([len(p) + max_new for p in prompts], micro, 16384):
+            ids, att, _ = self._pad(prompts[c:e])
             kw = dict(do_sample=True, temperature=temperature, top_k=0, top_p=1.0) if temperature > 0 \
                 else dict(do_sample=False)
             g = self.model.generate(input_ids=ids, attention_mask=att, max_new_tokens=max_new,
@@ -357,8 +371,8 @@ class Learner:
         b.opt.zero_grad(set_to_none=True)
         n_pg = max(len(pg_idx), 1)
         stats = dict(pg=0.0, sft=0.0, kl=0.0)
-        for c in range(0, len(pg_idx), a.micro):
-            ks = pg_idx[c:c + a.micro]
+        for c, e in spans([len(prompts[k]) + len(outs[k]) for k in pg_idx], a.micro, a.max_tokens):
+            ks = pg_idx[c:e]
             lp, m, blp = b.seq_logp([prompts[k] for k in ks], [outs[k] for k in ks], with_base=a.kl > 0)
             seq_mean = (lp * m).sum(1) / m.sum(1).clamp(min=1)
             loss = -(adv[ks] * seq_mean).sum() / n_pg
@@ -371,10 +385,10 @@ class Learner:
             stats["pg"] += float(loss.detach())
         def sft_backward():
             tot = 0.0
-            for c in range(0, len(sft), a.micro):
-                chunk = sft[c:c + a.micro]
+            for c, e in spans([len(p) + len(y) for p, y in sft], a.micro, a.max_tokens):
+                chunk = sft[c:e]
                 lp, m, _ = b.seq_logp([p for p, _ in chunk], [y for _, y in chunk])
-                w = torch.tensor(w_sft[c:c + a.micro])
+                w = torch.tensor(w_sft[c:e])
                 loss = -a.sft_coef * (w * (lp * m).sum(1) / m.sum(1).clamp(min=1)).sum()
                 loss.backward()
                 tot += float(loss.detach())
@@ -455,6 +469,7 @@ def add_common(ap):
                     help="fraction of each problem's attempts made without memory examples in front")
     ap.add_argument("--explore", type=int, default=0, help="extra attempts on problems where all attempts failed (verify)")
     ap.add_argument("--micro", type=int, default=16)
+    ap.add_argument("--max-tokens", type=int, default=3000, help="padded tokens per training micro-batch (memory)")
     ap.add_argument("--eval-n", type=int, default=24)
     ap.add_argument("--eval-level", type=int, default=2)
     ap.add_argument("--threads", type=int, default=4)
