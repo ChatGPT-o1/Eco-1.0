@@ -402,3 +402,18 @@ The 5M hybrid at 20 minutes beats the 10M minGRU at 40 minutes. Its replies stay
 tasty and is a popular dish where you get oatmeal. Would you like to know more about it?", "a simple recipe for
 the week… a fruit salad"), but they still drift ("a first aid kit", "gloves"). The runs aren't perfectly matched:
 the 10M's last round used `--compile` and the demo was a single compiled run. The gap is still large.
+
+How much does the trained hybrid rely on its n-gram parts? We switched each part off at evaluation time, without
+retraining, and measured val loss on 48 windows (24.6k tokens):
+
+| | Val loss |
+|---|---|
+| Full hybrid | 2.66 |
+| Copy head off | 3.01 (+0.35) |
+| N-gram memory off | 3.34 (+0.68) |
+| Both off | 3.82 (+1.15) |
+
+The memory gate is fully open (mean 1.00). The copy head's gates are open 0.45, 0.48 and 0.62 for matches of 1, 2
+and 3 tokens: the longer the match, the more the model trusts it. Switching a part off overstates how much it
+matters, because a model trained without it would have learned to compensate. Runs that retrain without each part
+are still needed. But the trained model clearly routes much of its prediction through the n-gram lookups.
