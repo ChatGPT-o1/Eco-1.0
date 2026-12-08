@@ -292,7 +292,7 @@ A bird is a small bird that sings and sings.
   3/3 recalled from weights alone
 ```
 
-- A single correction takes 8 small updates, about 20 s on a laptop-class CPU.
+- A single correction takes 8 small updates, about 20 s on 4 CPU cores.
 - After those updates, the lesson is in the weights, not just in memory.
 - **v1 leaked the made-up capital into real ones, and the cause was memory, not the weights.** The lookup matched
   "capital of France" to the Veloria lesson on the shared words "what" and "capital", and the small model copied
