@@ -2,7 +2,7 @@
 # Second batch, after run_queue.sh: does trying harder when stuck (--explore) let right/wrong feedback alone
 # bootstrap tasks the model almost never gets right?
 cd "$(dirname "$0")"
-C="--lr 5e-4 --inner-steps 2 --shots 2 --kl 0"
+C="--lr 5e-4"
 while pgrep -f run_queue.sh >/dev/null; do sleep 20; done
 echo "queue2: explore $(date -u +%H:%M)"
 for ex in 12 0; do

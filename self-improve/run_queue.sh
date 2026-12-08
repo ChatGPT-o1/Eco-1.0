@@ -1,7 +1,7 @@
 #!/bin/bash
 # Runs the follow-up experiments one after another (one job at a time: each uses all 4 cores).
 cd "$(dirname "$0")"
-C="--lr 5e-4 --inner-steps 2 --shots 2 --kl 0"
+C="--lr 5e-4"
 PLUG="--tasks examples/my_tasks.py data/news.jsonl data/emotion.jsonl data/sentiment.jsonl"
 while pgrep -f "learner.py stream --out runs/main" >/dev/null; do sleep 20; done
 echo "queue: real $(date -u +%H:%M)"

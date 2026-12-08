@@ -74,7 +74,14 @@ ANCHOR_PROMPTS = [
     "What is the main language spoken in Brazil?", "Give me a simple dinner idea.", "What is electricity?",
     "Name something that is cold.", "What does a teacher do?", "What is a river?", "Write a short apology.",
     "What is the tallest animal?", "What is the color of a banana?", "Why do we sleep?",
-]
+] + [q + " Reply with just the answer." for q in [  # the short-answer style of the tasks, on everyday questions
+    "How many legs does a cat have?", "What color is snow?", "What is the capital of Italy?",
+    "Which is bigger, a mouse or an elephant?", "Is fire hot? Answer yes or no.", "What do birds use to fly?",
+    "What is the first month of the year?", "Who wrote Romeo and Juliet?", "What gas do people breathe in?",
+    "How many wheels does a bicycle have?", "What is the opposite of big?", "What animal says moo?",
+    "What is frozen water called?", "Is a whale a fish or a mammal?", "What fruit is yellow and curved?",
+    "What do you call the star at the centre of our solar system?",
+]]
 
 
 # ----------------------------------------------------------------------------------------------- model backend
@@ -213,9 +220,9 @@ class Memory:
         scored.sort(key=lambda x: -x[0])
         return [(it["q"], it["a"]) for s, it in scored[:k] if s > 0.15]
 
-    def sample(self, n: int, rng: random.Random, families=None, exclude=None):
+    def sample(self, n: int, rng: random.Random, families=None, exclude=None, sources=None):
         pool = [it for it in self.items if (families is None or it["family"] in families)
-                and (exclude is None or it["family"] not in exclude)]
+                and (exclude is None or it["family"] not in exclude) and (sources is None or it["src"] in sources)]
         if not pool:
             return []
         by = defaultdict(list)
@@ -325,18 +332,24 @@ class Learner:
         # ---- build the loss
         adv = (R - R.mean(1, keepdim=True)).view(-1)
         pg_idx = [k for k in range(len(outs)) if adv[k] != 0 and len(outs[k]) > 0]
-        sft = []  # (prompt ids, answer ids)
+        new = []  # (prompt ids, answer ids): what this round teaches
         for q, gold in corrections:
-            sft.append((b.prompt_ids(q, ctx[[p[0] for p in probs].index(q)]), b.answer_ids(gold)))
-            sft.append((b.prompt_ids(q), b.answer_ids(gold)))
+            new.append((b.prompt_ids(q, ctx[[p[0] for p in probs].index(q)]), b.answer_ids(gold)))
+            new.append((b.prompt_ids(q), b.answer_ids(gold)))
         if a.consolidate:  # solved problems of this family, without the worked examples in front
             for it in self.mem.sample(a.consolidate, rng, families={family}):
-                sft.append((b.prompt_ids(it["q"]), b.answer_ids(it["a"])))
-        if a.replay:
-            for it in self.mem.sample(a.replay, rng, exclude={family} | (replay_exclude or set())):
-                sft.append((b.prompt_ids(it["q"]), b.answer_ids(it["a"])))
+                new.append((b.prompt_ids(it["q"]), b.answer_ids(it["a"])))
+        keep = []  # what it must not forget
+        if a.replay:  # only what it actually got right itself (or a user taught it): rehearsing answers to a task it
+            # never learned would spend the update on that task instead of protecting anything
+            for it in self.mem.sample(a.replay, rng, exclude={family} | (replay_exclude or set()),
+                                      sources={"self", "user"}):
+                keep.append((b.prompt_ids(it["q"]), b.answer_ids(it["a"])))
         if self.anchors and a.anchor:
-            sft += rng.sample(self.anchors, min(a.anchor, len(self.anchors)))
+            keep += rng.sample(self.anchors, min(a.anchor, len(self.anchors)))
+        # new lessons and rehearsal each get their own average, so a long rehearsal list cannot drown a lesson
+        sft = new + keep
+        w_sft = [1.0 / max(len(new), 1)] * len(new) + [a.keep_weight / max(len(keep), 1)] * len(keep)
 
         b.opt.zero_grad(set_to_none=True)
         n_pg = max(len(pg_idx), 1)
@@ -353,29 +366,30 @@ class Learner:
                 stats["kl"] += float(kl)
             loss.backward()
             stats["pg"] += float(loss.detach())
-        n_sft = max(len(sft), 1)
-        for c in range(0, len(sft), a.micro):
-            chunk = sft[c:c + a.micro]
-            lp, m, _ = b.seq_logp([p for p, _ in chunk], [y for _, y in chunk])
-            loss = -a.sft_coef * ((lp * m).sum(1) / m.sum(1).clamp(min=1)).sum() / n_sft
-            loss.backward()
-            stats["sft"] += float(loss.detach())
+        def sft_backward():
+            tot = 0.0
+            for c in range(0, len(sft), a.micro):
+                chunk = sft[c:c + a.micro]
+                lp, m, _ = b.seq_logp([p for p, _ in chunk], [y for _, y in chunk])
+                w = torch.tensor(w_sft[c:c + a.micro])
+                loss = -a.sft_coef * (w * (lp * m).sum(1) / m.sum(1).clamp(min=1)).sum()
+                loss.backward()
+                tot += float(loss.detach())
+            return tot
+
+        stats["sft"] = sft_backward()
         params = [p for p in b.model.parameters() if p.requires_grad]
         if pg_idx or sft:
             torch.nn.utils.clip_grad_norm_(params, 1.0)
             b.opt.step()
         for _ in range(a.inner_steps - 1 if sft else 0):  # extra passes over the supervised part only
             b.opt.zero_grad(set_to_none=True)
-            for c in range(0, len(sft), a.micro):
-                chunk = sft[c:c + a.micro]
-                lp, m, _ = b.seq_logp([p for p, _ in chunk], [y for _, y in chunk])
-                loss = -a.sft_coef * ((lp * m).sum(1) / m.sum(1).clamp(min=1)).sum() / n_sft
-                loss.backward()
+            sft_backward()
             torch.nn.utils.clip_grad_norm_(params, 1.0)
             b.opt.step()
         self.cost["train_seqs"] += len(pg_idx) + len(sft)
         return dict(family=family, level=lvl, reward=float(true_R.mean()), self_reward=float(R.mean()),
-                    n_pg=len(pg_idx), n_sft=len(sft), n_corr=len(corrections), **stats)
+                    n_pg=len(pg_idx), n_new=len(new), n_keep=len(keep), n_corr=len(corrections), **stats)
 
     # ------------------------------------------------------------------------------------------- evaluation
     def evaluate(self, families, n: int, level: int, use_memory: bool, seed: int = 12345):
@@ -429,6 +443,7 @@ def add_common(ap):
     ap.add_argument("--consolidate", type=int, default=8, help="memory items of the current task trained without examples")
     ap.add_argument("--replay", type=int, default=16, help="memory items from earlier tasks per update")
     ap.add_argument("--anchor", type=int, default=8, help="everyday prompts with the base model's own answers per update")
+    ap.add_argument("--keep-weight", type=float, default=1.0, help="weight of rehearsal (replay + anchors) vs new lessons")
     ap.add_argument("--inner-steps", type=int, default=3, help="gradient steps per update on the supervised part")
     ap.add_argument("--memory", type=int, default=1, help="1 = put retrieved solved problems in front of questions")
     ap.add_argument("--shots", type=int, default=3)
@@ -489,7 +504,7 @@ def cmd_stream(args):
                 print(f"     {fam} after {u + 1} updates: weights-only acc {100 * cur:.0f}%", flush=True)
             if u % 4 == 0 or u == args.updates - 1:
                 print(f"  {fam} [{fb[fam]}] u{u} lvl {st['level']} reward {st['reward']:.2f} "
-                      f"self {st['self_reward']:.2f} pg {st['n_pg']} sft {st['n_sft']} kl {st['kl']:.3f} "
+                      f"self {st['self_reward']:.2f} pg {st['n_pg']} new {st['n_new']} keep {st['n_keep']} kl {st['kl']:.3f} "
                       f"{(time.time() - t0) / 60:.1f} min", flush=True)
         snapshot(f"after {k + 1}:{fam}", mem_too=(k == len(stream) - 1))
     torch.save(dict(lora=b.state(), memory=L.mem.to_json(), levels=dict(L.level), args=vars(args)),
