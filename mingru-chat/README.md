@@ -334,3 +334,36 @@ Caveats:
 A first attempt used lr 1e-4, temperature 1.0 and no KL penalty, and it failed in every arm. Training reward
 fell from about 0.2 to 0.01–0.02, and accuracy stayed at 12–12.5% after 2,000 attempts while the model piled
 into letter counting.
+
+### Experimental: a hybrid "super" architecture (`hybrid.py`)
+
+This model combines the pieces from the research above that each fix a known weak spot of small recurrent models:
+
+| Piece | What it adds | Source |
+|---|---|---|
+| minGRU blocks | parallel training, fixed-size state while chatting | Feng et al. 2024 |
+| 1 sliding-window attention block per 4 | learned recall of the last `window` tokens, with a capped cache | Jamba, Samba |
+| Engram-style n-gram memory | hashed embeddings of the last 2 and 3 tokens, gated by the hidden state | DeepSeek, arXiv 2601.07372 |
+| n-gram copy head | the token that followed the last occurrence of the last 1–3 tokens, gated | hard-wired induction head; Akyürek et al. 2024 |
+
+`selftest.py` checks that its chat path matches its training path, with a window shorter than the sequence. It
+also checks that the copy head finds the right tokens.
+
+```bash
+python -I train.py --arch hybrid --data data_chat/ --out runs/super-5m --dim 192 --layers 6 --seq-len 512 \
+    --batch 8 --steps 100000 --max-minutes 1 --time-schedule --lr 3e-3 --warmup 10 --bf16 --threads 4
+```
+
+First result: 1 minute of training at 5M parameters, against a plain minGRU of the same size and settings.
+
+| | Plain minGRU (256 × 4) | Hybrid (192 × 6) |
+|---|---|---|
+| Parameters | 4.86M | 4.98M, 1.0M of them in the n-gram memory |
+| Training speed | ~7,000 tok/s | ~6,600 tok/s |
+| Steps in 1 minute | 101 | 96 |
+| Val loss | **5.78** | 5.88 |
+
+After one minute the hybrid is 0.1 behind. That's too short to judge it: neither model can talk yet, and the
+pieces that help recall only matter once there is something worth recalling. It's also narrower (192 vs 256),
+because its memory table takes a fifth of the parameters. The real test is a 40-minute race that adds each piece
+one at a time.

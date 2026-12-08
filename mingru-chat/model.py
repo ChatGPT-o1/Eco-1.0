@@ -30,7 +30,7 @@ import torch.nn.functional as F
 
 @dataclass
 class Config:
-    arch: str = "mingru"      # "mingru" or "kuramoto" (see kuramoto.py)
+    arch: str = "mingru"      # "mingru", "kuramoto" (kuramoto.py) or "hybrid" (hybrid.py)
     vocab_size: int = 8192
     dim: int = 384
     n_layers: int = 6
@@ -38,6 +38,12 @@ class Config:
     mlp_mult: float = 2.0     # MLP hidden size = dim * mlp_mult (SwiGLU, so 3 matrices)
     conv_width: int = 4       # 0 disables the causal conv
     dropout: float = 0.0
+    # hybrid.py only
+    attn_every: int = 4       # every attn_every-th block is sliding-window attention
+    window: int = 256         # attention window (tokens)
+    mem_buckets: int = 16381  # rows per n-gram memory table (0 disables the memory)
+    mem_dim: int = 32         # width of each memory table
+    copy_orders: int = 3      # n-gram copy head looks up the last 1..copy_orders tokens (0 disables it)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -226,6 +232,9 @@ def build(cfg: Config | dict) -> nn.Module:
     if cfg.arch == "kuramoto":
         from kuramoto import KuramotoLM
         return KuramotoLM(cfg)
+    if cfg.arch == "hybrid":
+        from hybrid import HybridLM
+        return HybridLM(cfg)
     return MinGRULM(cfg)
 
 

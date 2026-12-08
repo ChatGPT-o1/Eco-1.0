@@ -100,7 +100,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--data", default="data")
     ap.add_argument("--out", default="runs/small")
-    ap.add_argument("--arch", default="mingru", choices=["mingru", "kuramoto"])
+    ap.add_argument("--arch", default="mingru", choices=["mingru", "kuramoto", "hybrid"])
     ap.add_argument("--preset", default="small", choices=sorted(PRESETS))
     ap.add_argument("--dim", type=int, help="override the preset")
     ap.add_argument("--layers", type=int, help="override the preset")
@@ -174,7 +174,7 @@ def main():
     opt_path = os.path.join(args.out, "optim.pt")
     if os.path.exists(last) and os.path.exists(opt_path):
         ck = torch.load(last, map_location="cpu", weights_only=False)
-        if ck["config"] != cfg.to_dict():
+        if Config(**ck["config"]).to_dict() != cfg.to_dict():
             sys.exit(f"{last} has a different model config; use another --out")
         model.load_state_dict({k: v.float() for k, v in ck["model"].items()}, strict=False)
         if hasattr(model, "head"):

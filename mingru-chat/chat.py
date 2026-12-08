@@ -52,8 +52,11 @@ def main():
         write("\n")
         if args.stats:
             n_out = len(chat.tok.encode(out))
+            arch = chat.model.cfg.arch
+            note = {"mingru": "state size unchanged", "hybrid": "attention cache capped at the window"}.get(
+                arch, "KV cache grows with the conversation")
             print(f"[{n_out} tokens in {dt:.2f}s = {n_out / max(dt, 1e-9):.0f} tok/s; "
-                  f"{chat.tokens_seen} tokens in conversation, state size unchanged]")
+                  f"{chat.tokens_seen} tokens in conversation, {note}]")
 
     if args.say:
         for s in args.say:

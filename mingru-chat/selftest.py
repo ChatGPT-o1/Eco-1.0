@@ -102,6 +102,45 @@ def main():
     print(f"      kuramoto k=256 x 4 layers, mlp 2.5: "
           f"{build(Config(arch='kuramoto', vocab_size=8192, dim=256, n_layers=4, mlp_mult=2.5)).num_params() / 1e6:.2f}M params")
 
+    # Hybrid (hybrid.py): same consistency test with a window shorter than the sequence, so the sliding
+    # window, the memory hashes across chunk boundaries and the copy head's history are all exercised.
+    from hybrid import copy_ids
+    hcfg = Config(arch="hybrid", vocab_size=512, dim=64, n_layers=4, attn_every=2, window=16,
+                  mem_buckets=101, mem_dim=8, copy_orders=3)
+    hm = build(hcfg).eval()
+    with torch.no_grad():
+        for p in hm.parameters():
+            p.add_(torch.randn_like(p) * 0.05)
+        rep = torch.randint(0, 20, (2, T))  # small alphabet, so n-grams repeat and the copy head fires
+        hfull, _ = hm(rep)
+        state, parts = None, []
+        for a, b in [(0, 1), (1, 40), (40, 41), (41, 97)]:
+            lg, state = hm(rep[:, a:b], state)
+            parts.append(lg)
+        hchunk = torch.cat(parts, 1)
+        state, steps = None, []
+        for t in range(T):
+            lg, state = hm(rep[:, t:t + 1], state)
+            steps.append(lg)
+        hstep = torch.cat(steps, 1)
+    ok &= check("hybrid: parallel == chunked with carried state", torch.allclose(hfull, hchunk, atol=1e-4),
+                f"max diff {(hfull - hchunk).abs().max():.2e}")
+    ok &= check("hybrid: parallel == token-by-token", torch.allclose(hfull, hstep, atol=1e-4),
+                f"max diff {(hfull - hstep).abs().max():.2e}")
+    # "7 8 9 5 7 8": at the last 8, the last 1 and 2 tokens ("8", "7 8") were last followed by 9; "5 7 8" is new.
+    ids = copy_ids(torch.tensor([[7, 8, 9, 5, 7, 8]]), [([], [{}, {}, {}])], 3)
+    ok &= check("hybrid: copy head finds what followed the last n tokens", ids[0, -1].tolist() == [9, 9, -1],
+                str(ids[0, -1].tolist()))
+    hm.train()
+    lg, _ = hm(long_idx[:, :1024])
+    l3 = torch.nn.functional.cross_entropy(lg.reshape(-1, 512), long_idx[:, 1:1025].reshape(-1))
+    l3.backward()
+    ok &= check("hybrid: finite loss and gradients", bool(torch.isfinite(l3)) and
+                all(torch.isfinite(p.grad).all() for p in hm.parameters() if p.grad is not None),
+                f"loss {l3.item():.3f}")
+    print(f"      hybrid 192 x 6: "
+          f"{build(Config(arch='hybrid', vocab_size=8192, dim=192, n_layers=6)).num_params() / 1e6:.2f}M params")
+
     for name, p in PRESETS.items():
         n = build(Config(vocab_size=8192, **p)).num_params()
         print(f"      preset {name:6s} {p}: {n / 1e6:.1f}M params")
