@@ -71,7 +71,35 @@ Every run measures three scores:
 
 ## Results
 
-RESULTS_MAIN
+### 1. Twenty new tasks, one after another (interim: 11 of 20 done at 11:20 UTC; the run is still going)
+
+The model learns each task in turn, from attempts and feedback only. After each task it is tested on all 25 tasks
+with held-out questions (16 per task, so one question = 6 points). "before" is the plain base model.
+
+| task | before | right after learning it | at the end (weights only) | at the end (+ memory) |
+|---|---|---|---|---|
+| add | 81 | 94 | 94 | - |
+| reverse | 0 | 0 | 0 | - |
+| vocab | 0 | 69 | 69 | - |
+| parity | 56 | 100 | 100 | - |
+| initials | 0 | 0 | 0 | - |
+| max | 44 | 19 | 0 | - |
+| zorb | 0 | 12 | 0 | - |
+| sort_letters | 0 | 0 | 0 | - |
+| compare | 44 | 50 | 44 | - |
+| no_vowels | 0 | 31 | 19 | - |
+| mul | 50 | 100 | 100 | - |
+| **mean of 11** | **25** | **43** | **39** | **-** |
+
+So far: the mean over the tasks learned goes from 25% to 43% right after learning each one. The things it learns
+are new rules (a made-up vocabulary 0 → 69%) and skills it was weak at (even/odd 56 → 100%, multiplication
+50 → 100%). Most of it is kept (39% now), but similar tasks interfere: the made-up "zorb" rule (a zorb b = 2a+b)
+was lost when it learned multiplication. Letter-level tasks (reverse, initials, sort letters) stay at 0: the model
+reads text in multi-letter chunks. One task got worse: "largest number in a list" (44 → 19 → 0). With worked
+examples from memory in front, its practice score reached ~80%, but that did not carry over to answering
+without them.
+
+RESULTS_MAIN_FINAL
 
 RESULTS_REAL
 
