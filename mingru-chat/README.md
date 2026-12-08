@@ -390,3 +390,15 @@ Continued for 5 more minutes (resumed at lr 2e-3, as with the 10M model), the ga
 
 At 10 minutes, the 5M hybrid is ahead of the 10M minGRU at 20 minutes (3.24). In both seeds it answered "Thanks!"
 with "You're welcome!", but its content still drifts.
+
+After 20 minutes (one more 10-minute round, hybrid only; `runs/demo-hybrid-5m/`):
+
+| | Hybrid 5M, 20 min | minGRU 10M, 20 min | minGRU 10M, 40 min (`demo-10m`) | minGRU 4.9M, 21 min (`demo-tiny`) |
+|---|---|---|---|---|
+| Val loss | **2.62** | 3.24 | 2.64 | 2.74 |
+| Val loss (assistant tokens), perplexity | **2.97, 19.5** | 3.75, 42.6 | 3.03, 20.7 | 3.21, 24.7 |
+
+The 5M hybrid at 20 minutes beats the 10M minGRU at 40 minutes. Its replies stay closer to the topic ("A classic
+tasty and is a popular dish where you get oatmeal. Would you like to know more about it?", "a simple recipe for
+the week… a fruit salad"), but they still drift ("a first aid kit", "gloves"). The runs aren't perfectly matched:
+the 10M's last round used `--compile` and the demo was a single compiled run. The gap is still large.
