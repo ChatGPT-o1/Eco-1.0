@@ -268,6 +268,25 @@ class Learner:
         self.cost["attempts"] += len(outs)
         self.cost["gen_tokens"] += sum(map(len, outs))
 
+        # ---- try harder when stuck: with right/wrong feedback, a problem where all G attempts failed gives no
+        # learning signal. Sample `explore` more attempts for it; if one succeeds, swap it into the group so the
+        # policy gradient has a success to move towards (best-of-K exploration, as in rejection-sampling fine-tuning).
+        if getattr(a, "explore", 0) and feedback == "verify":
+            stuck = [i for i, (q, gold) in enumerate(probs)
+                     if not any(T.check(family, t, gold) for t in texts[i * a.group:(i + 1) * a.group])]
+            if stuck:
+                extra = b.generate([prompts[i * a.group] for i in stuck for _ in range(a.explore)],
+                                   a.temperature, a.max_new)
+                self.cost["attempts"] += len(extra)
+                self.cost["gen_tokens"] += sum(map(len, extra))
+                for j, i in enumerate(stuck):
+                    for o in extra[j * a.explore:(j + 1) * a.explore]:
+                        t = b.decode(o)
+                        if T.check(family, t, probs[i][1]):
+                            outs[i * a.group], texts[i * a.group] = o, t
+                            self.cost["explore_rescues"] += 1
+                            break
+
         # ---- feedback -> rewards
         R = torch.zeros(a.problems, a.group)
         true_R = torch.zeros(a.problems, a.group)
@@ -414,6 +433,7 @@ def add_common(ap):
     ap.add_argument("--memory", type=int, default=1, help="1 = put retrieved solved problems in front of questions")
     ap.add_argument("--shots", type=int, default=3)
     ap.add_argument("--vote-threshold", type=float, default=0.5)
+    ap.add_argument("--explore", type=int, default=0, help="extra attempts on problems where all attempts failed (verify)")
     ap.add_argument("--micro", type=int, default=16)
     ap.add_argument("--eval-n", type=int, default=24)
     ap.add_argument("--eval-level", type=int, default=2)

@@ -1,0 +1,21 @@
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 2739.76it/s]
+== start (0.1 min, drift 0.000) weights-only: vocab:0 parity:62 reverse:0
+  vocab [reveal] u0 lvl 1 reward 0.00 self 0.00 pg 0 sft 48 kl 0.000 0.6 min
+/home/user/Eco-1.0/self-improve/learner.py:334: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  stats["kl"] += float(kl)
+     vocab after 4 updates: weights-only acc 12%
+  vocab [reveal] u4 lvl 1 reward 0.08 self 0.08 pg 12 sft 42 kl 3.273 3.5 min
+     vocab after 8 updates: weights-only acc 69%
+  vocab [reveal] u8 lvl 1 reward 1.00 self 1.00 pg 0 sft 16 kl 0.000 5.5 min
+     vocab after 12 updates: weights-only acc 69%
+  vocab [reveal] u11 lvl 2 reward 0.38 self 0.38 pg 0 sft 36 kl 0.000 6.6 min
+== after 1:vocab (6.6 min, drift -0.052) weights-only: vocab:69 parity:44 reverse:0
+  parity [verify] u0 lvl 1 reward 0.14 self 0.14 pg 24 sft 32 kl 4.936 7.1 min
+     parity after 4 updates: weights-only acc 38%
+  parity [verify] u4 lvl 1 reward 0.42 self 0.42 pg 28 sft 32 kl 0.158 9.9 min
+     parity after 8 updates: weights-only acc 44%
+  parity [verify] u8 lvl 1 reward 0.75 self 0.75 pg 20 sft 32 kl 0.389 12.1 min
+     parity after 12 updates: weights-only acc 62%
+  parity [verify] u11 lvl 1 reward 0.61 self 0.61 pg 20 sft 32 kl 0.386 13.8 min
+== after 2:parity (13.8 min, drift -0.051) weights-only: vocab:100 parity:62 reverse:0
