@@ -1,0 +1,127 @@
+"""Teach the model yourself: ask it anything, correct it, and it learns on the spot.
+
+  python -I teach.py --learner runs/main/learner.pt          # start from what it learned overnight
+  python -I teach.py                                         # or from the plain base model
+
+Commands while chatting:
+  <question>             ask; it answers using its weights plus the most similar things it already learned
+  /no <right answer>     its last answer was wrong; it stores the correction and updates its weights now
+  /yes                   its last answer was right; it reinforces it
+  /teach <q> = <a>       teach a fact or rule directly
+  /forget-test           re-ask everything you taught, without memory (shows what reached the weights)
+  /save <path>           save weights + memory
+  /quit
+
+Each correction is one small LoRA update: the correction itself, the same question with retrieved examples, a few
+replayed older lessons and a few of the base model's own everyday answers (so it doesn't forget how to talk).
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import random
+import sys
+import types
+
+import torch
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from learner import HFBackend, Learner, Memory  # noqa: E402
+
+
+def learn_pairs(L: Learner, pairs: list[tuple[str, str]], steps: int = 4):
+    """Online supervised update on taught (question, answer) pairs, with replay and anchors."""
+    b, a, rng = L.b, L.a, L.rng
+    batch = []
+    for q, ans in pairs:
+        L.mem.add("taught", q, ans, "user")
+        batch += [(b.prompt_ids(q), b.answer_ids(ans)), (b.prompt_ids(q, L.shots(q)), b.answer_ids(ans))]
+    for it in L.mem.sample(8, rng, exclude=set()):
+        batch.append((b.prompt_ids(it["q"]), b.answer_ids(it["a"])))
+    if L.anchors:
+        batch += rng.sample(L.anchors, min(8, len(L.anchors)))
+    params = [p for p in b.model.parameters() if p.requires_grad]
+    for _ in range(steps):
+        b.opt.zero_grad(set_to_none=True)
+        lp, m, _ = b.seq_logp([p for p, _ in batch], [y for _, y in batch])
+        loss = -((lp * m).sum(1) / m.sum(1).clamp(min=1)).mean()
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(params, 1.0)
+        b.opt.step()
+
+
+def answer(L: Learner, q: str, use_memory=True) -> str:
+    shots = L.mem.retrieve(q, L.a.shots, random.Random(0), exclude_q=None) if use_memory else []
+    out = L.b.generate([L.b.prompt_ids(q, shots)], 0.0, 64)[0]
+    return L.b.decode(out).strip()
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--learner", help="learner.pt from learner.py (omit to start from the base model)")
+    ap.add_argument("--model", default="HuggingFaceTB/SmolLM2-135M-Instruct")
+    ap.add_argument("--script", help="run commands from a text file (one per line) instead of the keyboard")
+    args = ap.parse_args()
+    saved = torch.load(args.learner, weights_only=False) if args.learner else None
+    cfg = dict(saved["args"]) if saved else {}
+    cfg.update(seed=0, anchor=8, shots=3, memory=1)
+    model = cfg.get("model", args.model)
+    b = HFBackend(model, cfg.get("lora_r", 16), cfg.get("lr", 3e-4), threads=4)
+    L = Learner(b, types.SimpleNamespace(**cfg))
+    if saved:
+        b.load_state(saved["lora"])
+        L.mem = Memory.from_json(saved["memory"])
+    print(f"model {model}; {len(L.mem.items)} things in memory. Type a question, or /help.")
+    taught, last_q, last_a = [], None, None
+    lines = open(args.script).read().splitlines() if args.script else None
+    while True:
+        if lines is not None:
+            if not lines:
+                break
+            line = lines.pop(0)
+            print(f"> {line}")
+        else:
+            try:
+                line = input("> ").strip()
+            except EOFError:
+                break
+        if not line:
+            continue
+        if line in ("/quit", "/exit"):
+            break
+        if line == "/help":
+            print(__doc__)
+        elif line.startswith("/no ") and last_q:
+            right = line[4:].strip()
+            learn_pairs(L, [(last_q, right)])
+            taught.append((last_q, right))
+            print(f"(learned) now: {answer(L, last_q, use_memory=False)!r} without memory, "
+                  f"{answer(L, last_q)!r} with memory")
+        elif line == "/yes" and last_q:
+            learn_pairs(L, [(last_q, last_a)], steps=2)
+            taught.append((last_q, last_a))
+            print("(reinforced)")
+        elif line.startswith("/teach ") and "=" in line:
+            q, a = [x.strip() for x in line[7:].split("=", 1)]
+            learn_pairs(L, [(q, a)])
+            taught.append((q, a))
+            print(f"(learned) {q!r} -> {answer(L, q, use_memory=False)!r} from weights alone")
+        elif line == "/forget-test":
+            ok = 0
+            for q, a in taught:
+                got = answer(L, q, use_memory=False)
+                ok += a.lower() in got.lower()
+                print(f"  {q!r}: {got!r} (taught {a!r})")
+            print(f"  {ok}/{len(taught)} recalled from weights alone")
+        elif line.startswith("/save "):
+            path = line[6:].strip()
+            torch.save(dict(lora=b.state(), memory=L.mem.to_json(), levels={}, args=cfg), path)
+            print(f"saved to {path}")
+        else:
+            last_q, last_a = line, answer(L, line)
+            print(last_a)
+
+
+if __name__ == "__main__":
+    main()
