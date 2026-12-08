@@ -210,7 +210,36 @@ What this shows:
 - **General ability kept drifting slowly.** Drift went from 0.25 to 0.37 nats per token.
 
 
-RESULTS_L2L
+### 3. Does experience make it learn faster? (learning to learn)
+
+Each of four tasks it never practised is learned from scratch twice, with the same settings and the same 8 updates:
+
+- once starting from the plain base model;
+- once starting from the learner after the 20-task run (its weights and its memory).
+
+The tasks are remainders, sum of a list, shifting letters, and made-up country capitals. The test uses 24
+held-out questions per task (one question ≈ 4 points).
+
+| new task (never seen before) | plain base model: 0 → 4 → 8 updates | after the 20 tasks: 0 → 4 → 8 updates |
+|---|---|---|
+| mod | 21 → 0 → 12 | 8 → 21 → 21 |
+| sum_list | 0 → 0 → 12 | 8 → 0 → 0 |
+| shift | 0 → 0 → 0 | 0 → 0 → 0 |
+| facts | 0 → 21 → 50 | 0 → 50 → 50 |
+| **mean over the curve** | **10** | **13** |
+
+The answer is: only a little, and not reliably.
+
+- The experienced learner picked up the made-up capitals twice as fast (50% after 4 updates vs 21%).
+- On remainders it ended higher.
+- On sums it ended lower.
+- Letter shifting stayed at 0 for both.
+
+Averaged over the learning curves, it is 13 vs 10: a small edge, inside the noise of 24 questions. Experience on 20
+narrow tasks mostly taught it the answer formats, not faster learning in general. Making learning itself improve
+with experience is the open part of the SSI idea. It probably needs far more varied experience than 20 toy tasks,
+or meta-learning (training the update rule itself, as SEAL does).
+
 
 ### 4. Teaching it directly (`teach.py`)
 

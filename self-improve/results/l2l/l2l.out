@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 3354.34it/s]
+/home/user/Eco-1.0/self-improve/learner.py:383: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  stats["kl"] += float(kl)
+mod           fresh       21 0 12
+mod           experienced 8 21 21
+sum_list      fresh       0 0 12
+sum_list      experienced 8 0 0
+shift         fresh       0 0 0
+shift         experienced 0 0 0
+facts         fresh       0 21 50
+facts         experienced 0 50 50
+{"mod": {"fresh": [0.20833333333333334, 0.0, 0.125], "experienced": [0.08333333333333333, 0.20833333333333334, 0.20833333333333334]}, "sum_list": {"fresh": [0.0, 0.0, 0.125], "experienced": [0.08333333333333333, 0.0, 0.0]}, "shift": {"fresh": [0.0, 0.0, 0.0], "experienced": [0.0, 0.0, 0.0]}, "facts": {"fresh": [0.0, 0.20833333333333334, 0.5], "experienced": [0.0, 0.5, 0.5]}}

@@ -1,0 +1,8 @@
+{"family": "mod", "who": "fresh", "curve": [0.20833333333333334, 0.0, 0.125], "cost": {"attempts": 512, "gen_tokens": 14424, "train_seqs": 304}}
+{"family": "mod", "who": "experienced", "curve": [0.08333333333333333, 0.20833333333333334, 0.20833333333333334], "cost": {"attempts": 512, "gen_tokens": 5533, "train_seqs": 308}}
+{"family": "sum_list", "who": "fresh", "curve": [0.0, 0.0, 0.125], "cost": {"attempts": 512, "gen_tokens": 10615, "train_seqs": 356}}
+{"family": "sum_list", "who": "experienced", "curve": [0.08333333333333333, 0.0, 0.0], "cost": {"attempts": 512, "gen_tokens": 4951, "train_seqs": 352}}
+{"family": "shift", "who": "fresh", "curve": [0.0, 0.0, 0.0], "cost": {"attempts": 512, "gen_tokens": 2764, "train_seqs": 384}}
+{"family": "shift", "who": "experienced", "curve": [0.0, 0.0, 0.0], "cost": {"attempts": 512, "gen_tokens": 1555, "train_seqs": 550}}
+{"family": "facts", "who": "fresh", "curve": [0.0, 0.20833333333333334, 0.5], "cost": {"attempts": 512, "gen_tokens": 2895, "train_seqs": 374}}
+{"family": "facts", "who": "experienced", "curve": [0.0, 0.5, 0.5], "cost": {"attempts": 512, "gen_tokens": 2451, "train_seqs": 402}}
