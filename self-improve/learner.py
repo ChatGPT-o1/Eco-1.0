@@ -419,6 +419,7 @@ def add_common(ap):
     ap.add_argument("--eval-level", type=int, default=2)
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--tasks", nargs="*", default=[], help="plug-in task files (.jsonl datasets or .py environments)")
 
 
 def cmd_stream(args):
@@ -427,6 +428,12 @@ def cmd_stream(args):
     torch.manual_seed(args.seed)
     b = HFBackend(args.model, args.lora_r, args.lr, args.threads)
     L = Learner(b, args)
+    if args.start:  # keep learning from where an earlier run stopped
+        st = torch.load(args.start, weights_only=False)
+        b.load_state(st["lora"])
+        L.mem = Memory.from_json(st["memory"])
+        for f, v in st.get("levels", {}).items():
+            L.level[f] = v
     fb = dict(T.DEFAULT_FEEDBACK)
     for spec in args.feedback or []:
         f, mode = spec.split("=")
@@ -554,6 +561,7 @@ def main():
     s.add_argument("--feedback", nargs="*", help="override feedback mode, e.g. add=none")
     s.add_argument("--updates", type=int, default=12, help="updates per family")
     s.add_argument("--eval-every", type=int, default=0, help="also evaluate the current family every N updates")
+    s.add_argument("--start", help="learner.pt to continue from (default: the plain base model)")
     l2 = sub.add_parser("l2l")
     add_common(l2)
     l2.add_argument("--experienced", required=True, help="learner.pt from a stream run")
@@ -566,6 +574,8 @@ def main():
     pr.add_argument("--families", nargs="+", required=True)
     pr.add_argument("--updates", type=int, default=40)
     args = ap.parse_args()
+    for path in args.tasks:
+        print(f"plugged in {T.load(path)} from {path}", flush=True)
     {"stream": cmd_stream, "l2l": cmd_l2l, "practice": cmd_practice}[args.cmd](args)
 
 

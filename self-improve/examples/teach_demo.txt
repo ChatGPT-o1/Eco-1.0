@@ -1,0 +1,9 @@
+What is the capital of Veloria?
+/no Tamsk
+/teach Who is the captain of the starship Halcyon? = Captain Mira Osei
+/teach What is a blorp? = A blorp is a small blue bird that sings at night.
+What is the capital of Veloria?
+Who commands the starship Halcyon?
+What does a blorp do at night?
+What is the capital of France?
+/forget-test

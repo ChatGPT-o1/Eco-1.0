@@ -9,11 +9,14 @@ Commands while chatting:
   /yes                   its last answer was right; it reinforces it
   /teach <q> = <a>       teach a fact or rule directly
   /forget-test           re-ask everything you taught, without memory (shows what reached the weights)
+  /sleep                 replay everything taught so far into the weights (consolidation)
   /save <path>           save weights + memory
   /quit
 
-Each correction is one small LoRA update: the correction itself, the same question with retrieved examples, a few
-replayed older lessons and a few of the base model's own everyday answers (so it doesn't forget how to talk).
+Each correction is a small LoRA update (repeated until the weights alone give the taught answer, up to 24 steps): the
+correction itself, the same question with retrieved examples, a few replayed older lessons and a few of the base
+model's own everyday answers (so it doesn't forget how to talk). Memory makes a lesson usable at once, even for
+reworded questions; the weight update makes it stick without memory.
 """
 
 from __future__ import annotations
@@ -30,25 +33,48 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from learner import HFBackend, Learner, Memory  # noqa: E402
 
 
-def learn_pairs(L: Learner, pairs: list[tuple[str, str]], steps: int = 4):
-    """Online supervised update on taught (question, answer) pairs, with replay and anchors."""
-    b, a, rng = L.b, L.a, L.rng
+def recalled(L: Learner, q: str, a: str) -> bool:
+    return _n(a) in _n(answer(L, q, use_memory=False))
+
+
+def _n(s: str) -> str:
+    return " ".join(s.lower().replace(".", " ").replace(",", " ").split())
+
+
+def learn_pairs(L: Learner, pairs: list[tuple[str, str]], max_steps: int = 24, check_every: int = 4) -> int:
+    """Online supervised update on taught (question, answer) pairs, with replay and anchors. Keeps stepping until
+    the weights alone reproduce every taught answer (checked every few steps), up to max_steps. Returns steps."""
+    b, rng = L.b, L.rng
     batch = []
     for q, ans in pairs:
         L.mem.add("taught", q, ans, "user")
-        batch += [(b.prompt_ids(q), b.answer_ids(ans)), (b.prompt_ids(q, L.shots(q)), b.answer_ids(ans))]
+        for _ in range(3):  # the new lesson weighs more than the replayed ones
+            batch += [(b.prompt_ids(q), b.answer_ids(ans)), (b.prompt_ids(q, L.shots(q)), b.answer_ids(ans))]
     for it in L.mem.sample(8, rng, exclude=set()):
         batch.append((b.prompt_ids(it["q"]), b.answer_ids(it["a"])))
     if L.anchors:
         batch += rng.sample(L.anchors, min(8, len(L.anchors)))
     params = [p for p in b.model.parameters() if p.requires_grad]
-    for _ in range(steps):
+    for step in range(max_steps):
         b.opt.zero_grad(set_to_none=True)
         lp, m, _ = b.seq_logp([p for p, _ in batch], [y for _, y in batch])
         loss = -((lp * m).sum(1) / m.sum(1).clamp(min=1)).mean()
         loss.backward()
         torch.nn.utils.clip_grad_norm_(params, 1.0)
         b.opt.step()
+        if (step + 1) % check_every == 0 and all(recalled(L, q, a) for q, a in pairs):
+            break
+    return step + 1
+
+
+def sleep(L: Learner, rounds: int = 3) -> int:
+    """Consolidate everything taught so far into the weights (offline replay, like sleep)."""
+    taught = [(it["q"], it["a"]) for it in L.mem.items if it["family"] == "taught"]
+    steps = 0
+    for _ in range(rounds):
+        for c in range(0, len(taught), 4):
+            steps += learn_pairs(L, taught[c:c + 4], max_steps=8)
+    return steps
 
 
 def answer(L: Learner, q: str, use_memory=True) -> str:
@@ -94,26 +120,28 @@ def main():
             print(__doc__)
         elif line.startswith("/no ") and last_q:
             right = line[4:].strip()
-            learn_pairs(L, [(last_q, right)])
+            n = learn_pairs(L, [(last_q, right)])
             taught.append((last_q, right))
-            print(f"(learned) now: {answer(L, last_q, use_memory=False)!r} without memory, "
+            print(f"(learned in {n} steps) now: {answer(L, last_q, use_memory=False)!r} without memory, "
                   f"{answer(L, last_q)!r} with memory")
         elif line == "/yes" and last_q:
-            learn_pairs(L, [(last_q, last_a)], steps=2)
+            learn_pairs(L, [(last_q, last_a)], max_steps=2)
             taught.append((last_q, last_a))
             print("(reinforced)")
         elif line.startswith("/teach ") and "=" in line:
             q, a = [x.strip() for x in line[7:].split("=", 1)]
-            learn_pairs(L, [(q, a)])
+            n = learn_pairs(L, [(q, a)])
             taught.append((q, a))
-            print(f"(learned) {q!r} -> {answer(L, q, use_memory=False)!r} from weights alone")
+            print(f"(learned in {n} steps) {q!r} -> {answer(L, q, use_memory=False)!r} from weights alone")
         elif line == "/forget-test":
             ok = 0
             for q, a in taught:
                 got = answer(L, q, use_memory=False)
-                ok += a.lower() in got.lower()
+                ok += _n(a) in _n(got)
                 print(f"  {q!r}: {got!r} (taught {a!r})")
             print(f"  {ok}/{len(taught)} recalled from weights alone")
+        elif line == "/sleep":
+            print(f"(slept: {sleep(L)} consolidation steps over {len(taught)} lessons)")
         elif line.startswith("/save "):
             path = line[6:].strip()
             torch.save(dict(lora=b.state(), memory=L.mem.to_json(), levels={}, args=cfg), path)
