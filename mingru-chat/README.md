@@ -379,3 +379,14 @@ After 5 minutes (fresh runs, same settings, `--warmup 20`) the hybrid is clearly
 It is ahead by 0.23 despite 11% fewer steps, and it is ahead at every evaluation from step 100 onward. In
 conversation both models still keep the format and drift in content. We don't yet know which piece gives the gain;
 that needs runs with one piece removed at a time.
+
+Continued for 5 more minutes (resumed at lr 2e-3, as with the 10M model), the gap grew:
+
+| After 10 minutes | Plain minGRU 5M | Hybrid 5M | Plain minGRU 10M (from above) |
+|---|---|---|---|
+| Steps | 873 | 807 | 503 |
+| Val loss | 3.48 | **3.14** | 3.90 |
+| Val loss (assistant tokens) | 4.03 | **3.59** | 4.52 |
+
+At 10 minutes, the 5M hybrid is ahead of the 10M minGRU at 20 minutes (3.24). In both seeds it answered "Thanks!"
+with "You're welcome!", but its content still drifts.
