@@ -367,3 +367,15 @@ After one minute the hybrid is 0.1 behind. That's too short to judge it: neither
 pieces that help recall only matter once there is something worth recalling. It's also narrower (192 vs 256),
 because its memory table takes a fifth of the parameters. The real test is a 40-minute race that adds each piece
 one at a time.
+
+After 5 minutes (fresh runs, same settings, `--warmup 20`) the hybrid is clearly ahead:
+
+| After 5 minutes | Plain minGRU 5M | Hybrid 5M | Plain minGRU 10M (from above) |
+|---|---|---|---|
+| Steps | 452 | 404 | 251 |
+| Val loss | 3.98 | **3.75** | 4.55 |
+| Val loss (assistant tokens) | 4.59 | **4.30** | 5.18 |
+
+It is ahead by 0.23 despite 11% fewer steps, and it is ahead at every evaluation from step 100 onward. In
+conversation both models still keep the format and drift in content. We don't yet know which piece gives the gain;
+that needs runs with one piece removed at a time.
