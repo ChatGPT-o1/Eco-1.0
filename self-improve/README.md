@@ -40,6 +40,23 @@ All numbers are on held-out questions the model never practised.
   parameters can hold.
 - **General ability drifts slowly.** 0.37 extra nats per token on its own everyday answers after 25 tasks.
 
+## Try it
+
+```bash
+cd self-improve && pip install -r requirements.txt   # tested with torch 2.15 (CPU), transformers 5.27, peft 0.22
+
+# talk to it and teach it (starts from the learner after all runs below; downloads the 135M base model once)
+python teach.py --learner results/real/learner.pt
+
+# watch it learn two new tasks from scratch: addition (graded) and a made-up vocabulary (corrected)
+python learner.py stream --families add vocab --until 0.8 --updates 12 --out runs/try
+
+# plug in a real dataset and learn it from right/wrong only
+python fetch_real.py && python learner.py stream --tasks data/news.jsonl --families news --until 0.8 --out runs/news
+```
+
+On 4 CPU cores, one learning update takes 30–45 s and teaching one fact about 20 s.
+
 ## What "self-improve on anything" means here
 
 The learner improves at a task when the task gives some feedback, of one of three kinds:
@@ -376,6 +393,7 @@ questions, from the weights alone.
 | `summarize.py` | turns a run log into the tables above |
 | `run_queue.sh` | the follow-up experiments, in order |
 | `examples/` | an example plug-in environment and the teaching demo script |
+| `requirements.txt` | the Python packages |
 | `results/` | logs of the runs in this README; `results/main/learner.pt` and `results/real/learner.pt` are the learner after the 20 tasks and after the real data (LoRA weights in fp16 + memory): `python teach.py --learner results/real/learner.pt` |
 
 ## Sources
