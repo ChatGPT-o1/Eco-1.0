@@ -257,7 +257,50 @@ real-data run. It is a scripted session:
 4. It asks unrelated questions to check that nothing else changed.
 5. It re-asks everything with memory switched off.
 
-TEACH_RESULTS
+Results of the demo, run three times while fixing what went wrong (full transcripts in `results/teach/`):
+
+| | v1 (first version) | v2 (+ rehearse similar everyday questions) | v3 (+ rare-word memory lookup) |
+|---|---|---|---|
+| taught facts recalled from the weights alone, memory off | 3/3 | 3/3 | 3/3 |
+| reworded questions ("Who commands the starship Halcyon?") | right | right | right |
+| "What is the capital of France?" (Paris before teaching) | **Tamsk** | **Tamsk** | Paris |
+| "What is the capital of Japan?" | - | **Tamsk** | Tokyo |
+| France / Japan from the weights alone | - | - | Paris / Tokyo |
+
+The v3 transcript, which started from the learner after the real-data run:
+
+```
+> What is the capital of Veloria?
+The capital of Veloria is the city of Vashpity.
+> /no Tamsk
+(learned in 8 steps) now: 'Tamsk' without memory, 'Tamsk' with memory
+> /teach Who is the captain of the starship Halcyon? = Captain Mira Osei
+(learned in 8 steps) 'Who is the captain of the starship Halcyon?' -> 'Captain Mira Osei' from weights alone
+> /teach What is a blorp? = A blorp is a small blue bird that sings at night.
+(learned in 8 steps) 'What is a blorp?' -> 'A blorp is a small blue bird that sings at night.' from weights alone
+> Who commands the starship Halcyon?
+Captain Mira Osei
+> What does a blorp do at night?
+A blorp is a small blue bird that sings at night.
+> What is the capital of France?
+The capital of France is Paris.
+> /plain What is the capital of Japan?
+The capital of Japan is Tokyo.   (weights only, no memory)
+> What is a bird?
+A bird is a small bird that sings and sings.
+> /forget-test
+  3/3 recalled from weights alone
+```
+
+- A single correction takes 8 small updates, about 20 s on a laptop-class CPU.
+- After those updates, the lesson is in the weights, not just in memory.
+- **v1 leaked the made-up capital into real ones, and the cause was memory, not the weights.** The lookup matched
+  "capital of France" to the Veloria lesson on the shared words "what" and "capital", and the small model copied
+  the example in front of it.
+  - Weighting rare words (names) more fixed it.
+  - So did rehearsing the base model's answers to similar everyday questions with each lesson.
+- **A trace remains.** "What is a bird?" now gets a bird that "sings and sings", an echo of the blorp lesson.
+  Keeping an edit local is an open problem in knowledge editing too.
 
 RESULTS_LABELFREE
 

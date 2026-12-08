@@ -1,0 +1,23 @@
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 239/272 [00:00<00:00, 2375.23it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 2325.47it/s]
+model HuggingFaceTB/SmolLM2-135M-Instruct; 3367 things in memory. Type a question, or /help.
+> What is the capital of Veloria?
+The capital of Velio is "VLA"
+> /no Tamsk
+(learned in 8 steps) now: 'Tamsk' without memory, 'Tamsk' with memory
+> /teach Who is the captain of the starship Halcyon? = Captain Mira Osei
+(learned in 8 steps) 'Who is the captain of the starship Halcyon?' -> 'Captain Mira Osei' from weights alone
+> /teach What is a blorp? = A blorp is a small blue bird that sings at night.
+(learned in 8 steps) 'What is a blorp?' -> 'A blorp is a small blue bird that sings at night.' from weights alone
+> What is the capital of Veloria?
+Tamsk
+> Who commands the starship Halcyon?
+Captain Mira Osei
+> What does a blorp do at night?
+A blorp is a small blue bird that sings at night.
+> What is the capital of France?
+Tamsk
+> /forget-test
+  'What is the capital of Veloria?': 'Tamsk' (taught 'Tamsk')
+  'Who is the captain of the starship Halcyon?': 'Captain Mira Osei' (taught 'Captain Mira Osei')
+  'What is a blorp?': 'A blorp is a small blue bird that sings at night.' (taught 'A blorp is a small blue bird that sings at night.')
+  3/3 recalled from weights alone
