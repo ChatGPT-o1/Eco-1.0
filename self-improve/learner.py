@@ -208,10 +208,13 @@ def bag(text: str) -> set[str]:
 class Memory:
     """Solved problems, retrieved by word overlap with the new question (no task labels needed)."""
 
-    def __init__(self, cap_per_family: int = 300):
+    def __init__(self, cap_per_family: int = 300, idf: bool = False, min_score: float = 0.15):
         self.items: list[dict] = []
         self.cap = cap_per_family
         self.count = Counter()
+        # idf=True weighs rare words (names, made-up words) more than common ones, so "capital of France" does not
+        # match a lesson about "capital of Veloria" just because they share "capital"
+        self.idf, self.min_score = idf, min_score
 
     def add(self, family: str, question: str, answer: str, source: str):
         if self.count[family] >= self.cap:  # reservoir-ish: overwrite a random entry of the same family
@@ -225,14 +228,19 @@ class Memory:
         if not self.items or k <= 0:
             return []
         b = bag(question)
+        if self.idf:
+            n = len(self.items) + 1
+            df = Counter(w for it in self.items for w in it["bag"])
+            wt = lambda ws: sum(math.log((n + 1) / (df[w] + 1)) + 0.1 for w in ws)  # noqa: E731
+        else:
+            wt = len
         scored = []
         for it in self.items:
             if it["q"] == exclude_q:
                 continue
-            u = len(b | it["bag"]) or 1
-            scored.append((len(b & it["bag"]) / u + 1e-3 * rng.random(), it))
+            scored.append((wt(b & it["bag"]) / (wt(b | it["bag"]) or 1) + 1e-3 * rng.random(), it))
         scored.sort(key=lambda x: -x[0])
-        return [(it["q"], it["a"]) for s, it in scored[:k] if s > 0.15]
+        return [(it["q"], it["a"]) for s, it in scored[:k] if s > self.min_score]
 
     def sample(self, n: int, rng: random.Random, families=None, exclude=None, sources=None):
         pool = [it for it in self.items if (families is None or it["family"] in families)

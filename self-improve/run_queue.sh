@@ -3,11 +3,14 @@
 cd "$(dirname "$0")"
 C="--lr 5e-4"
 PLUG="--tasks examples/my_tasks.py data/news.jsonl data/emotion.jsonl data/sentiment.jsonl"
-while pgrep -f "teach.py" >/dev/null; do sleep 10; done
-echo "queue: l2l $(date -u +%H:%M)"
-# learning to learn: never-seen tasks, from the plain model vs from the experienced one
-python3 learner.py l2l --experienced runs/main/learner.pt --out runs/l2l \
-  --families mod sum_list shift facts --updates 8 --eval-every 4 --eval-n 24 $C > runs/l2l.out 2>&1
+while pgrep -f "teach.py|learner.py l2l" >/dev/null; do sleep 10; done
+[ -f runs/l2l/l2l.jsonl ] && [ $(wc -l < runs/l2l/l2l.jsonl) -ge 8 ] || {
+  echo "queue: l2l $(date -u +%H:%M)"
+  # learning to learn: never-seen tasks, from the plain model vs from the experienced one
+  python3 learner.py l2l --experienced runs/main/learner.pt --out runs/l2l \
+    --families mod sum_list shift facts --updates 8 --eval-every 4 --eval-n 24 $C > runs/l2l.out 2>&1; }
+echo "queue: teach $(date -u +%H:%M)"
+python3 teach.py --learner runs/real/learner.pt --script examples/teach_demo.txt > runs/teach_demo3.out 2>&1
 echo "queue: ablations $(date -u +%H:%M)"
 # what each part does, on a short stream of 5 tasks; "plain" also makes half the attempts without memory examples
 for v in full plain nomemory noreplay; do

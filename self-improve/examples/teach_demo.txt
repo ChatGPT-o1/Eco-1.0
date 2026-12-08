@@ -7,5 +7,7 @@ Who commands the starship Halcyon?
 What does a blorp do at night?
 What is the capital of France?
 What is the capital of Japan?
+/plain What is the capital of France?
+/plain What is the capital of Japan?
 What is a bird?
 /forget-test

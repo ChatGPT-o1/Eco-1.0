@@ -10,6 +10,7 @@ Commands while chatting:
   /teach <q> = <a>       teach a fact or rule directly
   /forget-test           re-ask everything you taught, without memory (shows what reached the weights)
   /sleep                 replay everything taught so far into the weights (consolidation)
+  /plain <question>      answer from the weights alone, without memory
   /save <path>           save weights + memory
   /quit
 
@@ -131,9 +132,11 @@ def main():
     b = HFBackend(model, cfg.get("lora_r", 16), cfg.get("lr", 3e-4), threads=4)
     L = Learner(b, types.SimpleNamespace(**cfg))
     L.neighbours = neighbour_answers(b)
+    L.mem.idf, L.mem.min_score = True, 0.45  # recall a lesson only for questions that are really about it
     if saved:
         b.load_state(saved["lora"])
         L.mem = Memory.from_json(saved["memory"])
+        L.mem.idf, L.mem.min_score = True, 0.45
     print(f"model {model}; {len(L.mem.items)} things in memory. Type a question, or /help.")
     taught, last_q, last_a = [], None, None
     lines = open(args.script).read().splitlines() if args.script else None
@@ -176,6 +179,8 @@ def main():
                 ok += _n(a) in _n(got)
                 print(f"  {q!r}: {got!r} (taught {a!r})")
             print(f"  {ok}/{len(taught)} recalled from weights alone")
+        elif line.startswith("/plain "):
+            print(answer(L, line[7:].strip(), use_memory=False) + "   (weights only, no memory)")
         elif line == "/sleep":
             print(f"(slept: {sleep(L)} consolidation steps over {len(taught)} lessons)")
         elif line.startswith("/save "):
