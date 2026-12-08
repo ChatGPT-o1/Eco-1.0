@@ -548,7 +548,7 @@ def cmd_stream(args):
                 break
             if done:
                 break
-        snapshot(f"after {k + 1}:{fam}", mem_too=(k == len(stream) - 1))
+        snapshot(f"after {k + 1}:{fam}", mem_too=(k == len(stream) - 1) and bool(args.memory))
     torch.save(dict(lora=b.state(), memory=L.mem.to_json(), levels=dict(L.level), args=vars(args)),
                os.path.join(args.out, "learner.pt"))
     print(f"done in {(time.time() - t0) / 60:.1f} min; cost {dict(L.cost)}")
