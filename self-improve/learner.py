@@ -269,7 +269,10 @@ class Learner:
         lvl = self.level[family]
         probs = [T.make(family, rng, lvl, 'train') for _ in range(a.problems)]
         ctx = [self.shots(q) for q, _ in probs]
-        prompts = [b.prompt_ids(q, s) for (q, _), s in zip(probs, ctx) for _ in range(a.group)]
+        # some attempts can be made without the worked examples, so the policy gradient also trains answering
+        # from the weights alone (otherwise practice can lean on memory and the weights learn little)
+        n_plain = int(round(a.group * getattr(a, "plain_frac", 0.0)))
+        prompts = [b.prompt_ids(q, s if j >= n_plain else []) for (q, _), s in zip(probs, ctx) for j in range(a.group)]
         outs = b.generate(prompts, a.temperature, a.max_new)
         texts = [b.decode(o) for o in outs]
         self.cost["attempts"] += len(outs)
@@ -448,6 +451,8 @@ def add_common(ap):
     ap.add_argument("--memory", type=int, default=1, help="1 = put retrieved solved problems in front of questions")
     ap.add_argument("--shots", type=int, default=3)
     ap.add_argument("--vote-threshold", type=float, default=0.5)
+    ap.add_argument("--plain-frac", type=float, default=0.0,
+                    help="fraction of each problem's attempts made without memory examples in front")
     ap.add_argument("--explore", type=int, default=0, help="extra attempts on problems where all attempts failed (verify)")
     ap.add_argument("--micro", type=int, default=16)
     ap.add_argument("--eval-n", type=int, default=24)
