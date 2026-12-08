@@ -71,7 +71,39 @@ Every run measures three scores:
 
 ## Results
 
-RESULTS_PLACEHOLDER
+RESULTS_MAIN
+
+RESULTS_REAL
+
+RESULTS_L2L
+
+RESULTS_TEACH
+
+RESULTS_LABELFREE
+
+RESULTS_ABLATIONS
+
+RESULTS_EXPLORE
+
+### Getting the balance between learning and not forgetting took three tries
+
+Each step of learning has two jobs: learn the new lesson, and rehearse old skills. Below is the same stream of
+tasks (addition, then reversing words, then a made-up vocabulary) run three ways. Scores are % correct on held-out
+questions, from the weights alone.
+
+| after learning add → reverse → vocab | vocab (new) | addition (old) | even/odd (old, never practised) | drift |
+|---|---|---|---|---|
+| v1: one average over everything, replay includes revealed answers (also 2 inner steps, no KL) | 19 | 81 | **0** (from 56) | 0.140 |
+| v2: rehearse only what it solved itself; new and old get equal weight | 12 | 100 | 56 | 0.066 |
+| v3: new lessons get 2/3 of the weight; practise until it has it (here: 12 updates on vocab instead of 10/8) | **69** | 94 | 56 | 0.050 |
+
+- **v1 failed** because it rehearsed answers it had been shown for a task it never learned (reversing words). Those
+  answers had very high loss, so they took most of each (clipped) update. Learning was slow, and skills it had never
+  practised fell apart.
+- **v2** fixed the forgetting, but gave new lessons too little weight to learn quickly.
+- v3 also practised vocab longer, so part of its gain comes from more practice, not only from the weighting.
+- **v3** is what is used everywhere else in this README.
+
 
 ## Files
 
