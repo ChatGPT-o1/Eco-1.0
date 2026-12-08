@@ -527,7 +527,7 @@ def cmd_stream(args):
 
     snapshot("start", mem_too=False)
     for k, fam in enumerate(stream):
-        rewards = []
+        rewards, t_fam = [], time.time()
         for u in range(args.updates):
             st = L.update(fam, fb[fam])
             log.write(json.dumps(dict(update=u, minutes=(time.time() - t0) / 60, **st)) + "\n")
@@ -543,6 +543,9 @@ def cmd_stream(args):
                 print(f"  {fam} [{fb[fam]}] u{u} lvl {st['level']} reward {st['reward']:.2f} "
                       f"self {st['self_reward']:.2f} pg {st['n_pg']} new {st['n_new']} keep {st['n_keep']} kl {st['kl']:.3f} "
                       f"{(time.time() - t0) / 60:.1f} min{' (has it: moving on)' if done else ''}", flush=True)
+            if args.minutes and time.time() - t_fam >= 60 * args.minutes:
+                print(f"  {fam}: practice time budget of {args.minutes:g} min used up after {u + 1} updates", flush=True)
+                break
             if done:
                 break
         snapshot(f"after {k + 1}:{fam}", mem_too=(k == len(stream) - 1))
@@ -638,6 +641,7 @@ def main():
                    help="move on to the next family once two updates in a row reach this success rate (0 = never)")
     s.add_argument("--min-updates", type=int, default=3)
     s.add_argument("--eval-every", type=int, default=0, help="also evaluate the current family every N updates")
+    s.add_argument("--minutes", type=float, default=0, help="practice time budget per family in minutes (0 = none)")
     s.add_argument("--start", help="learner.pt to continue from (default: the plain base model)")
     l2 = sub.add_parser("l2l")
     add_common(l2)
