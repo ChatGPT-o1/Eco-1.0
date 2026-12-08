@@ -28,6 +28,8 @@ All numbers are on held-out questions the model never practised.
 - **Taught facts stick.** Each correction takes about 20 s. The fact is then recalled from the weights alone, also
   when the question is reworded, and it does not leak into the real capitals tested.
 - **Any task with a checker or a teacher can be plugged in** as a `.jsonl` or `.py` file.
+- **Rehearsal is what holds it together.** With replay, anchors and consolidation switched off, the same learner
+  drifts far from its base (1.0 against 0.06) and forgets everything it learned.
 
 **Doesn't work yet:**
 
@@ -358,7 +360,39 @@ A bird is a small bird that sings and sings.
 
 RESULTS_LABELFREE
 
-RESULTS_ABLATIONS
+### 5. What each part does (ablations)
+
+The same short stream (made-up vocabulary, even/odd, zorb, largest number; 6 updates each) is run four ways. The
+table shows the scores at the end, from the weights alone; "mean + memory" uses memory too. There are 24 held-out
+questions per task and one seed, so differences under ~15 points are noise.
+
+| variant | vocab | parity | zorb | max | mean | mean + memory | drift | minutes |
+|---|---|---|---|---|---|---|---|---|
+| plain base model (start) | 0 | 42 | 0 | 50 | 23 | - | 0 | - |
+| everything on (the default) | 67 | 0 | 12 | 17 | **24** | 44 | 0.058 | 17 |
+| + half the attempts without memory examples (`--plain-frac 0.5`) | 67 | 42 | 0 | 12 | **30** | 30 | 0.019 | 18 |
+| no episodic memory (`--memory 0`) | 67 | 58 | 0 | 29 | **39** | 29 | 0.004 | 12 |
+| no replay, no anchors, no consolidation | 17 | 0 | 0 | 0 | **4** | 20 | 0.993 | 9 |
+
+- **Replay, anchors and consolidation are what make it work.**
+  - Without them the model drifts far from its base (drift 0.99, against 0.06).
+  - It forgets every task, including the ones it had just learned. The mean ends at 4%, below where it started.
+  - The forgetting cascade that continual learning is about is real here, and these parts stop it.
+- **Practising with memory decides where the skill ends up.**
+  - Practising with worked examples in front and answering with them too gives the best result overall (44%).
+  - From the weights alone, practising *without* memory is best: 39% against 24%, and 30% faster. With examples in
+    front, the model can succeed by copying them, so its weights learn less.
+  - So memory moves the skill into the memory-assisted path instead of into the weights. Example: even/odd is 0%
+    from the weights after the full run, but 100% with memory.
+  - Half the attempts without examples (`--plain-frac 0.5`) is in between (30%) and drifts less.
+  - In teaching (section 4), memory makes a lesson usable at once.
+- **Largest number got worse with practice in every variant (50 → 0–29%).** The base model answers "The largest
+  number in the list is 15", but practice on other tasks taught it to answer with the bare number. A likely
+  explanation, not tested: the lead-in words gave this small model room to compute, and dropping them cost
+  accuracy.
+- **What to try next.** Make practice partly memory-free by default (`--plain-frac`) so the weights learn as well,
+  keep memory at answer time, and re-run the 20-task stream. That stream was run before these ablations.
+
 
 RESULTS_EXPLORE
 

@@ -1,0 +1,23 @@
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 251/272 [00:00<00:00, 2498.22it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 2535.01it/s]
+== start (0.2 min, drift 0.000) weights-only: vocab:0 parity:42 zorb:0 max:50
+  vocab [reveal] u0 lvl 1 reward 0.00 self 0.00 pg 0 new 40 keep 8 kl 0.000 0.7 min
+/home/user/Eco-1.0/self-improve/learner.py:391: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  stats["kl"] += float(kl)
+  vocab [reveal] u4 lvl 1 reward 0.17 self 0.17 pg 8 new 32 keep 8 kl 10.478 2.1 min
+  vocab [reveal] u5 lvl 1 reward 0.48 self 0.48 pg 44 new 14 keep 8 kl 11.935 2.4 min
+== after 1:vocab (2.6 min, drift 0.017) weights-only: vocab:58 parity:42 zorb:0 max:42
+  parity [verify] u0 lvl 1 reward 0.22 self 0.22 pg 24 new 8 keep 24 kl 0.431 3.1 min
+  parity [verify] u4 lvl 1 reward 0.47 self 0.47 pg 44 new 8 keep 24 kl 0.636 5.1 min
+  parity [verify] u5 lvl 1 reward 0.44 self 0.44 pg 32 new 8 keep 24 kl 0.401 5.5 min
+== after 2:parity (5.7 min, drift 0.061) weights-only: vocab:67 parity:42 zorb:0 max:42
+  zorb [reveal] u0 lvl 1 reward 0.08 self 0.08 pg 16 new 32 keep 24 kl 0.358 6.3 min
+  zorb [reveal] u4 lvl 1 reward 0.17 self 0.17 pg 28 new 26 keep 24 kl 3.121 8.3 min
+  zorb [reveal] u5 lvl 1 reward 0.17 self 0.17 pg 28 new 26 keep 24 kl 3.169 8.7 min
+== after 3:zorb (8.8 min, drift 0.070) weights-only: vocab:67 parity:0 zorb:0 max:29
+  max [verify] u0 lvl 1 reward 0.16 self 0.16 pg 32 new 8 keep 24 kl 1.203 9.3 min
+  max [verify] u4 lvl 1 reward 0.23 self 0.23 pg 24 new 8 keep 24 kl 1.987 11.1 min
+  max [verify] u5 lvl 1 reward 0.81 self 0.81 pg 24 new 8 keep 24 kl 1.145 11.6 min
+== after 4:max (11.7 min, drift 0.004) weights-only: vocab:67 parity:58 zorb:0 max:29
+   with memory: vocab:42 parity:58 zorb:4 max:12
+done in 11.9 min; cost {'attempts': 1536, 'gen_tokens': 12628, 'train_seqs': 1514}

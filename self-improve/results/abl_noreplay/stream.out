@@ -1,0 +1,23 @@
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]Loading weights: 100%|██████████| 272/272 [00:00<00:00, 2974.09it/s]
+== start (0.2 min, drift 0.000) weights-only: vocab:0 parity:42 zorb:0 max:50
+  vocab [reveal] u0 lvl 1 reward 0.00 self 0.00 pg 0 new 32 keep 0 kl 0.000 0.5 min
+/home/user/Eco-1.0/self-improve/learner.py:391: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  stats["kl"] += float(kl)
+  vocab [reveal] u4 lvl 1 reward 0.08 self 0.08 pg 20 new 22 keep 0 kl 1.436 2.7 min
+  vocab [reveal] u5 lvl 1 reward 0.31 self 0.31 pg 52 new 6 keep 0 kl 2.595 3.3 min
+== after 1:vocab (3.4 min, drift 0.569) weights-only: vocab:8 parity:0 zorb:0 max:8
+  parity [verify] u0 lvl 1 reward 0.14 self 0.14 pg 28 new 0 keep 0 kl 7.073 3.5 min
+  parity [verify] u4 lvl 1 reward 0.55 self 0.55 pg 20 new 0 keep 0 kl 0.421 4.4 min
+  parity [verify] u5 lvl 1 reward 0.42 self 0.42 pg 20 new 0 keep 0 kl 0.250 4.6 min
+== after 2:parity (4.7 min, drift 0.722) weights-only: vocab:25 parity:42 zorb:0 max:8
+  zorb [reveal] u0 lvl 1 reward 0.02 self 0.02 pg 4 new 30 keep 0 kl 8.243 5.0 min
+  zorb [reveal] u4 lvl 1 reward 0.30 self 0.30 pg 44 new 10 keep 0 kl 0.758 7.2 min
+  zorb [reveal] u5 lvl 1 reward 0.36 self 0.36 pg 16 new 16 keep 0 kl 0.464 7.7 min
+== after 3:zorb (7.7 min, drift 1.000) weights-only: vocab:17 parity:0 zorb:4 max:4
+  max [verify] u0 lvl 1 reward 0.00 self 0.00 pg 0 new 0 keep 0 kl 0.000 7.9 min
+  max [verify] u4 lvl 1 reward 0.00 self 0.00 pg 0 new 0 keep 0 kl 0.000 8.4 min
+  max [verify] u5 lvl 1 reward 0.02 self 0.02 pg 4 new 0 keep 0 kl 0.501 8.5 min
+== after 4:max (8.6 min, drift 0.993) weights-only: vocab:17 parity:0 zorb:0 max:0
+   with memory: vocab:17 parity:58 zorb:0 max:4
+done in 8.8 min; cost {'attempts': 1536, 'gen_tokens': 5547, 'train_seqs': 616}
